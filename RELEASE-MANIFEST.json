@@ -3,7 +3,7 @@
   "project": "备考",
   "includesQuestionBank": true,
   "includesPreparedExplanations": true,
-  "questionCount": 2373,
+  "questionCount": 2459,
   "includesPrivateData": false,
   "files": [
     {
@@ -24,7 +24,7 @@
     {
       "path": "README.md",
       "bytes": 5378,
-      "sha256": "b5f8f3d21051ff52d2c184fd8a0c137fbf8a01dab85fdd899636081b6458fe83"
+      "sha256": "db7ec1ec883bf7e292e66805d9fede39c865c1c2aa2ed6d88814b6d2086c9574"
     },
     {
       "path": "SECURITY.md",
@@ -43,8 +43,8 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "bytes": 5649,
-      "sha256": "28596f67086d93d0db26e5bc38750974635ec356af7f90af46dfabc6a0886e4e"
+      "bytes": 5717,
+      "sha256": "36dd253de4ba5fdffdbfbcec7781eeb3a791b81b450605a2b7ca095f966019ba"
     },
     {
       "path": "package-lock.json",
@@ -119,7 +119,7 @@
     {
       "path": "study/README.md",
       "bytes": 13995,
-      "sha256": "ca38405e238f831253550e630c6d4a3dd879e9162103535da00dc37062134fc8"
+      "sha256": "9e21e07d06c2cb59f2e32ecb1185a6e714098ac11e2e228038ffe71e132c1b1a"
     },
     {
       "path": "study/build.mjs",
@@ -218,13 +218,13 @@
     },
     {
       "path": "study/data/README.md",
-      "bytes": 1468,
-      "sha256": "d33677bff71915e22729bc604d7de28192a24c1e314d60d5d0fe53391e0ff65b"
+      "bytes": 1467,
+      "sha256": "58dc264a576b21bf14f6af163dffe35dfa691a6fc3fdb7feff8530aa3d87d2b9"
     },
     {
       "path": "study/data/SOURCES.md",
-      "bytes": 153459,
-      "sha256": "7d2f2cdb1f8c92eb7ee0d0a0688675538ef8a9d67ac73fc5bec3f92bed35411c"
+      "bytes": 192904,
+      "sha256": "93a668d41c2611f86a2f71bb981361879e248e13a1d82b10fd64461109a15868"
     },
     {
       "path": "study/data/licenses/cnp3-CC-BY-SA-3.0.txt",
@@ -233,8 +233,8 @@
     },
     {
       "path": "study/data/licenses/cnp3-original-CC-BY-3.0-notice.txt",
-      "bytes": 5208,
-      "sha256": "cbba4bd97e5fe553cac724d6e8cfbb8c176efe3cdffd6bfd36260e3179900d15"
+      "bytes": 6210,
+      "sha256": "19d44f57aca96f706c6d611d3522794c02f30a136ad1690ee8fb10ef93415b95"
     },
     {
       "path": "study/data/licenses/javascript-questions-MIT.txt",
@@ -258,13 +258,13 @@
     },
     {
       "path": "study/data/prepared-explanations.json",
-      "bytes": 2605976,
-      "sha256": "3eeb1908a39e81b819283d3c8bfb661643803c39e73f8845ea0eff0836ad1beb"
+      "bytes": 2739024,
+      "sha256": "68839e1b7c73d974d74e97ce7e5ee7e8847c5d2c10c179c54487f3f9e0ba2673"
     },
     {
       "path": "study/data/questions.json",
-      "bytes": 3321263,
-      "sha256": "54d6a6bb013e1fb0a370da0aa5285963f9f7638e5b5fb3243e9ad849c22d5c77"
+      "bytes": 3495164,
+      "sha256": "1627621813313008c4927259ef8ceb9ee0602050a78422298ab829c795e0413b"
     },
     {
       "path": "study/desktop-launcher.ps1",

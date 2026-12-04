@@ -1,6 +1,6 @@
 CNP3 原英文文件的 CC BY 3.0 许可头记录
 
-本文件记录本次使用的九个原英文 RST 文件实际附带的版权与许可头，保留作者 Olivier Bonaventure、原年份、固定版本与出处。以下头部中的 CC BY 3.0 是源文件原声明；不把本项目选择的中文译编许可倒写成原文件的许可。
+本文件记录分批使用的十一个原英文 RST 文件实际附带的版权与许可头，保留作者 Olivier Bonaventure、原年份、固定版本与出处。以下头部中的 CC BY 3.0 是源文件原声明；不把本项目选择的中文译编许可倒写成原文件的许可。
 
 原文件头所链许可：Creative Commons Attribution 3.0 Unported (CC BY 3.0)
 https://creativecommons.org/licenses/by/3.0/
@@ -80,3 +80,21 @@ https://creativecommons.org/licenses/by/3.0/
 原版权与许可头：
 .. Copyright |copy| 2013, 2014 by Olivier Bonaventure
 .. This file is licensed under a `creative commons licence <http://creativecommons.org/licenses/by/3.0/>`_
+
+10. book-2nd/mcq-ex/mcq-reliability.rst
+固定版本：155b3a61690f282a7c72fe117fcd3b83c7c09035
+原文件：https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-reliability.rst#L1
+原文件 SHA-256：b5e82a8a26fc530c1c58707dbb2571739a6d4bca3add2575db545ef15aca87a8
+原版权与许可头：
+.. Copyright |copy| 2013, 2014 by Olivier Bonaventure
+.. This file is licensed under a `creative commons licence <http://creativecommons.org/licenses/by/3.0/>`_
+
+
+11. book-2nd/mcq-ex/mcq-network-vc.rst
+固定版本：155b3a61690f282a7c72fe117fcd3b83c7c09035
+原文件：https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-network-vc.rst#L1
+原文件 SHA-256：b84784bda9900d2f95b91236c7a4241cd43e42f5f842e6b0645024472718f61e
+原版权与许可头：
+.. Copyright |copy| 2014 by Olivier Bonaventure 
+.. This file is licensed under a `creative commons licence <http://creativecommons.org/licenses/by/3.0/>`_
+

@@ -24,7 +24,7 @@ Vue、Element Plus、Vite 及其他依赖的名称、版本由 `package.json` �
 
 ## 题库与个人内容
 
-公开包随附2373题及对应讲解：原有2000原创模拟题保留，累计373道已有公开题，本轮新增248道。全部公开题的详细讲解是本项目编写，并非原作者官方新增解答。个人笔记、学习记录、模型回复、检索档案、账号和密钥不随包发布。
+公开包随附2459题及对应讲解：原有2000原创模拟题保留，累计459道已有公开题，本轮新增86道。全部公开题的详细讲解是本项目编写，并非原作者官方新增解答。个人笔记、学习记录、模型回复、检索档案、账号和密钥不随包发布。
 
 软件MIT许可不能套用于整个混合题库：
 
@@ -33,12 +33,12 @@ Vue、Element Plus、Vite 及其他依赖的名称、版本由 `package.json` �
 | [JavaScript Questions](https://github.com/lydiahallie/javascript-questions) | 123 | Lydia Hallie 与中文译者；[MIT](study/data/licenses/javascript-questions-MIT.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
 | [Microsoft Web-Dev-For-Beginners](https://github.com/microsoft/Web-Dev-For-Beginners) | 77 | Microsoft Corporation；[MIT](study/data/licenses/microsoft-webdev-MIT.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
 | [Microsoft IoT-For-Beginners](https://github.com/microsoft/IoT-For-Beginners) | 21 | Microsoft，Copyright (c) 2021 Microsoft；[MIT](study/data/licenses/microsoft-iot-MIT.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
-| [CNP3 网络教材练习](https://github.com/obonaventure/cnp3) | 42 | Olivier Bonaventure；[原文件 CC BY 3.0；本项目译编 CC BY-SA 3.0](study/data/licenses/cnp3-CC-BY-SA-3.0.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
-| [MIT OCW 6.858 历年试题](https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/pages/exams/) | 25 | MIT OpenCourseWare，Nickolai Zeldovich；[CC BY-NC-SA 4.0](study/data/licenses/mit-ocw-CC-BY-NC-SA-4.0.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
-| [MIT OCW 6.02 公开练习](https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/) | 40 | MIT OpenCourseWare，Hari Balakrishnan、George Verghese；[CC BY-NC-SA 4.0](study/data/licenses/mit-ocw-CC-BY-NC-SA-4.0.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
+| [CNP3 网络教材练习](https://github.com/obonaventure/cnp3) | 48 | Olivier Bonaventure；[原文件 CC BY 3.0；本项目译编 CC BY-SA 3.0](study/data/licenses/cnp3-CC-BY-SA-3.0.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
+| [MIT OCW 安全课程历年试题（6.858／6.893）](https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/pages/exams/) | 51 | MIT OpenCourseWare；6.858 Fall2014归档教师Nickolai Zeldovich；2009原卷6.893；[CC BY-NC-SA 4.0](study/data/licenses/mit-ocw-CC-BY-NC-SA-4.0.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
+| [MIT OCW 6.02 公开练习](https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/) | 64 | MIT OpenCourseWare，Hari Balakrishnan、George Verghese；[CC BY-NC-SA 4.0](study/data/licenses/mit-ocw-CC-BY-NC-SA-4.0.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
 | [MIT OCW 6.042J 数论题](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/) | 8 | MIT OpenCourseWare；2005：Albert R. Meyer、Ronitt Rubinfeld；2010：Tom Leighton、Marten van Dijk；[CC BY-NC-SA 4.0](study/data/licenses/mit-ocw-CC-BY-NC-SA-4.0.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
 | [MIT OCW 6.857 密码练习](https://ocw.mit.edu/courses/6-857-network-and-computer-security-spring-2014/) | 7 | MIT OpenCourseWare，Ronald Rivest；参考课程公开样本解；[CC BY-NC-SA 4.0](study/data/licenses/mit-ocw-CC-BY-NC-SA-4.0.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
-| [The Joy of Cryptography 2021 旧稿练习](https://joyofcryptography.com/pdf/book.pdf) | 30 | Mike Rosulek；[CC BY-NC-SA 4.0](study/data/licenses/mit-ocw-CC-BY-NC-SA-4.0.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
+| [The Joy of Cryptography 2021 旧稿练习](https://joyofcryptography.com/pdf/book.pdf) | 60 | Mike Rosulek；[CC BY-NC-SA 4.0](study/data/licenses/mit-ocw-CC-BY-NC-SA-4.0.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
 
 6.857所引公开样本题解按原PDF署名：Problem 1-2：Anonymous；Problem 2-1：Ben Bitdiddle、Alyssa P. Hacker；Problem 3-3：Anonymous。此处按原文件保留署名，不将其一概署为任课教师；题库原解中的样本结论与本项目另写详细讲解区分。
 

@@ -78465,7 +78465,7 @@
     ],
     "explanation": "官方解答：仍有理由。ForceHTTPS 还会阻止用户误接受该站的无效证书，从而避免题设中的主动攻击者利用证书错误冒充服务器。译者说明：全站 HTTPS 与 Secure Cookie 不等于用户绝不会绕过证书警告；本题按 2009 年论文和插件功能判断，不把历史插件模型等同于所有现代浏览器实现。",
     "knowledgePoint": "HTTPS与证书错误处理",
-    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2009 Quiz II 05 · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 原独立题中译与选择题版式编排",
+    "source": "已有公开题｜MIT 6.893 Fall 2009 Quiz II 05 · Nickolai Zeldovich（收录于MIT OCW 6.858 Fall 2014课程归档；原独立题中译与选择题版式编排；来源署名校订；CC BY-NC-SA 4.0）",
     "referenceUrls": [
       "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/ba717089ed90ed3a5b42a6149e78339e_MIT6_858F14_q09-2_sol.pdf#page=6",
       "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/pages/exams/"
@@ -83186,6 +83186,3109 @@
     "referenceUrls": [
       "https://joyofcryptography.com/pdf/book.pdf#page=269",
       "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-7-2",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · CPA与伪随机密文的区别",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "Σ具有CPA$安全性，即同长度密文与均匀串计算不可区分。定义Σ′.Enc(k,m)=00∥Σ.Enc(k,m)，解密丢掉前两位再调用Σ.Dec。合并评价：Σ′的CPA$与普通CPA安全性分别如何？优势按两个实验返回1概率之差计算。",
+    "options": [
+      {
+        "id": "A",
+        "text": "仍具CPA，但检查前缀的优势只有1/4"
+      },
+      {
+        "id": "B",
+        "text": "不具CPA$，检查前缀00的单查询优势3/4；仍具CPA安全性"
+      },
+      {
+        "id": "C",
+        "text": "同时失去CPA$与CPA，因为任何公开固定格式都会泄漏左右明文"
+      },
+      {
+        "id": "D",
+        "text": "仍具CPA$，因为原密文安全且固定前缀不影响均匀性"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "本项目编解：真实密文前两位恒00，完整同长度均匀串仅以1/4概率如此，差为3/4。普通左右明文实验中两边都添加同样前缀，可以由原Σ的CPA模拟，故普通CPA安全保留。",
+    "knowledgePoint": "CPA与伪随机密文的区别",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习7.2（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=150",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-7-3",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 随机IV碰撞与混合证明",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "采用Enc(k,m)=(r,F(k,r)⊕m)，r每次独立均匀取λ位，F为安全PRF。观察到两条密文的r恰相同。原练习同时问泄漏内容，以及这与安全证明中“r不重复”的混合如何相容。哪项完整正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "可求两明文异或；多项式次查询的碰撞概率至多q(q−1)/2^(λ+1)，无重复混合只在小概率坏事件上不同"
+      },
+      {
+        "id": "B",
+        "text": "可无条件唯一求出两条明文；因而先前CPA证明对所有λ都错误"
+      },
+      {
+        "id": "C",
+        "text": "不能求任何关系，因为F安全会使相同输入每次返回独立新值"
+      },
+      {
+        "id": "D",
+        "text": "可求明文异或；但r独立均匀意味着它在数学上绝不重复"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "本项目编解：相同r复用了同一PRF输出，两载荷异或为m⊕m′。随机λ位r存在生日碰撞，只是多项式q下概率可忽略；证明用坏事件界比较重复与不重复两种采样，而非断言真实中绝不重复。",
+    "knowledgePoint": "随机IV碰撞与混合证明",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习7.3（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=151",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-7-4",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 唯一nonce下的PRF加密归约",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "把Enc(k,v,m)=(v,F(k,v)⊕m)视作确定的nonce加密，m为λ位。攻击者可自选v，但接口维护集合V，重复v直接拒绝。哪一种论证正确证明其nonce左右CPA安全？",
+    "options": [
+      {
+        "id": "A",
+        "text": "直接把确定加密都判为不安全，无须检查nonce唯一性"
+      },
+      {
+        "id": "B",
+        "text": "将F换成随机函数后，每个获准的新v得到独立均匀掩码，左右密文同分布"
+      },
+      {
+        "id": "C",
+        "text": "安全必须要求v保密，否则攻击者可从公开v直接计算F(k,v)"
+      },
+      {
+        "id": "D",
+        "text": "允许重复v也同样安全，因为PRF能自动识别重复并更新密钥"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "本项目编解：PRF归约可把新v转给函数接口并异或所选明文。换成随机函数后，唯一输入保证每个输出是独立均匀掩码，即使v由攻击者自适应选择，当前选择在新随机值产生前作出，左右分布一致。",
+    "knowledgePoint": "唯一nonce下的PRF加密归约",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习7.4（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=151",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-7-5",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 随机IV与自选nonce的不同安全性",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "F为λ位安全PRP。Enc(k,m)：均匀取v←{0,1}^λ，输出(v,x=F(k,v⊕m))。合并判断解密、随机IV下CPA$、以及把v改为攻击者自选且不重复nonce后的CPA：哪项正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "解密F(k,x)⊕v；两个版本均安全，因为v从未保密"
+      },
+      {
+        "id": "B",
+        "text": "解密F⁻¹(k,x)⊕v；两个版本都不安全，因为任何公开IV都泄漏m"
+      },
+      {
+        "id": "C",
+        "text": "解密x⊕v；随机IV安全，但nonce版只是因nonce碰撞才不安全"
+      },
+      {
+        "id": "D",
+        "text": "解密F⁻¹(k,x)⊕v；随机IV版CPA$安全，自选nonce版不安全"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "本项目编解：随机v使v⊕m成为不可预选的均匀函数输入，碰撞以生日界控制，配合PRP切换可证CPA$。自选nonce时先用(v=0,m=0)得到F(k,0)，再用新nonceΔ及左右明文Δ/0，输出第二分量在左边重复、右边不重复，优势1。",
+    "knowledgePoint": "随机IV与自选nonce的不同安全性",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习7.5（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=151",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-7-6",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 加密表达式的变量替换",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "F为λ位安全PRP。加密先均匀取s，再算z=F(k,s⊕m)⊕m，输出(s⊕m,z)；解密对(r,z)返回F(k,r)⊕z。哪项正确说明正确性与伪随机密文安全？",
+    "options": [
+      {
+        "id": "A",
+        "text": "因为s不公开，接收方无法恢复m，故方案甚至不正确"
+      },
+      {
+        "id": "B",
+        "text": "第一分量含m，因而攻击者总能直接从s⊕m唯一读出m"
+      },
+      {
+        "id": "C",
+        "text": "F是PRP所以F(k,r)⊕z等于F⁻¹(k,z)，无须其他分析"
+      },
+      {
+        "id": "D",
+        "text": "令r=s⊕m，r仍均匀；方案等价于(r,F(k,r)⊕m)，可用PRP切换及新输入坏事件证明CPA$"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "本项目编解：对固定m，s↦s⊕m是双射，故r均匀且加密分布就是标准随机IV、PRF掩码方案。解密代入两次F值异或抵消为m。PRP可经切换视作PRF，重复r事件具有生日量级界。",
+    "knowledgePoint": "加密表达式的变量替换",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习7.6（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=152",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-7-8",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 随机后缀与宽分组置换",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "F为分组长度n+λ的安全PRP。明文m为n位，加密均匀抽λ位r并仅输出c=F(k,m∥r)。哪项给出正确解密及CPA$安全的关键？",
+    "options": [
+      {
+        "id": "A",
+        "text": "先求F⁻¹(k,c)并取前n位；随机后缀令重复PRP输入仅有生日量级概率，可归约到PRP安全"
+      },
+      {
+        "id": "B",
+        "text": "直接截取c前n位；安全性来自明文在密文中保持原位置"
+      },
+      {
+        "id": "C",
+        "text": "逆变换后取末λ位作为明文；r越短越能阻止重复输入"
+      },
+      {
+        "id": "D",
+        "text": "解密虽可行但必不具CPA，因为整个输出是确定置换的结果"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "本项目编解：逆变换恢复m∥r，丢弃随机后缀即可。确定的是底层置换而非整个加密算法；新r提供随机性。切换至随机置换时，输入只在相同m且r重复时撞旧点，之后可与独立均匀密文耦合，误差O(q²/2^λ)。",
+    "knowledgePoint": "随机后缀与宽分组置换",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习7.8（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=153",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-7-11",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 无密文扩张不可能CPA安全",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "标准完全正确的加密方案明文空间与密文空间均为{0,1}^n，n≥1；允许Enc内部随机。为什么它不可能具有普通CPA安全性？",
+    "options": [
+      {
+        "id": "A",
+        "text": "因为任何n位密钥均可在多项式时间穷举，所以同长加密必不安全"
+      },
+      {
+        "id": "B",
+        "text": "只要Enc代码出现随机抽样，就不受明密文空间等大限制"
+      },
+      {
+        "id": "C",
+        "text": "只有PRP直接加密不安全，其他同大小空间的正确随机方案仍能CPA安全"
+      },
+      {
+        "id": "D",
+        "text": "固定密钥下各明文的非空密文支持集必须互不相交；等大小空间迫使每集恰一个元素，遂成为可用重复查询区分的确定加密"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "本项目编解：解密唯一且完全正确，使不同明文的可能密文集不交。2^n个非空集放入仅2^n个密文，必须每集一个，随机币无法改变输出。先取m0的密文，再挑战m0/m1，比较相等即可以优势1区分。",
+    "knowledgePoint": "无密文扩张不可能CPA安全",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习7.11（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=153",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-7-12",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 密文扩张与碰撞下界",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "完全正确加密的明文空间为{0,1}^n，n≥1，密文空间为{0,1}^{n+ℓ}。随机选m，再选m′≠m；先查(m,m)得c，再查(m,m′)得c′，以c=c′区分左右。哪项正确给出该攻击的平均优势下界及理由？",
+    "options": [
+      {
+        "id": "A",
+        "text": "至少2^−ℓ；各明文支持集平均大小不超过2^ℓ，再用碰撞概率≥支持集大小倒数与凸性"
+      },
+      {
+        "id": "B",
+        "text": "必为0；加密随机化会使相同明文绝不产生相同密文"
+      },
+      {
+        "id": "C",
+        "text": "至少2^−n；只有明文长度重要，扩张ℓ对重复概率没有作用"
+      },
+      {
+        "id": "D",
+        "text": "必为1；只要明文相同，两次随机加密就一定得到相同密文"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "本项目编解：固定密钥各支持集不交，总大小≤2^{n+ℓ}，故平均大小≤2^ℓ。对m的输出概率p_c，重合率Σp_c²≥1/|S_m|；对均匀m平均并用凸性得≥2^−ℓ。右实验不同明文不可能同密文，故这就是区分优势。",
+    "knowledgePoint": "密文扩张与碰撞下界",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习7.12（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=153",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-7-13",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 选择明文与随机明文的等价刻画",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "Σ的明文空间为{0,1}^n。实验L每次返回Enc(k,m)，实验R每次独立均匀取u←{0,1}^n后返回Enc(k,u)。两实验使用固定秘密密钥。它们不可区分与普通左右CPA安全有何关系？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只要R输出随机明文的加密，其密文就必为均匀串，故等价于CPA$"
+      },
+      {
+        "id": "B",
+        "text": "两者等价：CPA可模拟每次(m,u)；反方向用Enc(左)→Enc(随机)→Enc(右)两段混合"
+      },
+      {
+        "id": "C",
+        "text": "随机明文可能与m相同，因此这种实验完全没有安全含义"
+      },
+      {
+        "id": "D",
+        "text": "这只证明窃听安全，无法覆盖自适应选择多个m"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "本项目编解：CPA归约自行采样u，并将(m,u)送入左右接口。反向将所有左查询换为新均匀明文，再换为右查询；每一段都由题给不可区分性模拟，三角不等式合并。随机明文的密文不必均匀，不能推出CPA$。",
+    "knowledgePoint": "选择明文与随机明文的等价刻画",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习7.13（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=154",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-7-14",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 至少一个安全分量的组合",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "Σ₁、Σ₂都是正确的加密方案，明文为n位，独立生成两把密钥。每次加密新抽r，输出(Enc₁(k₁,r),Enc₂(k₂,r⊕m))，解密分别还原后异或。若至少一个分量具有CPA安全性，另一分量仅保证正确，此组合是否仍CPA安全？",
+    "options": [
+      {
+        "id": "A",
+        "text": "是；但原因是两份分享各自包含完整明文，重复加密自动增强安全"
+      },
+      {
+        "id": "B",
+        "text": "是；把安全分量的加密分享换成加密0，剩下公开与否的另一个分享都均匀且与m无关"
+      },
+      {
+        "id": "C",
+        "text": "否；只要任一分量不安全，它必能直接获得两个分享及m"
+      },
+      {
+        "id": "D",
+        "text": "只有Σ₁安全才成立，Σ₂安全不足以隐藏r⊕m"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "本项目编解：两份XOR分享单独均匀。若Σ₁安全，将Enc₁(r)换Enc₁(0)，另一路r⊕m在剩余实验独立均匀；若Σ₂安全则换Enc₂(r⊕m)为Enc₂(0)，剩Enc₁(r)与m无关。两个方向都给CPA归约，解密正确性由r⊕(r⊕m)=m得到。",
+    "knowledgePoint": "至少一个安全分量的组合",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习7.14（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=154",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-8-1",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · ECB选择明文攻击",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "F为安全分组置换，ECB逐块输出F(k,m_i)，不加随机IV。用一个完整分组的两条不同明文u、v作CPA左右候选。哪项攻击与优势计算正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "相同明文每次会调用新的置换，故两次密文没有关系"
+      },
+      {
+        "id": "B",
+        "text": "只有多块消息才可能攻击ECB；单个分组必具CPA安全"
+      },
+      {
+        "id": "C",
+        "text": "先查询(u,u)得c，再查询(u,v)；第二次密文等于c当且仅当在左实验，优势1"
+      },
+      {
+        "id": "D",
+        "text": "单次随机猜密钥必成功，所以优势恒1"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "本项目编解：固定密钥的同一明文对应同一密文，而不同明文由置换单射性给不同密文。基准查询与第二次挑战比较即可完全区分，不需要恢复密钥，也不需要重复块同时出现在同一消息内。",
+    "knowledgePoint": "ECB选择明文攻击",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习8.1（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=167",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-8-4",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · CBC位变化的传播范围",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "CBC定义c₀=IV、c_i=F(k,m_i⊕c_{i−1})，F为置换。固定相同IV，仅翻转明文m_j一个比特；另考虑解密时仅翻转数据密文c_j一个比特（1≤j<ℓ）。哪项准确合并两种变化范围？",
+    "options": [
+      {
+        "id": "A",
+        "text": "加密侧只改c_j；解密侧所有后续明文块都必改变"
+      },
+      {
+        "id": "B",
+        "text": "两种情形都只改变同一个比特，其他比特和块完全不变"
+      },
+      {
+        "id": "C",
+        "text": "修改密文c_j只改变m_{j−1}，因为CBC使用前一个密文块"
+      },
+      {
+        "id": "D",
+        "text": "加密侧c_j及之后的块改变；解密侧m_j被扰动、m_{j+1}对应位翻转，后续不变"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "本项目编解：单个明文变化令F输入不同，置换输出不同，并沿后续相同明文的链继续传播。解密m_i=F⁻¹(k,c_i)⊕c_{i−1}：c_j作为逆函数输入扰动m_j，作为后一式异或项精确翻转m_{j+1}同一位。",
+    "knowledgePoint": "CBC位变化的传播范围",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习8.4（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=167",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-8-5",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 变长CPA$归约中的等长条件",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "对于变长明文，CPA$把Enc(k,m)与从对应密文空间C(|m|)均匀采样比较。为什么这蕴含左右CPA安全，并且证明须要求每次左右候选|m_L|=|m_R|？",
+    "options": [
+      {
+        "id": "A",
+        "text": "不需要等长；即使密文直接公开明文长度，也能隐藏任意长短候选"
+      },
+      {
+        "id": "B",
+        "text": "用相同长度的均匀密文作中间混合，两侧均可由CPA$替换；等长让中间分布相同"
+      },
+      {
+        "id": "C",
+        "text": "因为CPA$保证所有长度的密文都具有同一个长度"
+      },
+      {
+        "id": "D",
+        "text": "因为等长明文在任何加密下都会得到相同密文"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "本项目编解：将左加密替换为C(|m_L|)均匀串，再替换为右加密。CPA$支持两段归约；只有候选等长，两个均匀中间实验才是同一分布。变长安全通常仍允许泄漏消息长度。",
+    "knowledgePoint": "变长CPA$归约中的等长条件",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习8.5（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=167",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-8-6",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 线性分组变换代入CBC的反例",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "在CBC中把每次分组置换F(k,x)替换为k⊕x。对两个λ位明文块m₁,m₂，输出(c₀,c₁,c₂)，其中c₀随机、c_i=k⊕m_i⊕c_{i−1}。哪项给出无需密钥的有效CPA攻击？",
+    "options": [
+      {
+        "id": "A",
+        "text": "CBC的随机IV自动消除所有线性关系，所以仍CPA安全"
+      },
+      {
+        "id": "B",
+        "text": "只有取得k后才可区分，因为每个c_i都显式含k"
+      },
+      {
+        "id": "C",
+        "text": "把最后两个密文直接拼接就唯一等于完整明文，无须异或"
+      },
+      {
+        "id": "D",
+        "text": "有c₂=c₀⊕m₁⊕m₂；查询左(0,0)、右(0,Δ)，Δ≠0，比较c₂与c₀即可优势1区分"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "本项目编解：展开c₂=k⊕m₂⊕k⊕m₁⊕c₀=c₀⊕m₁⊕m₂。左候选令c₂=c₀，右候选令c₂=c₀⊕Δ且不等，单次查询完全区分。正确可逆的分组变换不必是安全PRP。",
+    "knowledgePoint": "线性分组变换代入CBC的反例",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习8.6（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=167",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-8-9",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · CBC相同密文块透露的关系",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "在同一把密钥的CBC密文中，两个数据块c_i=c_j（i,j≥1）被观察到；各自前驱块c_{i−1},c_{j−1}也已知，c₀为IV。哪项是无需密钥便能推出的必然关系？",
+    "options": [
+      {
+        "id": "A",
+        "text": "m_i⊕m_j=c_{i−1}⊕c_{j−1}；若两前驱不同，则两明文块不同"
+      },
+      {
+        "id": "B",
+        "text": "m_i=m_j，无须考虑前驱块"
+      },
+      {
+        "id": "C",
+        "text": "两明文块都一定是全零，否则置换不会输出相同块"
+      },
+      {
+        "id": "D",
+        "text": "必能唯一算出m_i和m_j各自的全部内容"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "本项目编解：置换单射给m_i⊕c_{i−1}=m_j⊕c_{j−1}，移项得到明文异或。只有前驱块也相同时才能进一步推出明文相同；异或关系通常不能分别唯一恢复两个未知块。",
+    "knowledgePoint": "CBC相同密文块透露的关系",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习8.9（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=168",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-8-11",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 随机CTR的计数器重叠界",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "CTR每次新抽λ位起点r，输出r及c_i=m_i⊕F(k,r+i mod 2^λ)。明文在抽r前选定，总处理块数σ为多项式，F为安全PRP。哪项给出CPA$证明的正确关键？",
+    "options": [
+      {
+        "id": "A",
+        "text": "无论单条消息有多少块，CTR计数器都永远不回绕"
+      },
+      {
+        "id": "B",
+        "text": "将F切为随机函数；只要不同调用的计数器输入不重叠，各块掩码独立，重叠坏事件可由O(σ²/2^λ)界住"
+      },
+      {
+        "id": "C",
+        "text": "只要两次r不同，两段任意长度的计数器区间便必不相交"
+      },
+      {
+        "id": "D",
+        "text": "随机起点使F在同一输入上也每次返回新独立值，因此无须处理重叠"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "本项目编解：不同起点的连续计数器段仍可能相交，必须按实际块输入估计坏事件。每个跨查询输入对重合的概率受2^−λ控制，联合界给生日量级。无重合时随机函数输出成为一次性掩码，连同随机r形成同长度均匀密文。",
+    "knowledgePoint": "随机CTR的计数器重叠界",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习8.11（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=169",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-8-13",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 不重复IV仍可能是坏nonce",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "在nonce接口中IV由攻击者选择且不得重复，左右候选必须等长。CBC使用c₁=F(k,m₁⊕v)；CTR使用c_i=m_i⊕F(k,v+i)。合并原练习的CBC与变长CTR判断，哪项正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "二者失败都只能依赖攻击者重用同一个nonce"
+      },
+      {
+        "id": "B",
+        "text": "二者均可失败：CBC可用明文抵消新IV；CTR的不同IV计数区间仍可重叠，单块CTR的安全不能直接推广"
+      },
+      {
+        "id": "C",
+        "text": "CBC一定安全，因为nonce不重复就保证每次F输入不同"
+      },
+      {
+        "id": "D",
+        "text": "CTR对任意长消息一定安全，因为不同起点等于所有计数器值不同"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "本项目编解：CBC先用v=0、明文0取得F(k,0)，再用v=Δ与左右明文Δ/0，比首块相等可区分。CTR先v=0加密两个零块，第二块暴露F(k,2)；再v=1加密单块0/Δ复用该掩码，nonce仍不同。",
+    "knowledgePoint": "不重复IV仍可能是坏nonce",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习8.13（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=169",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-8-14",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 合成IV的密钥分离",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "SIV-CBC以c₀=F(k₁,v)、c_i=F(k₂,m_i⊕c_{i−1})加密，v为不重复nonce，k₁、k₂独立。BadSIV把两钥合为同一k。结合原题三问，哪项完整正确？只考虑整块明文。",
+    "options": [
+      {
+        "id": "A",
+        "text": "两钥版不正确，因为接收方不能由nonce重算IV"
+      },
+      {
+        "id": "B",
+        "text": "同钥版只要隐藏c₀就自动恢复安全，其他输出不再相关"
+      },
+      {
+        "id": "C",
+        "text": "密钥分离无关紧要；F安全PRP使任意同钥组合都安全"
+      },
+      {
+        "id": "D",
+        "text": "独立两钥可归约到随机IV-CBC；同钥有跨用途相关性攻击，即使省略可重算的c₀也不具nonce-CPA安全"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "本项目编解：两钥允许独立把IV函数换随机再调用CBC安全性。同钥时公开c₀可用作下一nonce，使新c₀等于前一次c₁。隐藏c₀也不补救：先加密三块0得c₁,c₂,c₃，再取nonce=c₁，新首块在消息0时等c₃，在消息Δ时不同。",
+    "knowledgePoint": "合成IV的密钥分离",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习8.14（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=169",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-8-15",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 把CBC的IV加密并不自动更安全",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "修改CBC：随机取c₀，公开c′₀=F(k,c₀)，仍以c_i=F(k,m_i⊕c_{i−1})计算数据块，输出c′₀,c₁,…。接收方先对c′₀求逆恢复c₀。哪项攻击正确证明该方案不具CPA安全？",
+    "options": [
+      {
+        "id": "A",
+        "text": "单块左明文0、右明文Δ≠0；c′₀=c₁当且仅当在左实验，因此优势1"
+      },
+      {
+        "id": "B",
+        "text": "只需看到c′₀就能在不知道k时直接求出随机c₀"
+      },
+      {
+        "id": "C",
+        "text": "隐藏原IV必定提高安全，方案可直接沿用标准CBC证明"
+      },
+      {
+        "id": "D",
+        "text": "它不安全的唯一原因是随机c₀会与其他消息IV重复"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "本项目编解：同一PRP同时处理IV与首数据块。明文0时两次输入都为c₀，所以公开两块相等；非零Δ时输入不同，置换输出不同。单次密文已有确定区分关系，不必等待IV碰撞。",
+    "knowledgePoint": "把CBC的IV加密并不自动更安全",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习8.15（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=170",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-8-16",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · CBC与CTR重复IV泄漏的差异",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "同一密钥下两条消息错误复用IV。比较CBC与CTR泄漏，哪项最准确？各模式本身按标准公式工作，不额外假设已知密钥。",
+    "options": [
+      {
+        "id": "A",
+        "text": "CBC复用IV不泄漏任何信息，只有CTR会出问题"
+      },
+      {
+        "id": "B",
+        "text": "二者都只能泄漏消息长度，随机密钥足以抵消IV重用"
+      },
+      {
+        "id": "C",
+        "text": "CBC暴露共同明文前缀并可从相等数据块推出前驱异或关系；CTR在重叠流段直接泄漏逐位m⊕m′，已知一条可恢复另一条对应部分"
+      },
+      {
+        "id": "D",
+        "text": "CBC与CTR都会立即无条件泄漏两条完整明文及密钥"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "本项目编解：同IV下CBC前缀递推相同，当此前链一致时相同数据块等价于相同明文块；任意相等数据块还给出明文异或=前驱密文异或。CTR复用相同密钥流，两载荷异或消去流值，得到全部重叠位置的明文异或。",
+    "knowledgePoint": "CBC与CTR重复IV泄漏的差异",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习8.16（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=171",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-8-18",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 错误密文偷取的三查询区分",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "旧稿的错误CBC偷取方案：末明文块长λ−1位，取前一密文块末1位b补成m_last∥b，直接输出F(k,m_last∥b)为最后块（不再与前块异或），并省去前块被借走的位。λ≥2。三次加密同一末块m_last，测试最后三个完整块中至多有两个不同值。哪项正确？N=2^λ。",
+    "options": [
+      {
+        "id": "A",
+        "text": "真实最后块每次有N种独立可能值，所以测试在两实验同分布"
+      },
+      {
+        "id": "B",
+        "text": "真实中测试恒假，因为PRP不能出现任何重复输出"
+      },
+      {
+        "id": "C",
+        "text": "测试只有在先恢复借来的b之后才可执行"
+      },
+      {
+        "id": "D",
+        "text": "真实中测试恒真；均匀密文中概率3/N−2/N²，故CPA$优势1−3/N+2/N²"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "本项目编解：固定末明文后，最后块仅可能是F(k,m_last∥0)或F(k,m_last∥1)。三个样本必有重复。均匀密文最后λ位独立均匀，三值全异概率(1−1/N)(1−2/N)，补事件为3/N−2/N²。",
+    "knowledgePoint": "错误密文偷取的三查询区分",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习8.18（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=171",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-8-21",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · PCBC归约到CBC",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "PCBC对整块消息规定m₀=0、随机c₀，递推c_i=F(k,m_i⊕c_{i−1}⊕m_{i−1})。已知相同分组原语的普通CBC对整块消息具CPA$安全性。哪项同时给出正确解密和安全归约？",
+    "options": [
+      {
+        "id": "A",
+        "text": "m_i=F⁻¹(k,c_i)⊕c_{i−1}⊕m_{i−1}；把输入预变换为d_i=m_i⊕m_{i−1}后调用CBC，长度保持且变换可逆"
+      },
+      {
+        "id": "B",
+        "text": "m_i=F(k,c_i)；安全是因为每块额外异或使密钥长度翻倍"
+      },
+      {
+        "id": "C",
+        "text": "把d_i=m_i⊕c_i作为CBC输入，解密前先从未知明文计算它"
+      },
+      {
+        "id": "D",
+        "text": "PCBC必不安全，因为额外使用前一明文就一定公开该明文"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "本项目编解：将原式逆置换后异或c_{i−1}和已还原m_{i−1}可逐块解密。定义d_i=m_i⊕m_{i−1}，原加密精确就是CBC(d)；m_i=d_i⊕m_{i−1}说明预处理为保长度双射，因此CBC的CPA$归约可直接使用。",
+    "knowledgePoint": "PCBC归约到CBC",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习8.21(a)(b)（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=172",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-9-6",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · CCA$到左右CCA的归约",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "CCA$比较真实加密与同长度均匀密文，并都允许解密查询，但拒绝解密本实验先前返回的挑战密文。普通CCA比较等长左右消息。哪项给出CCA$蕴含CCA的正确证明？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只要密文外观均匀，归约就可以取消全部解密接口"
+      },
+      {
+        "id": "B",
+        "text": "只证单次加密分布相近即可，不必模拟任何自适应解密查询"
+      },
+      {
+        "id": "C",
+        "text": "以同长度均匀密文及相同禁止解密规则作中间实验，分别替换左、右加密并用三角不等式"
+      },
+      {
+        "id": "D",
+        "text": "直接解密原挑战即可证明左右消息相同，因此CCA$与CCA都无需限制查询"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "本项目编解：CCA$已涵盖加密与受限解密的整个联合接口。以均匀挑战及其黑名单为中间实验，左到随机与随机到右各有归约；候选等长使随机挑战空间相同，因此CCA区分优势受两段之和控制。",
+    "knowledgePoint": "CCA$到左右CCA的归约",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习9.6（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=189",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-9-7",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 分块并行加密的CCA组合漏洞",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "Σ正确且消息为n位，Σ²独立加密两半，输出(c₁,c₂)，解密分别还原后拼接，任一半错误则拒绝。哪项完整描述：底层CPA是否传递，以及即使底层CCA安全时如何攻击组合？取Δ≠0。",
+    "options": [
+      {
+        "id": "A",
+        "text": "CPA与CCA都自动传递，因为每一半各自安全"
+      },
+      {
+        "id": "B",
+        "text": "组合不正确，因为交换密文会让原顺序无法正常解密"
+      },
+      {
+        "id": "C",
+        "text": "只有把原挑战(c₁,c₂)原样交解密才会泄漏，任何不同二元组都安全"
+      },
+      {
+        "id": "D",
+        "text": "CPA可经两段混合传递；CCA挑战左(0,Δ)、右(Δ,0)，交换(c₂,c₁)再解密即可优势1区分"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "本项目编解：两次CPA混合依次替换每半明文。CCA时，两候选的两半不同，正确性使c₁≠c₂；交换后的新二元组不是原挑战，解密得到Δ∥0或0∥Δ，立即揭示选择位。组件安全不等于组合对组件顺序的绑定。",
+    "knowledgePoint": "分块并行加密的CCA组合漏洞",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习9.7（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=189",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-9-8",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · OFB、CBC、CTR的可塑性与CCA",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "按整块模式、不额外加认证，分别考察OFB、CBC、CTR。挑战只含一块数据，左明文0、右明文Δ₀≠0。取非零扰动Δ。哪项合并给出三种模式的合法CCA攻击？",
+    "options": [
+      {
+        "id": "A",
+        "text": "OFB/CTR翻转载荷为c₁⊕Δ，CBC翻转IV为c₀⊕Δ；解密新密文都得到原明文⊕Δ，可还原挑战，优势1"
+      },
+      {
+        "id": "B",
+        "text": "OFB/CTR只能通过求逆分组密码解密，所以翻转载荷没有可预测效果"
+      },
+      {
+        "id": "C",
+        "text": "CBC改IV必被拒绝，因为IV承担认证标签功能"
+      },
+      {
+        "id": "D",
+        "text": "三种模式都仅允许原密文解密，任何一位变化都自动返回错误"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "本项目编解：OFB与CTR将密钥流异或明文，改载荷等价于同位改明文；CBC解密首块F⁻¹(k,c₁)⊕c₀，改IV有同样效果。Δ非零保证提交的密文不同于原挑战，解密再异或Δ即可恢复原消息。",
+    "knowledgePoint": "OFB、CBC、CTR的可塑性与CCA",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习9.8（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=189",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-9-10",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 双层置换掩码的CCA恢复",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "源方案Enc(k,m)取均匀r，输出(a=F(k,r),b=r⊕F(k,m))，F是λ位置换，记D=F⁻¹(k,·)。哪项给出正确解密及可恢复挑战m的CCA流程？加密查询可提交左右相同消息。",
+    "options": [
+      {
+        "id": "A",
+        "text": "直接把受保护原挑战(a,b)交解密即可，CCA定义允许这么做"
+      },
+      {
+        "id": "B",
+        "text": "先猜出F的全部密钥，再执行原方案解密，这是唯一可能攻击"
+      },
+      {
+        "id": "C",
+        "text": "Dec(a,b)=D(b⊕D(a))；若b≠0，先解密(a,0)得t，再加密t得(a′,b′)，a′≠a时解密(a′,b′⊕b)便得m"
+      },
+      {
+        "id": "D",
+        "text": "Dec(a,b)=D(a)⊕b；因为r均匀，所以所有不同密文解密都不含原m信息"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "本项目编解：先求D(a)=r，再D(b⊕r)=m。合法解密(a,0)给t=D(r)，故加密t的b′=r′⊕F(t)=r′⊕r；新组合b′⊕b=r′⊕F(m)，配a′=F(r′)解密恰为m。b≠0及a′≠a使两次解密均非受保护加密输出，失败分支概率至多2/2^λ。",
+    "knowledgePoint": "双层置换掩码的CCA恢复",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习9.10（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=190",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-9-11",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 解密畸形对泄漏掩码密钥",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "F为安全λ位分组置换，k₁、k₂独立均匀。加密取r，输出(c₁=F(k₁,r),c₂=F(k₁,r⊕m⊕k₂))。哪项给出正确解密与优势1的CCA攻击？取Δ≠0，可先发解密查询再请求挑战。",
+    "options": [
+      {
+        "id": "A",
+        "text": "只有密钥k₂碰巧为0时才能比较两密文相等，其他密钥全安全"
+      },
+      {
+        "id": "B",
+        "text": "解密F⁻¹(k₁,c₁)⊕F⁻¹(k₁,c₂)⊕k₂；先解密任意(a,a)得到k₂，再挑战(k₂,k₂⊕Δ)，用c₁=c₂判断左右"
+      },
+      {
+        "id": "C",
+        "text": "解密只需c₁⊕c₂；对角密文(a,a)没有任何固定含义"
+      },
+      {
+        "id": "D",
+        "text": "由于使用两个独立密钥，不可能有多项式次数的CCA攻击"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "本项目编解：逆两个分量后异或抵消r，再异或k₂恢复m。任意相等分量解密为k₂，所以可在尚无挑战黑名单时获得它。接着左消息k₂使两次F输入相同，右消息相差Δ，因此相等测试完全区分。",
+    "knowledgePoint": "解密畸形对泄漏掩码密钥",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习9.11（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=190",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-9-14",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 一致性比较的加密组合仍可泄漏",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "Σ₁、Σ₂各自正确且CCA安全，明文空间相同并有两个等长不同消息u、v，密钥独立。组合输出两者对同一m的密文；解密两路，只有还原值相同才返回，否则错误。哪项正确说明该组合仍不保证CCA安全？",
+    "options": [
+      {
+        "id": "A",
+        "text": "取(u,v)挑战(c₁,c₂)，再取u的合法密文(d₁,d₂)，对新组合(c₁,d₂)解密；左侧接受u、右侧拒绝，除可忽略重合外揭示选择位"
+      },
+      {
+        "id": "B",
+        "text": "两个CCA方案加一致性比较必定CCA安全，任何新组合都无法比较内部明文"
+      },
+      {
+        "id": "C",
+        "text": "不同分量采用独立密钥，所以它们解密结果永远不可能相等"
+      },
+      {
+        "id": "D",
+        "text": "攻击只在底层某一方案已经不正确时才成立"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "本项目编解：新组合未改c₁的内容，而用u的第二分量作探针：第一路若来自u则通过一致性，否则与u不符而拒绝。整个二元组通常不是受保护输出；底层CPA安全保证重加密的相同消息密文重合可忽略。比较结果本身成为选择明文相等性oracle。",
+    "knowledgePoint": "一致性比较的加密组合仍可泄漏",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习9.14（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=191",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-12-1",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 关联数据边界歧义攻击",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "Enc-then-MAC+AD对CBC密文c=c₀∥c₁∥…∥c_ℓ计算t=MAC(k_m,d∥c)，验证后正常CBC解密；d原先限定固定长。现在允许任意长d，攻击者选至少两块明文，不攻击MAC本身。哪项修改给出有效新关联数据/密文及原标签？",
+    "options": [
+      {
+        "id": "A",
+        "text": "令d′=d∥c₀、c′=c₁∥…∥c_ℓ并保留t；MAC输入不变，而c₁成为新IV，解出原m₂…m_ℓ"
+      },
+      {
+        "id": "B",
+        "text": "只要MAC安全，任何对(d,c)边界的移动都会自动使标签无效"
+      },
+      {
+        "id": "C",
+        "text": "把标签丢掉后直接改明文，因CBC安全所以验证仍通过"
+      },
+      {
+        "id": "D",
+        "text": "只有保持d长度固定时，上述移动才仍是允许的新关联数据"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "本项目编解：d′∥c′与d∥c逐字相同，故原标签验证通过。新CBC把原c₁当IV，第一恢复块是D(c₂)⊕c₁=m₂，之后同理。新d和新c不同于原加密记录，已经破坏认证，而非产生了MAC碰撞或伪造新MAC输入。",
+    "knowledgePoint": "关联数据边界歧义攻击",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习12.1（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=237",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "JOY-20210103-12-4",
+    "category": "密码学基础",
+    "chapter": "已有公开题 · 公开Poly-UHF输出的盐恢复",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "Poly-UHF在素数p>2^λ上运算，把输入分成λ位块x_{d−1}…x₀，初始y=1，依次y←s·y+x_i mod p，返回y，盐s∈Z_p保持秘密。攻击者可选输入并看真实输出。哪项恢复s的方法正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "必须先收集约√p个随机输入，任何单次查询都不会泄漏s"
+      },
+      {
+        "id": "B",
+        "text": "查询全零块的输出为s²，因此还必须求离散对数"
+      },
+      {
+        "id": "C",
+        "text": "UHF定义已经保证隐藏盐的选择输入输出接口安全，所以不可能恢复"
+      },
+      {
+        "id": "D",
+        "text": "仅查询一个全零λ位块；输出为s·1+0 mod p=s，已得到整个盐"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "本项目编解：一个输入块意味着循环恰执行一次，起值1经乘s加0后就是s，不是s²。UHF只要求先固定不同输入后再选随机盐时碰撞概率小，并不提供可公开查询所有输出的PRF或MAC安全。",
+    "knowledgePoint": "公开Poly-UHF输出的盐恢复",
+    "source": "已有公开题｜Mike Rosulek《The Joy of Cryptography》2021-01-03旧稿练习12.4（中译；选择题选项及解析由本项目编排；CC BY-NC-SA 4.0）",
+    "referenceUrls": [
+      "https://joyofcryptography.com/pdf/book.pdf#page=237",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2009-Q2-01",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · 能力与最小权限",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 6.893 Fall 2009 Quiz II 的 KeyKOS/KeyNIX 模型。Bob 将特权分离的 Zoobar 服务移到该系统，希望启动器能为服务设置一个受限目录环境，又不赋予它整个 Unix 根用户权限。题设允许按具体对象授予能力（capability）。以下哪种改法最符合官方解答所强调的改进？",
+    "options": [
+      {
+        "id": "A",
+        "text": "仍让启动器持有整个顶层根目录的能力，只在文档中要求它不要访问其他目录"
+      },
+      {
+        "id": "B",
+        "text": "只把启动器的 Unix 用户名改成 nobody，就认为目录隔离与能力集合自动正确"
+      },
+      {
+        "id": "C",
+        "text": "只授予启动器目标目录的能力，不授予顶层根目录能力，使其不必为该操作拥有泛化 root 权限"
+      },
+      {
+        "id": "D",
+        "text": "让所有服务共享一个全局 root 能力，以免不同服务之间发生权限不足"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "官方解答要点（译述）：KeyKOS 允许把特定目录能力交给服务启动器，而不交出顶层根目录权限，避免为设置目录环境而赋予完整 root 权限。项目解释：本题选取这一官方方案作为唯一正确项；能力具体指向受控对象，权限须由实际持有的能力决定，不能仅靠用户名或使用约定代替。",
+    "knowledgePoint": "对象能力、最小权限、服务启动信任边界",
+    "source": "已有公开题｜MIT OpenCourseWare · 原卷6.893 Fall 2009；收录于6.858 Fall 2014归档 · Quiz II 原题1 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/ba717089ed90ed3a5b42a6149e78339e_MIT6_858F14_q09-2_sol.pdf#page=2",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q09-2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2009-Q2-02",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · Kerberos双向认证",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 6.893 Fall 2009 Quiz II 的 Kerberos 邮件访问情境。Bob 已经取得用于邮件服务器的会话密钥 Kc,s，并向服务器提供包含本次时间戳 t 的认证材料。Alice 能观察和修改网络包，但不知道 Kc,s，也没有攻破 KDC 或服务器。Bob 怎样据原协议的服务器响应确认对端不是 Alice 冒充的？",
+    "options": [
+      {
+        "id": "A",
+        "text": "对端把 t+1 以明文发回来即可，因为时间戳在每次请求中不同"
+      },
+      {
+        "id": "B",
+        "text": "对端返回用 Kc,s 加密的 t+1，Bob 用本次会话密钥验证它"
+      },
+      {
+        "id": "C",
+        "text": "对端原样回显 Bob 发来的服务票据即可，无须证明知道会话密钥"
+      },
+      {
+        "id": "D",
+        "text": "只检查响应包源 IP 地址与邮件服务器相同即可"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "官方解答要点（译述）：服务器返回 {timestamp+1}Kc,s，Alice 无法伪造。项目解释：验证的是对方掌握此会话的秘密，并将响应关联本次认证；明文算术、重放已有票据或来源地址都不是相同的持钥证明。本题限定课程的 Kerberos 报文表示，不把所有现代部署的报文格式逐字等同。",
+    "knowledgePoint": "Kerberos服务器证明、会话密钥、网络攻击者模型",
+    "source": "已有公开题｜MIT OpenCourseWare · 原卷6.893 Fall 2009；收录于6.858 Fall 2014归档 · Quiz II 原题2 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/ba717089ed90ed3a5b42a6149e78339e_MIT6_858F14_q09-2_sol.pdf#page=3",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q09-2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2009-Q2-04",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · 凭据撤销与票据生命周期",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 6.893 Fall 2009 Quiz II 的连续情境：Alice 记录过 Bob 的旧 Kerberos 流量，后来获知旧口令并已取得可用的 Bob 身份票据及相关会话密钥。Bob 现在改了 Kerberos 口令，并阻止 Alice 再截获 Bob 的后续流量；没有额外吊销已发票据。关于 Alice 此后能否读取 Bob 的新邮件，哪项最准确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "仍可能直接连接邮件服务器并使用尚未过期的有效票据；改口令不必然立刻撤销它们"
+      },
+      {
+        "id": "B",
+        "text": "立刻不可能，因为所有旧票据都由新口令重新加密，服务器会自动拒绝旧票据"
+      },
+      {
+        "id": "C",
+        "text": "只要知道旧口令，就可在所有票据过期且KDC同步后永久取得新票据"
+      },
+      {
+        "id": "D",
+        "text": "不可能，因为一旦不能旁听Bob的网络包，Alice就不能向邮件服务器主动发请求"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "官方解答要点（译述）：Alice 可使用尚未过期的 Bob 身份票据主动连接邮件服务器；慢速副本复制也可能使她暂时从副本 KDC 取得新票据。项目解释：口令变更、票据有效性与后续流量的可观察性是三个不同条件，不能把改口令等同即时撤销所有已发认证材料。",
+    "knowledgePoint": "口令变更与会话撤销、Kerberos有效期、复制延迟",
+    "source": "已有公开题｜MIT OpenCourseWare · 原卷6.893 Fall 2009；收录于6.858 Fall 2014归档 · Quiz II 原题4 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/ba717089ed90ed3a5b42a6149e78339e_MIT6_858F14_q09-2_sol.pdf#page=4",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q09-2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2010-Q2-04-05",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · SQL注入的依赖追踪",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2010 Quiz II 的 Backtracker/Zoobar 场景。网站有许多用户同时活动，SQL 注入篡改了某一用户的资料；原系统把整个数据库当成一个文件对象建立依赖图，难以定位入口。若只要求改进 SQL 注入追踪，哪种设计同时解释了原问题并符合官方改进方案？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只要把整库文件换一个随机文件名，依赖就会自然按用户分开"
+      },
+      {
+        "id": "B",
+        "text": "只记录更多全库文件读写次数，仍把所有记录合为一个数据库节点"
+      },
+      {
+        "id": "C",
+        "text": "只对最终被篡改页面截图，不记录请求与数据库操作的关联"
+      },
+      {
+        "id": "D",
+        "text": "在图中把数据库行作为独立对象，并在SQL客户端/运行时记录每次查询对受影响行的读写依赖"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "官方解答要点（译述）：原系统把整个数据库合为一个文件，所有碰过数据库的进程都会互相产生依赖，难定位篡改某行的请求。官方建议把各数据库行表示为独立对象，在例如 PHP 的 SQL 客户端库记录每次查询涉及的行级依赖。项目解释：关键是对象粒度和边的语义，不只是增加同一粗节点的日志量。",
+    "knowledgePoint": "依赖图粒度、数据库行级溯源、HTTP请求归因",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2010 · Quiz II 原题4–5（整合） · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/624ced40bac581c9a61e8b982831252c_MIT6_858F14_q10-2_sol.pdf#page=3",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q10-2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2010-Q2-06",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · XSS蠕虫的跨请求溯源",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2010 Quiz II：Zoobar 资料蠕虫通过 XSS 在用户浏览器中执行，再发请求篡改其他资料。服务器侧已能记录 HTTP 请求执行与数据库行的依赖，但还缺失浏览器内发生的传播。哪种补充最符合官方建议？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只扩大服务器日志文件容量，继续不表示任何客户端状态"
+      },
+      {
+        "id": "B",
+        "text": "只把HTTPS改成HTTP，依赖图就会自动出现所有浏览器动作"
+      },
+      {
+        "id": "C",
+        "text": "为浏览器会话建立对象，例如以session ID代表该浏览器状态，并记录每次HTTP请求执行与对应会话对象的依赖"
+      },
+      {
+        "id": "D",
+        "text": "只按服务器IP聚合全部请求，从图中删除用户会话标识"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "官方解答要点（译述）：XSS传播含有服务器日志看不到的浏览器一侧，应给浏览器或其会话一个图对象，并把处理HTTP请求的执行对象与会话对象建立依赖。项目解释：服务器行级对象解决数据库内部粒度，不能独自补出跨请求客户端执行的关联；两层需要共同表示。",
+    "knowledgePoint": "XSS跨端传播、会话依赖对象、服务端审计盲区",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2010 · Quiz II 原题6 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/624ced40bac581c9a61e8b982831252c_MIT6_858F14_q10-2_sol.pdf#page=3",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q10-2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2010-Q2-07",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · 远程证明与通道绑定",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2010 Quiz II 的完整性度量协议。客户端通过连接 Ben 服务器的 SSL 通道收到 TPM 签名度量响应，并成功验证签名、挑战新鲜性及度量列表的一致性；假定 TPM 芯片和认证机构未被攻破。但协议没有额外把返回的 TPM 身份绑定为当前 SSL 对端，攻击者可以转发证明消息。客户端能安全推出什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "当前SSL对端必然就是具有该软件度量列表的机器，不可能转发别人的证明"
+      },
+      {
+        "id": "B",
+        "text": "存在一台合法TPM机器具有匹配的度量列表，但仅此尚不足以证明它就是当前SSL连接的Ben服务器"
+      },
+      {
+        "id": "C",
+        "text": "收到度量列表便说明其中每个软件都不存在任何漏洞"
+      },
+      {
+        "id": "D",
+        "text": "只要验证了TPM签名，服务器今后的所有运行状态就永远可信"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "官方解答要点（译述）：攻击者可把完整性证明消息转发给另一台未被攻破的机器，因此客户端仅知道某个合法TPM对应给定列表，不能确定这就是连接的那台服务器。项目解释：响应新鲜、签名正确与其所属机器已绑定当前通道是不同性质；合法度量也不等于无漏洞或永久可信。",
+    "knowledgePoint": "TPM证明、relay攻击、实体与安全通道的绑定",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2010 · Quiz II 原题7 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/624ced40bac581c9a61e8b982831252c_MIT6_858F14_q10-2_sol.pdf#page=6",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q10-2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2011-Q2-08",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · Tor与端到端保护",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2011 Quiz II 的历史场景：用户从可信来源安装 Tor，用浏览器通过 Tor 登录一个仅使用普通 HTTP、没有 HTTPS 保护的站点。忽略 Tor 客户端本身的漏洞。与“使用了Tor所以登录内容必然保密”相比，哪种威胁最符合官方解答？",
+    "options": [
+      {
+        "id": "A",
+        "text": "站点只要放在Tor之后，就无法收到浏览器发来的任何HTTP内容"
+      },
+      {
+        "id": "B",
+        "text": "只要入口节点可信，出口节点就无法看到离开Tor后的明文"
+      },
+      {
+        "id": "C",
+        "text": "登录请求的Cookie一旦走过Tor就自动获得HttpOnly和Secure属性"
+      },
+      {
+        "id": "D",
+        "text": "恶意出口节点可观察或篡改未受HTTPS保护的站点连接"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "官方解答要点（译述）：恶意出口节点能截获未由HTTPS保护的连接。项目解释：Tor保护用户与转发路径相关的某些隐私目标，不会替普通HTTP自动建立到目标站点的TLS认证与加密。本题显式保留原解的非HTTPS条件，不能套用现代某站会自动升级HTTPS的外部事实。",
+    "knowledgePoint": "分层威胁模型、Tor出口、HTTPS端到端保护",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2011 · Quiz II 原题8 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/339ef1f79bd24248a123a38795567efc_MIT6_858F14_q11-2_sol.pdf#page=6",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q11-2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2011-Q2-09",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · 无状态浏览器指纹",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2011 Quiz II：用户通过 Tor 先访问社交站点，再换一条新 Tor 电路访问论坛；每次换站前清空 Cookie、HTML5 客户端存储和历史等持久状态。两站可串通，浏览器仍会向页面暴露当时可用的用户代理、插件组合、窗口尺寸等特征。无软件漏洞且双方访问量很大时，两站还能用什么关联两次访问？",
+    "options": [
+      {
+        "id": "A",
+        "text": "组合浏览器可观察特征建立指纹，再比较两站记录；不必依靠重新读到同一Cookie"
+      },
+      {
+        "id": "B",
+        "text": "直接在论坛页面读取已清空的社交网站Cookie，任何跨源页面都能这样做"
+      },
+      {
+        "id": "C",
+        "text": "仅因两次都使用Tor，就已能确定全球所有访问属于同一用户"
+      },
+      {
+        "id": "D",
+        "text": "只要换了Tor电路，两站收到的所有浏览器可观察特征必然全部随机化"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "官方解答要点（译述）：浏览器的用户代理、插件、窗口尺寸等可用于指纹识别，可能强关联两次访问。项目解释：删除已保存标识与降低当前可观察特征的识别度是不同防护；指纹是概率关联，不等于对所有用户都能唯一确定身份。",
+    "knowledgePoint": "浏览器指纹、持久状态清理与可链接性",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2011 · Quiz II 原题9 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/339ef1f79bd24248a123a38795567efc_MIT6_858F14_q11-2_sol.pdf#page=6",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q11-2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2011-Q2-11",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · 密封状态的回滚攻击",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2011 Quiz II 的 TrInc 设备设计。设备用 TPM 把全部计数器和私钥等状态密封到只允许正确软件启动后解开的密文，关机时存到硬盘；TPM、CPU与DRAM不可篡改，软件无漏洞，但攻击者能复制并替换硬盘内容。仅做上述密封而没有防回滚状态时，哪种攻击仍能破坏TrInc的计数单调性？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只修改密文中任意字节，TPM便一定把它解成攻击者指定的新计数"
+      },
+      {
+        "id": "B",
+        "text": "必须先破解TPM主密钥，否则硬盘上任何旧状态都不可能再次被接受"
+      },
+      {
+        "id": "C",
+        "text": "保存较早的完整密封状态，设备使用后再把旧副本放回，使正确软件解开有效但过时的计数器状态"
+      },
+      {
+        "id": "D",
+        "text": "只重复读取当前计数器，不更改任何存储内容，计数器便必然减少"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "官方解答要点（译述）：保存并恢复旧的密封状态，会让设备接受完整但过时的计数器值。项目解释：密封绑定启动软件或保护密文内容，不自动证明这份状态是最新；防回滚需要与可恢复磁盘副本之外的可信新鲜性状态结合。",
+    "knowledgePoint": "完整性与新鲜性、TPM密封、单调计数、防回滚",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2011 · Quiz II 原题11 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/339ef1f79bd24248a123a38795567efc_MIT6_858F14_q11-2_sol.pdf#page=8",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q11-2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2012-Q2-02",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · 隐藏服务与会合点信任",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2012 Quiz II 的 Tor 隐藏服务模型。Alyssa 控制一个会合点，把其地址经介绍点交给目标隐藏服务，准备从随后到来的连接记录隐藏服务的真实IP。题设隐藏服务按原设计经足够数量的随机节点建立新的Tor电路，并适当轮换；Alyssa没有同时控制其余电路节点。这个计划为何不足以直接得到真实IP？",
+    "options": [
+      {
+        "id": "A",
+        "text": "介绍点必须把隐藏服务真实IP明文交给会合点，因此计划一定成功"
+      },
+      {
+        "id": "B",
+        "text": "隐藏服务会通过自己的Tor电路到达会合点，会合点所见连接不等于服务主机直接连来"
+      },
+      {
+        "id": "C",
+        "text": "只要是隐藏服务，会合点就完全收不到任何网络包"
+      },
+      {
+        "id": "D",
+        "text": "Tor只加密应用数据，不改变服务主机与会合点间的直接TCP对端"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "官方解答要点（译述）：隐藏服务不是以真实主机直连会合点，而是先建立到该点的Tor电路；原解要求足够随机节点及适当轮换。项目解释：一个中继看到相邻网络对端不等于看到最终服务端点，结论不排除更多节点串通或另外的流量相关攻击。",
+    "knowledgePoint": "Tor会合协议、可见相邻节点与端点身份",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2012 · Quiz II 原题2 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/1228a9016c6a2043ceeb4865949e9fc6_MIT6_858F14_q12-2_sol.pdf#page=2",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q12-2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2012-Q2-10-11",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · 沙箱属性检查的转换时序",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2012 Quiz II 的 JavaScript 沙箱。受限代码的 base[key] 会经过属性名检查。原题给出的 key 是带状态的对象，其 toString() 每次可返回不同字符串：检查时返回允许的属性名，实际属性访问时返回危险的constructor。检查实现若多次对同一个对象隐式字符串化，会产生检查与使用不一致。哪项修复符合官方建议？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只在危险属性名单后再多调用一次key.toString()，允许最后一次重新决定实际访问的键"
+      },
+      {
+        "id": "B",
+        "text": "检查对象的typeof是object就直接放行，因为对象不等于字符串constructor"
+      },
+      {
+        "id": "C",
+        "text": "在受信任入口先可靠地将key字符串化一次，以该同一个字符串执行检查和最终属性访问"
+      },
+      {
+        "id": "D",
+        "text": "只重命名代码中出现的变量名，不处理动态属性访问"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "官方解答要点（译述）：bracket_check 没有在检查前可靠地把属性键转换成一次性的字符串，导致 key 对象在检查与访问阶段给出不同名字；官方包装方案先 String(s)，再交给原检查。项目解释：安全判定必须约束最终实际使用的值，多做几次可变转换不等于更安全。",
+    "knowledgePoint": "对象到属性键转换、TOCTOU、沙箱中介一致性",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2012 · Quiz II 原题10–11（整合） · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/1228a9016c6a2043ceeb4865949e9fc6_MIT6_858F14_q12-2_sol.pdf#page=7",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q12-2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-01",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · XSS的同源数据外泄通道",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2013 Quiz II 的 Zoobar 模型：反射型XSS允许攻击者代码以zoobar.com权限在受害者页面执行并读取该实验Cookie。浏览器禁止该页面一切跨源请求，包括图片、脚本、表单、链接和导航；不允许网络或DNS攻击，也不利用另一漏洞。Zoobar允许用户更新自己的简介，其他用户能查看该简介。攻击者仍可怎样取得Cookie？",
+    "options": [
+      {
+        "id": "A",
+        "text": "必须让页面跨源导航到攻击站点，浏览器不会把导航算成请求"
+      },
+      {
+        "id": "B",
+        "text": "把Cookie写进受害者在Zoobar上的简介，再由攻击者稍后访问该同源站点的简介页面读取"
+      },
+      {
+        "id": "C",
+        "text": "让Cookie自动通过TLS证书发送给所有网页，完全不经过请求"
+      },
+      {
+        "id": "D",
+        "text": "既然禁止跨源请求，任何同源读写都不可能泄漏信息"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "官方解答要点（译述）：把受害者Cookie保存到其Zoobar简介，再由攻击者访问简介取回。项目解释：攻击数据的最终接收者可以通过站点已有的共享功能读取，外泄不必在受害者浏览器里直接发往另一个源。全禁跨源请求并未修复以站点权限运行的不可信脚本。",
+    "knowledgePoint": "同源权限不等于数据用途安全、存储型外泄中继",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2013 · Quiz II 原题1 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=2",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-02",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · 动态eval的沙箱边界",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2013 Quiz II 的实验JavaScript子集沙箱。现有受信任重写器能对该子集正确实施限制，运行时代码可能拼出事先无法静态确定的字符串，并需要在同一受限变量环境中求值。若必须保留这类动态eval能力，哪种设计符合官方可行方案？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只重写最初页面源码，随后把任意运行时字符串直接交给原生eval"
+      },
+      {
+        "id": "B",
+        "text": "禁止字符串中出现单词alert，就认为所有动态代码都已满足整个沙箱策略"
+      },
+      {
+        "id": "C",
+        "text": "在不可信代码里提供一个名为safeEval的函数，但允许它被替换为原生eval"
+      },
+      {
+        "id": "D",
+        "text": "把重写器放进受信任运行库，每个动态字符串先按同一策略重写并映射受限环境，再只执行重写后的代码"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "官方解答要点（译述）：在受信任库实现重写器，sandbox_eval 先重写运行时字符串再调用真正eval；受限解释器是另一可行解。项目解释：动态生成是新的代码入口，不能只审初始脚本。环境映射和求值语义也必须纳入设计，不能仅凭一个安全名称或关键词过滤。",
+    "knowledgePoint": "动态代码生成、完整中介、受信任计算基",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2013 · Quiz II 原题2 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=3",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-08",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · 逐字符口令验证的时间泄漏",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2013 Quiz II 的口令存储方案：服务器保存salt及每个字符的PBKDF2链中间值；check先核对输入长度，再按字符依次计算PBKDF2，某一字符不匹配就立即返回失败。每次PBKDF2约需50毫秒。攻击者不能读取存储值，但可以多次提交口令并观察响应耗时和成功/失败。这个方案的主要弱点是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "每字符调用PBKDF2会自动使全部口令验证等时，不存在可观察区别"
+      },
+      {
+        "id": "B",
+        "text": "只要salt公开，就能从salt直接解密出整个口令，完全不需猜测"
+      },
+      {
+        "id": "C",
+        "text": "先由长度拒绝的耗时差确定长度，再用逐前缀匹配导致的额外PBKDF2耗时逐字符猜测，末字符可由成功响应确认"
+      },
+      {
+        "id": "D",
+        "text": "PBKDF2的输出一定暴露在HTTP响应体，故唯一攻击是直接读取响应字段"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "官方解答要点（译述）：利用正确长度比较慢和正确前缀进入下一字符计算的时间差，逐字符猜测口令。项目解释：迭代KDF只提高每次尝试成本，早返回仍暴露已匹配前缀；最后字符不必产生额外一次KDF，可用最终成功/失败区分。",
+    "knowledgePoint": "早退出时间侧信道、口令前缀oracle、整体验证设计",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2013 · Quiz II 原题8 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=7",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-09",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · 链路完整性与端到端完整性",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2013 Quiz II 的 Tor 论文模型：相邻中继之间用TLS保护链路，经过电路的cell还使用洋葱加密；流的两端另检查端到端完整性。为何仅有每跳TLS仍不足以替代后者？",
+    "options": [
+      {
+        "id": "A",
+        "text": "恶意中继本身是相邻TLS会话的一端，仍可能修改cell后在下一跳合法发送；端点检查用于发现跨电路受控篡改等行为"
+      },
+      {
+        "id": "B",
+        "text": "TLS在任何情况下都不提供完整性，因此每跳TLS没有任何作用"
+      },
+      {
+        "id": "C",
+        "text": "只要每跳TLS使用同一算法，中间节点就都自动成为可信端点"
+      },
+      {
+        "id": "D",
+        "text": "端到端完整性只用于减少带宽，与恶意修改没有关系"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "官方解答要点（译述）：恶意中继可能以有规律方式改变cell密文，再观察出口对应损坏，用作关联；流两端需检查完整性。项目解释：TLS保护的是相邻双方之间的链路，不自动证明这些双方都诚实，也不替不同端点之间的内容作同一信任保证。",
+    "knowledgePoint": "逐跳与端到端信任、恶意中继、标记相关攻击",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2013 · Quiz II 原题9 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=9",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-13",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · 加密数据库的查询能力",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2013 Quiz II 的 CryptDB 模型。服务器保存加密employee表，代理持有转换所需密钥；name、SSN、salary各有支持不同操作的洋葱表示。要执行 SELECT SUM(salary) FROM employee WHERE name='Alice'，哪项组合最符合官方查询重写思路？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把全部name与salary先解密成服务器明文，才能进行任何聚合"
+      },
+      {
+        "id": "B",
+        "text": "只保留name最外层随机加密，服务器仍可直接判断其与Alice相等"
+      },
+      {
+        "id": "C",
+        "text": "对name使用允许相等比较的确定性表示，并对salary使用同态加法/聚合表示，代理准备相应常量和去层"
+      },
+      {
+        "id": "D",
+        "text": "把salary换成任意普通AES密文，再让SQL原生SUM直接得到正确明文总和"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "官方解答要点（译述）：name需暴露支持确定性比较的层，代理加密Alice常量；SUM改用salary_hom上的CRYPTDB_SUM。项目解释：不同操作使用相应表示，并非任何密文直接接受普通算术。官方SQL示意中的表名/列名还需按系统规则处理，本题考察操作能力组合。",
+    "knowledgePoint": "CryptDB查询重写、确定性相等、同态聚合、泄漏代价",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2013 · Quiz II 原题13 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=12",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-14",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · 加密操作不能任意复合",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2013 Quiz II 的 CryptDB 模型。服务器有salary和ssn的同态加法表示与保序表示，但没有预存二者之和的保序列。对 WHERE salary+ssn>50，服务器须按条件真假筛选行。为什么不能仅因“能同态相加、也能比较保序密文”就直接完成这条查询？哪种补充符合官方方案？",
+    "options": [
+      {
+        "id": "A",
+        "text": "同态相加的结果天然就是保序密文，因此无需任何扩展"
+      },
+      {
+        "id": "B",
+        "text": "把同态结果任意按字节排序，必然等价于明文与50比较"
+      },
+      {
+        "id": "C",
+        "text": "只要使用全同态加密，服务器就自动看见加密布尔结果的明文真假"
+      },
+      {
+        "id": "D",
+        "text": "同态和仍属同态表示，不能自动作为保序表示比较；可由可信客户端取回解密后完成，或维护和的保序预计算列"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "官方解答要点（译述）：同态相加得到HOM值，不会自动成为OPE值，不能直接接上大于比较；可交给客户端完成或预计算和的OPE列。项目解释：这里否定的是既定服务器筛行方式，不是泛称FHE不能计算比较电路；它能得到加密布尔值但不会因此自动公开谓词结果。",
+    "knowledgePoint": "加密查询组合、表示转换、客户端求值与预计算",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2013 · Quiz II 原题14 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=12",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-15",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · 洋葱嵌套的操作对象",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2013 Quiz II：把CryptDB的多个洋葱改为一个三层嵌套表示 HOM(DET(OPE(m)))，最内层OPE、中层DET、最外层HOM；代理可按协议移除外层。关于在服务器上支持明文值的SUM、相等和大小比较，哪项符合官方结论？",
+    "options": [
+      {
+        "id": "A",
+        "text": "外层叫HOM，所以SUM、相等、大小比较都自动针对最内层明文正确进行"
+      },
+      {
+        "id": "B",
+        "text": "可去层使用相等和大小比较，但最外层HOM相加的是DET密文所表示的数值，不是原明文，不能据此得到明文SUM"
+      },
+      {
+        "id": "C",
+        "text": "只允许SUM，相等和大小比较都不可能"
+      },
+      {
+        "id": "D",
+        "text": "所有三种操作都不可能，因为任何洋葱都不能去层"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "官方解答要点（译述）：这种层序能支持DET相等与OPE顺序，却不能对原明文同态求和，因为HOM封装的消息实际是DET密文。项目解释：同态性质适用于该层的输入消息，不会穿透任意非同态内部层自动变成对最内层值的同态性质。",
+    "knowledgePoint": "嵌套加密、同态函数实际作用域、查询表示设计",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2013 · Quiz II 原题15 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=13",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2014-Q2-01",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · 未认证密钥交换的服务器冒充",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2014 Quiz II 的Vault备份协议：客户端在普通TCP连接上与“服务器”进行Diffie–Hellman协商K，没有另外验证服务器身份；随后把s=(文件名,文件内容,用户名,口令,随机数)连同HMACK(s)一起用K加密发送。真正服务器会验口令与HMAC，并在累计多次口令错误后锁账户。主动网络攻击者怎样最直接地取得口令？",
+    "options": [
+      {
+        "id": "A",
+        "text": "必须先对正常DH求出离散对数，其他途径都被HMAC排除"
+      },
+      {
+        "id": "B",
+        "text": "只要让服务器错验11次口令，锁定过程就自动把正确口令发给攻击者"
+      },
+      {
+        "id": "C",
+        "text": "冒充服务器与客户端协商自己知道的K，再解开客户端主动发送的口令；真正服务器的错误次数限制无助于此"
+      },
+      {
+        "id": "D",
+        "text": "只能从明文TCP首部读取口令，因为加密消息内永远不存在认证问题"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "官方解答要点（译述）：Vault未认证服务器身份，中间人可冒充它窃取口令。项目解释：HMAC证明消息与本次K一致，却不说明K是同真正服务器建立的；攻击者参与自己那一份DH即可解读客户端按协议发给自己的秘密，不需要破解DH或猜错口令。",
+    "knowledgePoint": "认证与加密的区别、DH中间人、持钥不等于实体身份",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2014 · Quiz II 原题1 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/2efbc3b1567745589cf4ba55cd6dc819_MIT6_858F14_q14_2_sol.pdf#page=2",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q14_2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2014-Q2-02",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · 可控挑战与跨账户预计算",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2014 Quiz II 的口令挑战协议：客户端发用户名和一个64位randomNumber，服务器以password+randomNumber为种子初始化公开算法的确定性PRNG，返回前8字节。用户名不进入种子，多个服务器采用同一协议，服务器接受客户端自行选择的挑战。攻击者持有常用用户名和口令字典，怎样建立可跨用户/服务器复用的预计算表？",
+    "options": [
+      {
+        "id": "A",
+        "text": "对每个候选口令和固定挑战0预先计算响应；随后对各用户名也发挑战0，用返回字节查候选口令"
+      },
+      {
+        "id": "B",
+        "text": "每次必须等服务器独立生成不可控随机数，因而不能选择固定挑战"
+      },
+      {
+        "id": "C",
+        "text": "只改变用户名即可保证相同口令产生完全不同响应，因为用户名自动参与所有PRNG"
+      },
+      {
+        "id": "D",
+        "text": "必须先偷到服务器文件，否则公开PRNG算法完全没有可利用信息"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "官方解答要点（译述）：攻击者选固定随机数0，预先计算每个常用口令的前8字节响应，再向不同用户名发相同挑战查表。项目解释：参数叫randomNumber不保证由可信方随机选取；用户名不入种子，使相同口令的响应可跨账户复用。短响应可能有碰撞，查到的是候选，不应夸称数学上唯一。",
+    "knowledgePoint": "挑战可控、确定性口令oracle、预计算复用",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2014 · Quiz II 原题2 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/2efbc3b1567745589cf4ba55cd6dc819_MIT6_858F14_q14_2_sol.pdf#page=3",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q14_2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2014-Q2-03-04",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · Tor下的TCP与浏览器指纹",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2014 Quiz II 的假设浏览器：HTTPS站foo嵌入攻击方HTTP脚本，浏览器明确允许这种混合脚本执行，但禁止它读写Cookie、DOM存储等持久客户端状态，也不让脚本服务器收发Cookie。用户分别以隐私与普通模式访问，流量均经Tor；攻击者不控制Tor节点。脚本仍能取得浏览器当次可观察特征并按允许方式报告。比较TCP指纹与浏览器指纹，哪项最准确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "攻击服务器看到的TCP参数来自用户原机器，换任何Tor电路都不会改变这一点"
+      },
+      {
+        "id": "B",
+        "text": "禁用持久状态后，客户端脚本不可能从任何当前接口观察差异"
+      },
+      {
+        "id": "C",
+        "text": "TCP与浏览器指纹都必须先读取相同Cookie，否则完全不能关联"
+      },
+      {
+        "id": "D",
+        "text": "攻击服务器的TCP对端通常是Tor出口，TCP指纹不直接反映用户栈；脚本仍可组合浏览器特征，概率关联两次访问"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "官方解答要点（译述）：目标服务器看到的TCP连接来自Tor出口，不是用户栈；攻击脚本可用Panopticlick式浏览器特征指纹关联访问。项目解释：禁用持久状态不等于统一所有当次可见特征；第三方脚本是否允许执行在题面作为历史假设给出，不能用现代混合内容拦截直接改判。",
+    "knowledgePoint": "观测层次、Tor出口TCP、无Cookie浏览器指纹",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2014 · Quiz II 原题3–4（整合） · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/2efbc3b1567745589cf4ba55cd6dc819_MIT6_858F14_q14_2_sol.pdf#page=4",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q14_2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2014-Q2-05",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · 匿名系统的共同失陷域",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2014 Quiz II。CloudCo在全球提供低延迟、高带宽、足够资源的Tor入口与出口，当前诚实执行协议。用户为改善性能，同时选用CloudCo入口和出口。为何即使不假定它现在恶意，也仍存在官方强调的隐私风险？",
+    "options": [
+      {
+        "id": "A",
+        "text": "高带宽必然使洋葱加密算法在数学上失效"
+      },
+      {
+        "id": "B",
+        "text": "只要运营者当前诚实，入口与出口永远不可能被同一个攻击者观察或攻破"
+      },
+      {
+        "id": "C",
+        "text": "两端集中于同一运营/失陷域，若其被攻破或两端流量被共同观测，可通过时序和流量统计关联入口与出口"
+      },
+      {
+        "id": "D",
+        "text": "只要中间还有非CloudCo节点，任何两端流量相关攻击都被绝对阻止"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "官方解答要点（译述）：控制或观测Tor电路首末两端可据流量相关去匿名；CloudCo被攻破会使大量用户暴露于同一风险。项目解释：忠实执行协议不等于两端观测独立，也不保证未来不被攻破；此攻击利用元数据关系，不必先解密所有应用内容。",
+    "knowledgePoint": "共同失陷、入口出口相关、性能与信任分散",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2014 · Quiz II 原题5 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/2efbc3b1567745589cf4ba55cd6dc819_MIT6_858F14_q14_2_sol.pdf#page=5",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q14_2_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2014-Q1-05-GROUP",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · OKWS的文件描述符传递",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2014 Quiz I 及论文中的OKWS既有设计：okd接受浏览器新连接，并将已连接的描述符交给长期运行的服务；启动时仍允许父进程在fork/exec时把既有描述符继承给子进程。现在Unix只取消运行中进程间的文件描述符传递，不改变其他机制，也不把架构改为每连接重新fork。原A–D判断中哪一个为真？",
+    "options": [
+      {
+        "id": "A",
+        "text": "服务将不可能向oklogd发送消息"
+      },
+      {
+        "id": "B",
+        "text": "服务将不可能获得到数据库代理的TCP连接"
+      },
+      {
+        "id": "C",
+        "text": "服务将不可能按既有分工获得到客户端浏览器的TCP连接"
+      },
+      {
+        "id": "D",
+        "text": "okd将不可能以非root用户运行"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "官方解答要点（译述）：A/B/D为False，仅C为True。项目解释：既有长期服务不能在启动时继承未来才接受的浏览器连接；启动继承及服务主动建立连接仍保留。因此不得将“取消一种动态转交机制”扩大成取消所有进程通信或强制root。",
+    "knowledgePoint": "OKWS特权分离、继承与动态描述符转交、服务权限",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2014 · Quiz I 原题5（A–D整组） · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原判断组整体中译，保留原陈述并整组作答；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/027a5ae96638b30c82002ee1cfc68554_MIT6_858F14_q14_1_sol.pdf#page=7",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q14_1_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2014-Q1-10",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · 点击劫持与输入界面重叠",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2014 Quiz I：恶意mashup父页面将邮件、电商、银行分别嵌入iframe；四者来源均不同，子站允许被嵌入，同源策略禁止相互直接篡改DOM。用户能看到银行界面并准备输入敏感信息。父页面可布置自己控制的前景界面。它仍可利用哪种UI攻击窃取输入，而无需直接读银行iframe的DOM？",
+    "options": [
+      {
+        "id": "A",
+        "text": "仅因是父页面，就自动取得所有跨源子iframe的DOM读取权"
+      },
+      {
+        "id": "B",
+        "text": "把三个iframe都改名为bank，浏览器便按同名允许跨源读取"
+      },
+      {
+        "id": "C",
+        "text": "只读取银行TLS私钥；iframe父子关系天然公开该密钥"
+      },
+      {
+        "id": "D",
+        "text": "在可见银行界面上叠放自己控制的透明输入界面，诱导用户把焦点和按键交给前景控件"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "官方解答要点（译述）：父mashup可在银行站点前叠放不可见iframe，收集用户以为在银行输入的按键。项目解释：攻击操纵用户的目标和焦点，未要求浏览器打破子页面的同源DOM隔离；接收按键的必须是攻击方控制且实际获焦点的前景控件。",
+    "knowledgePoint": "UI redressing、同源隔离与可信输入路径",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2014 · Quiz I 原题10 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/027a5ae96638b30c82002ee1cfc68554_MIT6_858F14_q14_1_sol.pdf#page=12",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q14_1_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2014-Q1-11",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · 被动资源升级为主动内容",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2014 Quiz I 的假想浏览器规则：X页面用img标签嵌入来自Y的资源；标签预期它是被动图片。但若响应MIME与标签不同，浏览器完全按Y返回的MIME解释，并允许因此把资源当脚本在X页面权限下执行。为什么这是一种不安全的类型处理策略？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只有X与Y使用相同域名才有风险，跨源脚本从不以嵌入页面权限执行"
+      },
+      {
+        "id": "B",
+        "text": "Y可把X愿意嵌入的被动资源升级成主动代码，取得X页面的执行权限，破坏X原先的信任决定"
+      },
+      {
+        "id": "C",
+        "text": "任何img标签都必须允许响应服务器执行任意脚本，否则图片不能显示"
+      },
+      {
+        "id": "D",
+        "text": "MIME只影响下载文件名，从不可能影响解释与执行"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "官方解答要点（译述）：响应方Y可以把X预期被动的内容变成以X权限执行的JavaScript。项目解释：嵌入标签及上下文是调用方安全决定的一部分，不能让不可信响应任意提升可执行能力。本题是假想规则，不描述现代浏览器会把普通img无条件按脚本执行。",
+    "knowledgePoint": "内容类型与执行权限、资源上下文、主动被动内容",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2014 · Quiz I 原题11 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/027a5ae96638b30c82002ee1cfc68554_MIT6_858F14_q14_1_sol.pdf#page=13",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q14_1_sol/"
+    ]
+  },
+  {
+    "id": "MIT-2014-Q1-12",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · 类型化SQL与代码数据分离",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2014 Quiz I 的 Ur/Web 论文模型。应用按语言提供的安全类型接口嵌入SQL，并可把用户或不可信来源的信息作为查询的数据使用；不引入不安全外部逃逸。为何“查询含有用户输入”不必然等同SQL注入？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只要程序使用任何强类型语言，所有拼接字符串生成SQL都自动安全"
+      },
+      {
+        "id": "B",
+        "text": "数据库能根据用户真实意图识别恶意输入，不需要语言或接口约束"
+      },
+      {
+        "id": "C",
+        "text": "SQL中出现引号才叫注入，所以只需删除所有单引号"
+      },
+      {
+        "id": "D",
+        "text": "语言区分查询代码与外部字符串的数据类型，安全组合/生成机制不把用户字符串直接重新解释为任意SQL代码"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "官方解答要点（译述）：Ur/Web区分外部字符串与可执行代码/SQL，避免把字符串直接误作查询语法。项目解释：安全来自这种特定语言接口的代码数据分离和生成约束，不是任意强类型语言都使字符串拼接自动安全，也不是无需业务校验。",
+    "knowledgePoint": "Ur/Web强类型嵌入、SQL结构与值、注入边界",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Fall 2014 · Quiz I 原题12 · MIT EECS；归档教师Nickolai Zeldovich · CC BY-NC-SA 4.0（原简答/设计题中译为单选，选项由本项目编排；必要历史条件明示；官方答案译述与项目详解区分）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/027a5ae96638b30c82002ee1cfc68554_MIT6_858F14_q14_1_sol.pdf#page=14",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q14_1_sol/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T08-P03-ABC",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 网络冗余与割点割边",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "原题要求为下列三种情形分别画出六节点网络，或说明不可能。将其合并判断：网络均为连通、无向网络，节点失效时删去该节点及其相邻链路，连通性只考察剩余节点。\n①任何一条链路失效后仍连通。\n②任何一条链路失效后仍连通，但存在一个节点失效会使网络不连通。\n③任何一个节点失效后仍连通，但存在一条链路失效会使网络不连通。\n哪一组可行性判断正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "①可行，②可行，③不可能。"
+      },
+      {
+        "id": "B",
+        "text": "①可行，②不可能，③可行。"
+      },
+      {
+        "id": "C",
+        "text": "三种都可行。"
+      },
+      {
+        "id": "D",
+        "text": "①不可能，②可行，③不可能。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：①可用六节点环；②可用一个三角形和一个四节点环共享一个节点；③不可能，因为存在桥会导致某个端点成为割点。\n\n编校说明：原六节点制图/不可能性题合并为可行性选择；明确失效后只考察剩余节点，未改变原网络规模。",
+    "knowledgePoint": "网络冗余与割点割边",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 08 Problem 3 A-C合并 · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor08_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/d06ec8894e84aaf2f54412139d0e191b_MIT6_02F12_tutor08_sol.pdf#page=2",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T08-P08-D",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · Little定律与分类平均时延",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "一位教授平均每天收到200封非垃圾邮件，其中50封需要回复。长期稳定观测中，待回复邮件平均积压100封。需要回复的邮件中，25%来自6.02课程，这些邮件平均1小时得到回复。其他需要回复的邮件平均多久得到回复？同时给出全部需回复邮件的平均回复时延。",
+    "options": [
+      {
+        "id": "A",
+        "text": "全部平均2天；其他邮件平均63小时40分。"
+      },
+      {
+        "id": "B",
+        "text": "全部平均半天；其他邮件平均15小时40分。"
+      },
+      {
+        "id": "C",
+        "text": "全部平均2天；其他邮件平均48小时。"
+      },
+      {
+        "id": "D",
+        "text": "全部平均2天；其他邮件平均36小时15分。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：对需回复这一队列用100/50得2天；按邮件数量比例加权，48=0.25×1+0.75×x，得x=63又2/3小时。\n\n编校说明：同一原题D的两小问合并，不把一套加权推导拆成多题。",
+    "knowledgePoint": "Little定律与分类平均时延",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 08 Problem 8 D i-ii合并 · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor08_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/d06ec8894e84aaf2f54412139d0e191b_MIT6_02F12_tutor08_sol.pdf#page=5",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T08-P10-A",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 串行瓶颈与包间隔",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "原图文字化：Sender—Switch链路双向速率10^8字节/秒、单向传播1毫秒；Switch—Receiver链路双向速率10^6字节/秒、单向传播10毫秒。节点处理时延忽略。发送端将两个1000字节包背靠背送出，包间空隙忽略，交换机队列没有其他包。接收端观察到第二包首比特与第一包首比特的到达间隔是多少？",
+    "options": [
+      {
+        "id": "A",
+        "text": "0.01毫秒。"
+      },
+      {
+        "id": "B",
+        "text": "1毫秒。"
+      },
+      {
+        "id": "C",
+        "text": "11毫秒。"
+      },
+      {
+        "id": "D",
+        "text": "12毫秒。"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：首条快链路每包发送0.01毫秒，第二包在第一包慢链路发送结束前已可用。瓶颈连续输出两包，其首比特间隔1000/10^6秒=1毫秒。\n\n编校说明：已视觉核对原PDF第6页图：10^8/10^6均为bytes/s，传播1/10毫秒，包长1000字节；仅采用A，B原解遗漏首链路数据发送时间未采用。",
+    "knowledgePoint": "串行瓶颈与包间隔",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 08 Problem 10 A · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor08_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/d06ec8894e84aaf2f54412139d0e191b_MIT6_02F12_tutor08_sol.pdf#page=6",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T09-P12-AB",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 随机退避状态转移",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "两个始终有包的节点使用课程的时隙ALOHA稳定化规则：成功后发送概率加倍但不超过p_max=0.8，碰撞后减半但不低于p_min=0.1，本时隙未发送则不变。各节点在该时隙独立决定发送。第n时隙p1=0.5、p2=0.3。以下哪组第n+1时隙的边缘概率分布正确？括号内是取得该新发送概率的概率。",
+    "options": [
+      {
+        "id": "A",
+        "text": "p1：0.8(0.35)、0.25(0.15)、0.5(0.50)；p2：0.6(0.15)、0.15(0.15)、0.3(0.70)。"
+      },
+      {
+        "id": "B",
+        "text": "p1：1(0.35)、0.25(0.15)、0.5(0.50)；p2：0.6(0.15)、0.15(0.15)、0.3(0.70)。"
+      },
+      {
+        "id": "C",
+        "text": "p1：0.8(0.35)、0.25(0.15)、0.5(0.50)；p2：0.6(0.35)、0.15(0.15)、0.3(0.50)。"
+      },
+      {
+        "id": "D",
+        "text": "p1：0.8(0.35)、0.1(0.15)、0.5(0.50)；p2：0.6(0.15)、0.1(0.15)、0.3(0.70)。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：独发成功事件为0.5×0.7和0.3×0.5，双方发送的碰撞事件为0.15；未发各自保持0.5和0.3。\n\n编校说明：将原题A、B两份状态分布合并；把课程成功加倍、碰撞减半及边界规则显式写入题面，保留原概率与上下界。",
+    "knowledgePoint": "随机退避状态转移",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 09 Problem 12 A-B合并 · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor09_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/1524661f19778fc7025a41b6ae83663e_MIT6_02F12_tutor09_sol.pdf#page=7",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T09-P13-A",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 轮询授权与上行饥饿",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "按课程简化TDD：一个主节点和N个从节点，时间分槽、每包一槽。奇数槽主节点向有下行积压的某从节点发包；只有在上一奇数槽收到主节点包的从节点，才可在紧接的偶数槽向主节点发送；该从节点无上行数据则偶数槽空闲。设备不关机且无丢包。为什么额外允许主节点偶尔给没有下行数据的从节点发dummy包，可以改进此协议？",
+    "options": [
+      {
+        "id": "A",
+        "text": "给仅有上行数据的从节点创造发送授权，避免它因主节点无下行需求而永远发不了。"
+      },
+      {
+        "id": "B",
+        "text": "dummy本身是有效业务数据，因此每发一个就直接提高有效利用率。"
+      },
+      {
+        "id": "C",
+        "text": "从此每个奇数槽可同时容纳多个从节点的上行包。"
+      },
+      {
+        "id": "D",
+        "text": "不需要再区分奇数槽和偶数槽，也不需要主节点轮询。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：原规则把上行发送资格绑在前一槽下行接收上；dummy虽占用槽，却能向没有下行业务但有上行积压的从节点授予下一槽。\n\n编校说明：原问题为简答，选择版干扰项由项目编排；保留一包一槽、奇下行偶上行、未收到下行不能上行等模型。",
+    "knowledgePoint": "轮询授权与上行饥饿",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 09 Problem 13 A · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor09_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/1524661f19778fc7025a41b6ae83663e_MIT6_02F12_tutor09_sol.pdf#page=8",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T09-P13-CD",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · TDD上下行有效利用率",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "继续原题改进TDD，主节点对N个从节点循环轮询：每轮每个从节点各占一对奇偶槽。若无下行业务，主节点在奇槽发dummy，仍授权该节点在偶槽上传；dummy不算有效数据。主节点仅对固定r个从节点始终有下行数据，另有固定r个从节点始终有上行数据，两集合可以相同、部分重叠或不同。对每组给定的N、r，在所有符合这些集合大小的选择中比较有效利用率。以下哪组最大值、最小值通式，对所有允许的N和r都成立？",
+    "options": [
+      {
+        "id": "A",
+        "text": "最大r/N，最小r/N。"
+      },
+      {
+        "id": "B",
+        "text": "最大r/N，最小max(0,2r−N)/N。"
+      },
+      {
+        "id": "C",
+        "text": "最大1，最小r/(2N)。"
+      },
+      {
+        "id": "D",
+        "text": "最大2r/N，最小0。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：一轮2N槽，奇槽恰r个有效下行，偶槽恰r个有效上行，因为dummy仍授予上传资格，重叠不改变总2r个有效槽。\n\n编校说明：将原题C、D同一计数结论合并；原D额外r>N/2只影响取值范围，保留在详解说明，未将其拆题凑数。 题干明确比较普遍成立的通式，不排除r=0或r=N等源模型允许的边界。",
+    "knowledgePoint": "TDD上下行有效利用率",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 09 Problem 13 C-D合并 · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor09_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/1524661f19778fc7025a41b6ae83663e_MIT6_02F12_tutor09_sol.pdf#page=8",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T10-P04",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 混用路由度量产生环路",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "按原官方反例图文字化：无向链路A-B=1、A-C=1、C-D=1、D-E=1、B-E=10，没有其他链路。A、C、D按最少跳数选择下一跳；B、E按链路代价和最小选择下一跳，所有节点均拥有完整且不变的拓扑信息。对于目的E，A与B的下一跳及实际逐跳结果是哪项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "A→B，B→A，形成A、B之间的转发环路。"
+      },
+      {
+        "id": "B",
+        "text": "A→C，B→E，均按各自最短路正确到E。"
+      },
+      {
+        "id": "C",
+        "text": "A→B，B→E，所以一定无环。"
+      },
+      {
+        "id": "D",
+        "text": "A→C，B→A，沿A-C-D-E到达，不会成环。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：A以两跳A-B-E胜过三跳A-C-D-E；B以代价4的B-A-C-D-E胜过直连10，故下一跳相互指向。\n\n编校说明：已视觉核对原PDF第3页图及灰白节点：灰A/C/D为MinHop，白B/E为MinCost；保全所有五边、原边权及目的E。",
+    "knowledgePoint": "混用路由度量产生环路",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 10 Problem 4 主问 · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor10_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/8d5d612c8960c954dae89f007db5eae4_MIT6_02F12_tutor10_sol.pdf#page=3",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T10-P05",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · Dijkstra逐轮松弛",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "原图的全部无向链路及代价：S-A=2、A-B=2、A-C=3、A-E=1、B-C=2、C-D=1、E-D=5。以S为源运行Dijkstra，S在第0轮定型，A已给为第1轮、距离2。其余节点的定型顺序及到S距离是哪组？",
+    "options": [
+      {
+        "id": "A",
+        "text": "E(第2轮,3)、B(第3轮,4)、C(第4轮,5)、D(第5轮,6)。"
+      },
+      {
+        "id": "B",
+        "text": "B(第2轮,4)、E(第3轮,3)、C(第4轮,6)、D(第5轮,7)。"
+      },
+      {
+        "id": "C",
+        "text": "E(第2轮,3)、B(第3轮,4)、D(第4轮,8)、C(第5轮,5)。"
+      },
+      {
+        "id": "D",
+        "text": "E(第2轮,1)、B(第3轮,2)、C(第4轮,3)、D(第5轮,4)。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：A定型后临时距离E3、B4、C5。E给D8，B给C6不改善，C再给D6，得到S-A-E-B-C-D顺序。\n\n编校说明：已视觉核对原PDF第4页七条边与官方定型表；轮次沿原题S=0，而非另一题的源=1。",
+    "knowledgePoint": "Dijkstra逐轮松弛",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 10 Problem 5 主问 · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor10_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/8d5d612c8960c954dae89f007db5eae4_MIT6_02F12_tutor10_sol.pdf#page=4",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T10-P07-A",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · Dijkstra树与路径代价",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "原图无向链路及代价为A-C=1、A-B=3、B-C=3、C-D=6、D-E=2、B-E=7，没有其他链路。从A运行Dijkstra，原题本题的源节点计为第1个加入。哪组节点加入顺序、最短距离与最短路径树正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "顺序A、C、B、D、E；距离0、1、3、7、9；树边A-C、A-B、C-D、D-E。"
+      },
+      {
+        "id": "B",
+        "text": "顺序A、C、B、D、E；距离0、1、4、7、9；树边A-C、C-B、C-D、D-E。"
+      },
+      {
+        "id": "C",
+        "text": "顺序A、C、B、E、D；距离0、1、3、10、12；树边A-C、A-B、B-E、E-D。"
+      },
+      {
+        "id": "D",
+        "text": "顺序A、B、C、D、E；距离0、3、1、7、9；树边A-B、A-C、C-D、D-E。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：A后先C1，再B3；C给D7，B给E10，D把E改进9，最终树A-C-D-E与A-B。官方答案为原PDF第6页绘图。\n\n编校说明：已视觉核对原PDF第5页原图及第6页答案树，六边与所有权值保全；officialAnswerExtract仅作原章节定位，官方答案为图，结构已录入summary/diagram。",
+    "knowledgePoint": "Dijkstra树与路径代价",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 10 Problem 7 A · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor10_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/8d5d612c8960c954dae89f007db5eae4_MIT6_02F12_tutor10_sol.pdf#page=5",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T10-P07-B",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 最短路径树的严格约束",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "原图无向链路为A-C=1、A-B=3、B-C=3、C-D=6、D-E=2、B-E=7，并加节点F及B-F=L1、F-E=L2、F-D=L3。所有边权为正整数。目标图要求A为根，向下两枝均不分叉，一枝含3个其他节点、另一枝含2个；含2个节点的那枝末端必须是Dijkstra第6个加入的节点，且F不可以最后加入。无论相等候选如何打破平局，都要得到目标形状及次序条件。L1、L2、L3应满足哪组约束？",
+    "options": [
+      {
+        "id": "A",
+        "text": "L1+L2=3，且L1+L3>4。"
+      },
+      {
+        "id": "B",
+        "text": "L1+L2≤3，且L1+L3≥4。"
+      },
+      {
+        "id": "C",
+        "text": "L1+L2=3，且L1+L3<4。"
+      },
+      {
+        "id": "D",
+        "text": "L1+L2=4，且L1+L3>4。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：原解排除另两种链形后，长枝A-B-F-E、短枝A-C-D。E先于D需L1+L2<4；D不能经E需L1+L2>2；整数故和3，D不能经F还需L1+L3>4。\n\n编校说明：已视觉核对原PDF第6页新增三边及第7页目标树：短枝末端标6，F不能最后；图转文字保留原先未标节点的树形约束，没有预先把A-B-F-E/A-C-D写成题干已知条件。",
+    "knowledgePoint": "最短路径树的严格约束",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 10 Problem 7 B · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor10_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/8d5d612c8960c954dae89f007db5eae4_MIT6_02F12_tutor10_sol.pdf#page=6",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T10-P09-A",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 可靠路径距离向量更新",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "原题BDV用路径成功概率作度量，越大越优。链路损失独立、对称，0<L.lossprob<1；邻居通告metric是它到dest的成功概率，L是本地到该邻居的链路。self.routes[dest]保存当前下一跳链路。收到通告时，下列三个空应填哪组？\nmy_metric = ①\nif dest not in self.routes or self.metric[dest] ② my_metric or ③:\n    self.routes[dest] = L\n    self.metric[dest] = my_metric\n其中③须保证当前采用的下一跳报告变差时，本地也更新，而非保留过期的较好值。",
+    "options": [
+      {
+        "id": "A",
+        "text": "①(1−L.lossprob)*metric；②<；③self.routes[dest] == L。"
+      },
+      {
+        "id": "B",
+        "text": "①L.lossprob*metric；②<；③self.routes[dest] == L。"
+      },
+      {
+        "id": "C",
+        "text": "①(1−L.lossprob)*metric；②>；③self.routes[dest] == L。"
+      },
+      {
+        "id": "D",
+        "text": "①(1−L.lossprob)*metric；②<；③self.routes[dest] != L。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：将本地边成功率乘邻居路径成功率；新候选较大时采用；若通告来自当前下一跳，即使数值变差也必须更新。\n\n编校说明：原代码填空改为三空组合选择；保留成功率度量及当前下一跳恶化也更新的条件，明示源题损失相乘需要的独立性；原解也接受第二空<=。",
+    "knowledgePoint": "可靠路径距离向量更新",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 10 Problem 9 A · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor10_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/8d5d612c8960c954dae89f007db5eae4_MIT6_02F12_tutor10_sol.pdf#page=8",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T10-P13-GROUP",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 锁定直连路由的算法错误",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "在非负边权网络中，节点u至少直连两个节点，任意两节点间有不止一条路径。Louis先把u到每个直接邻居的路由固定为直连边，之后运行其余正确的Dijkstra步骤，却永不修改这些直连目的的路由。以下三项存在性陈述哪些正确？\n①某些拓扑和边权可使u到其他节点的大多数路由都不最优。\n②某些拓扑和边权可使u到其他所有节点的路由都不最优。\n③某些拓扑和边权可使u到其他所有节点的路由都正确。",
+    "options": [
+      {
+        "id": "A",
+        "text": "仅①和③。"
+      },
+      {
+        "id": "B",
+        "text": "仅①和②。"
+      },
+      {
+        "id": "C",
+        "text": "仅②和③。"
+      },
+      {
+        "id": "D",
+        "text": "①②③全部。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：锁住昂贵直连边可使多数路由错；但最便宜的直连邻居至少仍有一条最短直连路由，不可能全部错；边权合适时也可以全对。\n\n编校说明：原是非判断组三项合并为正确项组合；项目解释独立给出满足多路径前提的完全图例，不采用别题中违反多路径条件的树例。",
+    "knowledgePoint": "锁定直连路由的算法错误",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 10 Problem 13 A-C判断组合 · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor10_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/8d5d612c8960c954dae89f007db5eae4_MIT6_02F12_tutor10_sol.pdf#page=11",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T10-P15",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 事件触发链路状态与丢失恢复",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "课程链路状态协议运行在有非零丢包率的尽力而为网络上。Louis为省带宽，取消周期性LSA，只在本地链路失效或链路代价改变时发送通告，协议其他机制不变，没有额外可靠重传。这个实现能始终收敛为各节点的正确路由表吗？",
+    "options": [
+      {
+        "id": "A",
+        "text": "不能保证：某次变化的LSA若未到某节点，之后无变化便没有新的通告来修复旧信息。"
+      },
+      {
+        "id": "B",
+        "text": "能：LSA有序号，所以丢失的所有版本也能由序号自动恢复。"
+      },
+      {
+        "id": "C",
+        "text": "能：只要一条链路没有失效，所有链路代价更新都必然到达每个节点。"
+      },
+      {
+        "id": "D",
+        "text": "不能，但唯一原因是Dijkstra不适用于正边权。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：单次变化通告可能丢失；若以后不再触发通告，接收节点就可能永久保留旧拓扑，所以不能保证收敛。\n\n编校说明：原简答转换；以原解第一段非零丢包反例作充分证明，不依赖后续涉及链路恢复和新加链路的较复杂扩展叙述。",
+    "knowledgePoint": "事件触发链路状态与丢失恢复",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 10 Problem 15 主问 · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor10_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/8d5d612c8960c954dae89f007db5eae4_MIT6_02F12_tutor10_sol.pdf#page=12",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T10-P16",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · Bellman-Ford候选整条路径",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "节点S有k个邻居i=1…k，与邻居i的双向链路成本为c_i。开始S没有到D的路由，随后分别收到各邻居到D的代价p_i通告，并全部完成基本最小成本距离向量的整合。S应登记的到D成本是哪一式？",
+    "options": [
+      {
+        "id": "A",
+        "text": "min_i(c_i+p_i)。"
+      },
+      {
+        "id": "B",
+        "text": "min_i c_i + min_i p_i。"
+      },
+      {
+        "id": "C",
+        "text": "min_i p_i。"
+      },
+      {
+        "id": "D",
+        "text": "max_i(c_i+p_i)。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：每个可实际走的候选必须把同一个邻居的本地边成本与该邻居到D的成本相加，再在邻居之间取最小。\n\n编校说明：保留原符号k、c_i、p_i和原Bellman-Ford整合问题；干扰式由项目编排。",
+    "knowledgePoint": "Bellman-Ford候选整条路径",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 10 Problem 16 主问 · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor10_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/8d5d612c8960c954dae89f007db5eae4_MIT6_02F12_tutor10_sol.pdf#page=13",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T11-P01-ABCD",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 多跳停等与滑窗利用率",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "原拓扑为A—B—C—D—E四条链路，每条每秒发送一个包，无传播、处理及额外排队时延。沿原官方模型，数据包与ACK在每条链路均各需1秒发送，端点立即确认。无损失时，以下依次给出A到E完整RTT、停等吞吐、饱和链路的最小窗口及吞吐、窗口4时吞吐及B-C利用率，哪组正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "8秒；1/8包/秒；8包、1包/秒；0.5包/秒、50%。"
+      },
+      {
+        "id": "B",
+        "text": "4秒；1/4包/秒；4包、1包/秒；1包/秒、100%。"
+      },
+      {
+        "id": "C",
+        "text": "8秒；1包/秒；8包、8包/秒；4包/秒、100%。"
+      },
+      {
+        "id": "D",
+        "text": "8秒；1/8包/秒；4包、1包/秒；0.5包/秒、25%。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：正向四次1秒，ACK反向四次1秒得RTT8；停等每8秒一包；窗口8覆盖带宽时延积，窗口4只能每8秒四包。\n\n编校说明：原链状图及A-D四小问合并；明确原解RTT8秒隐含数据/ACK每跳均1秒，避免擅自忽略ACK串行时间。",
+    "knowledgePoint": "多跳停等与滑窗利用率",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 11 Problem 1 A-D合并 · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor11_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/5a967cba3213d84dba9b0fde2e7246b8_MIT6_02F12_tutor11_sol.pdf#page=1",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T11-P01-E",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 选择确认与无限序列积压",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用原链A—B—C—D—E，每条每秒发送1个包，无其他时延，ACK反向各跳也1秒。发送端始终有新包，按6.02协议维护最多8个未确认包；收到任一新ACK即可释放一个窗口名额，即使更小序号未确认。包从1编号，所有奇数序号的数据包都被丢弃，偶数包及其ACK正常通过。超时为40秒，接收端缓存乱序包直到可按序交付。从t=0开始发包，t=35秒接收缓存里有多少包？",
+    "options": [
+      {
+        "id": "A",
+        "text": "4包。"
+      },
+      {
+        "id": "B",
+        "text": "7包。"
+      },
+      {
+        "id": "C",
+        "text": "8包。"
+      },
+      {
+        "id": "D",
+        "text": "0包。"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：最初1—8仅偶2/4/6/8得到ACK，释放4名额继续9—12，再释放2名额发13—14，最后释放1名额发15；35秒已收7个偶包且1未到，均未交付。\n\n编校说明：保留原窗口8、奇数丢弃、40秒超时及35秒观测；将课程窗口按未确认包数、单包ACK释放名额的语义明确化，不误套Go-Back-N的固定序号跨度窗口。",
+    "knowledgePoint": "选择确认与无限序列积压",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 11 Problem 1 E · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor11_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/5a967cba3213d84dba9b0fde2e7246b8_MIT6_02F12_tutor11_sol.pdf#page=1",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T11-P06",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 乱序接收缓存的发送端约束",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "原6.02选择确认滑窗中，unacked_pkts为未确认包集合，first_unacked为最小未确认序号，last_unacked为最大未确认序号，last_sent为迄今已发的最大序号；全确认时前两者无定义。接收端将比下一个待交付序号大的包去重缓存。序号按原题连续整数理解，不考虑回绕。为了使等待按序交付的乱序缓冲始终不超过W个包，原解给出的发送下一新包前检查是哪条？",
+    "options": [
+      {
+        "id": "A",
+        "text": "len(unacked_pkts)==0，或last_sent−first_unacked<W。"
+      },
+      {
+        "id": "B",
+        "text": "len(unacked_pkts)==0，或last_sent−first_unacked≤W。"
+      },
+      {
+        "id": "C",
+        "text": "只检查len(unacked_pkts)<W，不管序号跨度。"
+      },
+      {
+        "id": "D",
+        "text": "len(unacked_pkts)==0，或last_unacked−first_unacked<W。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：最早缺包之后到last_sent最多可积压last_sent−first_unacked个乱序包；发新包会再增加一个，故当前差必须小于W，且全确认时应单独允许继续发。\n\n编校说明：原发送前检查题改选择；变量命名unacked_pkts与代码unacked_packets对应原文同一集合，序号整数不回绕明确化。",
+    "knowledgePoint": "乱序接收缓存的发送端约束",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 11 Problem 6 主问 · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor11_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/5a967cba3213d84dba9b0fde2e7246b8_MIT6_02F12_tutor11_sol.pdf#page=4",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T11-P07-A",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 滑窗的带宽与RTT双重约束",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "原图文字化：发送端—交换机双向速率10^8字节/秒，传播0；交换机—接收端双向速率10^6字节/秒，单向传播10毫秒。数据包1000字节，ACK40字节，交换机最大队列30包。采用6.02可靠滑动窗口，W=10，接收端逐包回ACK，无其他业务，数据只可能因队列溢出丢失。传一个多GB文件时，以下哪个范围最符合原题近似长期交付速率？",
+    "options": [
+      {
+        "id": "A",
+        "text": "900—1000包/秒。"
+      },
+      {
+        "id": "B",
+        "text": "450—500包/秒。"
+      },
+      {
+        "id": "C",
+        "text": "225—250包/秒。"
+      },
+      {
+        "id": "D",
+        "text": "只由超时值决定，前述带宽与窗口不足以约束。"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：无排队RTT约20毫秒传播加1毫秒数据串行，完整计入小项约21.0504毫秒；W/RTT约475包/秒，低于1000包/秒瓶颈且不会填满30包队列。\n\n编校说明：原生选择题保留四项次序与正确B；已视觉核对PDF第5页全图、0/10毫秒传播、10^8/10^6 bytes/s、包1000、ACK40、缓冲30与W10。",
+    "knowledgePoint": "滑窗的带宽与RTT双重约束",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 11 Problem 7 A · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor11_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/5a967cba3213d84dba9b0fde2e7246b8_MIT6_02F12_tutor11_sol.pdf#page=5",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T11-P07-B",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 窗口受限和带宽受限的优化选择",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用原图：发送端—交换机双向10^8字节/秒、传播0；交换机—接收端双向10^6字节/秒、单向传播10毫秒；数据包1000字节，ACK40字节，缓冲30包。按原题长文件的近似稳态分析，忽略启动溢出对长期平均的短时影响。可单独选措施①窗口加倍；②各链路传播时间减半；③交换机—接收端链路双向速率加倍。分别在W=10、50、30时，哪些单项措施能近似使交付吞吐翻倍？",
+    "options": [
+      {
+        "id": "A",
+        "text": "W10：①②；W50：③；W30：无。"
+      },
+      {
+        "id": "B",
+        "text": "W10：仅③；W50：①②；W30：③。"
+      },
+      {
+        "id": "C",
+        "text": "三个窗口都只有①可翻倍。"
+      },
+      {
+        "id": "D",
+        "text": "W10：①②③；W50：③；W30：③。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：W10原受窗口限制，加窗或减传播可近似倍增；W50原已满瓶颈，只加倍瓶颈速率能倍增；W30加倍瓶颈后仍受窗口限制只能约1.5倍。\n\n编校说明：原B三个窗口在同一题合并，保留原①②③措施及独立实施条件；源解明确采用长文件稳态、启动溢出不改变所讨论近似吞吐，已在题面写明。",
+    "knowledgePoint": "窗口受限和带宽受限的优化选择",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 11 Problem 7 B三窗口合并 · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor11_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/5a967cba3213d84dba9b0fde2e7246b8_MIT6_02F12_tutor11_sol.pdf#page=5",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T11-P08-GROUP",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 选择确认滑窗的协议不变量",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "按原6.02可靠滑窗模型，发送端始终有后续数据、初始可发W包，之后以未确认包数量管理窗口，收到新单包ACK释放一名额；接收端对收到的序号k回复ACK k，并须可靠按序交付。尽力而为网络可重排。判断原题以下陈述，哪组真值正确？\n①序号大于W的新包，发送当且仅当收到一份此前未见的新ACK而获得机会。\n②两份ACK到达之间，发送端绝不会发送超过一包。\n③接收端可在发ACK之后丢弃刚收到的新乱序包。\n④若无包或ACK丢失且无重传，ACK必定按非递减序号到达发送端。\n⑤收到某包的重复ACK，发送端就应重传该包。",
+    "options": [
+      {
+        "id": "A",
+        "text": "①真，其余全假。"
+      },
+      {
+        "id": "B",
+        "text": "①②真，其余全假。"
+      },
+      {
+        "id": "C",
+        "text": "①④真，其余全假。"
+      },
+      {
+        "id": "D",
+        "text": "①③⑤真，②④假。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：原判断依次真、假、假、假、假：新ACK推进新包，但间隔可有超时重传；已ACK乱序包必须保留；无损不排除重排；重复单包ACK不构成重传依据。\n\n编校说明：原A-E判断组整体转真值组合；明示课程的持续数据及按未确认数量开窗、ACK k单包确认语义，避免与现代TCP累计ACK或序号跨度窗口混读。",
+    "knowledgePoint": "选择确认滑窗的协议不变量",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 11 Problem 8 A-E判断组合 · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor11_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/5a967cba3213d84dba9b0fde2e7246b8_MIT6_02F12_tutor11_sol.pdf#page=6",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T10-P17-A",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · Dijkstra并列距离与所有合法顺序",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "原图全部无向链路：A-B=5、A-C=8、B-C=2、B-D=7、B-E=5、C-E=2、C-F=3、D-E=4、E-F=3。B起初仅登记自身，从B运行Dijkstra。考虑平局可任意打破，以下哪个选项完整列出了所有可能的节点定型顺序？",
+    "options": [
+      {
+        "id": "A",
+        "text": "B-C-E-A-F-D，或B-C-E-F-A-D。"
+      },
+      {
+        "id": "B",
+        "text": "只有B-C-E-A-F-D。"
+      },
+      {
+        "id": "C",
+        "text": "B-C-E-A-F-D，或B-C-A-E-F-D。"
+      },
+      {
+        "id": "D",
+        "text": "B-C-E-A-D-F，或B-C-E-F-D-A。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：B的最短距离为0，C2、E4、A5、F5、D7；只有A与F并列可以互换，其余顺序固定。\n\n编校说明：已视觉核对原PDF第13页九条无向边及官方两种顺序，保留原节点与全部权值。",
+    "knowledgePoint": "Dijkstra并列距离与所有合法顺序",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 10 Problem 17 A · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor10_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/8d5d612c8960c954dae89f007db5eae4_MIT6_02F12_tutor10_sol.pdf#page=13",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T10-P17-B",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 链路权值改变与下一跳敏感性",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用原图无向边：A-B5、A-C8、B-C2、B-D7、B-E5、C-E2、C-F3、D-E4、E-F3。每次独立只改变指定一条边，其他权值恢复原值，改变后仍非负。问节点B到各目的的输出链路（下一跳）有哪些可能改变，不是只问距离数值。四种变化为①A-C增大；②A-C减小；③B-C增大；④B-C减小。以下哪组可变目的集合正确？允许在达到并列边界时改选另一条同成本最短路径。",
+    "options": [
+      {
+        "id": "A",
+        "text": "①无；②仅A；③C、E、F；④仅D。"
+      },
+      {
+        "id": "B",
+        "text": "①A；②仅A；③所有目的；④仅D。"
+      },
+      {
+        "id": "C",
+        "text": "①无；②A、C；③C、E、F；④C、E、F。"
+      },
+      {
+        "id": "D",
+        "text": "①无；②仅A；③仅C；④无。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：A-C原不在B的任一最短路中，增大无效，减至3或更小可改变A；B-C增大可令C/E/F改经E；减至1或更小可使D改经C。\n\n编校说明：已视觉核对原PDF第13-14页图和四个独立变更；原解③最后一句go to B为目的E笔误，原列集合C,F,E正确，项目解析按实际表复核；相等时仅可能改变，未改成必然。",
+    "knowledgePoint": "链路权值改变与下一跳敏感性",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 10 Problem 17 B a-d合并 · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor10_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/8d5d612c8960c954dae89f007db5eae4_MIT6_02F12_tutor10_sol.pdf#page=13",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T10-P18-AB",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 异步距离向量的保证收敛时限",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "原图全部无向边：S-A=2、A-D=6、S-D=2、S-B=2、B-C=1、C-D=7。各节点时钟相位可不同，每100秒发一次距离向量；收到即整合，发送与整合时延忽略，无消息丢失，无HELLO。t=0除D外都运行；D在t=10启动并立即向邻居通告自身。以下哪组给出S、A、B、C最早能够保证已经得到到D的最小成本路由的时刻，并指出收敛后所有节点只向D发送时承载最多流量的有向链路？",
+    "options": [
+      {
+        "id": "A",
+        "text": "10、110、110、210秒；S→D。"
+      },
+      {
+        "id": "B",
+        "text": "10、10、10、10秒；C→D。"
+      },
+      {
+        "id": "C",
+        "text": "10、110、210、310秒；B→C。"
+      },
+      {
+        "id": "D",
+        "text": "10、110、110、110秒；A→D。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：S直接在10秒得最短2；A和B最迟110秒经S得4；C最迟210秒经B得5。所有最佳路径最终经过S-D。\n\n编校说明：已视觉核对原PDF第14页图六边及第15页流量结论；原解初始cost(A,D)=2与图A-D6不符，本题明确按原图6处理，未更改源图参数。A与B两小问合并避免重复同一图。",
+    "knowledgePoint": "异步距离向量的保证收敛时限",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 10 Problem 18 A-B合并 · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor10_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/8d5d612c8960c954dae89f007db5eae4_MIT6_02F12_tutor10_sol.pdf#page=14",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-MIT602-T10-P18-C",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 路由通告代价与严格避让条件",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "原图无向边S-A=2、A-D=6、S-D=2、S-B=2、B-C=1、C-D=7。按原题AVP实验，S自己仍沿直连S-D发往D，但向各邻居统一通告一个整数x作为到D的代价；其他节点按正常最小成本距离向量选路。为保证其他所有节点的流量都不再经S-D，而只剩S自身流量使用该边，最小应通告多少？同成本时不保证选哪条路。",
+    "options": [
+      {
+        "id": "A",
+        "text": "5。"
+      },
+      {
+        "id": "B",
+        "text": "6。"
+      },
+      {
+        "id": "C",
+        "text": "7。"
+      },
+      {
+        "id": "D",
+        "text": "8。"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "原公开题解核心结论（中文译述）：B不经S到D的最佳成本为1+7=8，必须2+x>8故整数x至少7；A要求2+x>6较弱，C也可直达7，7已足够。\n\n编校说明：已视觉核对原PDF第14页图及第15页官方最小值7；保留S沿真实成本2发包但统一对外通告整数的AVP模型与任意破平局条件。",
+    "knowledgePoint": "路由通告代价与严格避让条件",
+    "source": "已有公开题｜MIT OpenCourseWare 6.02 Fall 2012 Practice Tutorial 10 Problem 18 C · Hari Balakrishnan、George Verghese（原计算/推理题中文译编；选项由项目编排；图示及课程规则必要时文字化；项目详解；CC BY-NC-SA 4.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/resources/mit6_02f12_tutor10_sol/",
+      "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/8d5d612c8960c954dae89f007db5eae4_MIT6_02F12_tutor10_sol.pdf#page=14",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "NET-CNP3-QUALITY-ABP2",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 同载荷的新消息与重复帧",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿本教材交替位协议：D(s,d)为序号位s、载荷d的数据帧，接收方只对期待的序号向应用交付，C(OKs)确认相应位。应用确实先后两次请求发送相同载荷d，每次启动计时器，正常确认后取消；不是一次请求的网络重传。以下哪条时序能把这两次请求都正确交付？每项均按列出的先后次序发生。",
+    "options": [
+      {
+        "id": "A",
+        "text": "发D(0,d)，接收交付d并回C(OK0)；收确认后再发D(1,d)，接收再交付d并回C(OK1)。"
+      },
+      {
+        "id": "B",
+        "text": "发D(1,d)，接收交付d并回C(OK1)；收确认后再发D(1,d)，接收再交付d并回C(OK1)。"
+      },
+      {
+        "id": "C",
+        "text": "发D(1,d)，接收交付d并回C(OK0)；再发D(0,d)，接收交付d并回C(OK1)。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "项目编校解析：新应用消息即使载荷相同也须交替序号；同位副本不能被当作下一消息重复交付，ACK位也须与被确认帧对应。\n\n来源处理：原生选项池固定抽0/2/4，保留三个原时序的请求、交付、数据位和ACK位；MSC图文字化。",
+    "knowledgePoint": "同载荷的新消息与重复帧",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版 mcq-reliability:abp2（固定原选项池抽样、中译、时序/表图文字化；必要模型明示；项目详解；原文件CC BY 3.0、译编CC BY-SA 3.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-reliability.rst#L370",
+      "https://creativecommons.org/licenses/by/3.0/",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ]
+  },
+  {
+    "id": "NET-CNP3-QUALITY-GBN3",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 累计确认与重传依据",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "按本教材Go-Back-N，窗口3，C(OK,k)累计确认到含k的全部帧。发送端已发D(0,a)、D(1,b)、D(2,c)，当前只观察到C(OK,1)，没有收到C(OK,0)或C(OK,2)。关于这份观察与接下来的动作，下列哪项正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "可确定前两帧已正确接收；第三帧仍未确认，若一直无后续确认，应等相应重传计时器到期再重传它。"
+      },
+      {
+        "id": "B",
+        "text": "可确定前两帧已正确接收，并可立即断定第三帧损坏，所以一收到C(OK,1)就立即重传D(2,c)。"
+      },
+      {
+        "id": "C",
+        "text": "因为没有收到C(OK,0)，可确定第一帧出错，应在计时器到期后把全部三帧重传。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "项目编校解析：ACK1累计覆盖0和1，缺ACK0不意味着首帧失败；第三帧或其ACK可能丢失，单凭当前观察不能立即确定丢失，待计时器再处理未确认帧。\n\n来源处理：原生池固定抽0/2/3。源正确项关于从未收到第三确认后超时重传，译文显式写成若后续仍无确认的条件，避免把未来可能到达的ACK排除。",
+    "knowledgePoint": "累计确认与重传依据",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版 mcq-reliability:gbn3（固定原选项池抽样、中译、时序/表图文字化；必要模型明示；项目详解；原文件CC BY 3.0、译编CC BY-SA 3.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-reliability.rst#L608",
+      "https://creativecommons.org/licenses/by/3.0/",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ]
+  },
+  {
+    "id": "NET-CNP3-QUALITY-SR4",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 缓存乱序与累计ACK边界",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "本教材的选择重传接收端缓存乱序帧，同时用C(OK,k)累计报告已顺序收到的最后帧k（不是ACK单独选择确认帧k的另一种变体）。原时序先收到D(1,a)，已向应用交付a并发送C(OK,1)；随后未收到序号2而收到D(3,b)。此时正确反应是哪项？",
+    "options": [
+      {
+        "id": "A",
+        "text": "丢弃D(3,b)，回复C(OK,1)。"
+      },
+      {
+        "id": "B",
+        "text": "缓存D(3,b)，回复C(OK,3)。"
+      },
+      {
+        "id": "C",
+        "text": "缓存D(3,b)，回复C(OK,1)。"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "项目编校解析：乱序3应缓存，因缺2而不能向应用交付，也不能累计确认到3；重复报告当前连续前缀终点1。\n\n来源处理：原生池固定抽0/1/2，保留原图D(1,a)后D(3,b)、交付a、ACK1；按源注释明确此变体累计ACK语义。",
+    "knowledgePoint": "缓存乱序与累计ACK边界",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版 mcq-reliability:sr4（固定原选项池抽样、中译、时序/表图文字化；必要模型明示；项目详解；原文件CC BY 3.0、译编CC BY-SA 3.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-reliability.rst#L743",
+      "https://creativecommons.org/licenses/by/3.0/",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ]
+  },
+  {
+    "id": "NET-CNP3-QUALITY-VCMANUAL",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 虚电路标签交换的双向配置",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "原图连接及端口：A—R1西；R1东—R2西；R1南—R3北；R2西南—R3东北；R2南—R4北；R3东—R4西；R4东—B。表项格式为入标签→出端口/出标签，按入标签查表。R1已有1→西/1、2→南/1、3→东/2；R4已有1→东/1、2→北/1、3→西/3；R2、R3表待配置。各选项独立安装其所列完整新表，哪项使A与B双向互达？",
+    "options": [
+      {
+        "id": "A",
+        "text": "A发标签3，B发标签2。R2：2→南/1、1→西/1；R3表为空。"
+      },
+      {
+        "id": "B",
+        "text": "A发标签2，B发标签1。R2：2→南/1、1→西/1；R3：2→东/1、1→北/1。"
+      },
+      {
+        "id": "C",
+        "text": "A发标签3，B发标签2。R2：2→西南/4、1→西南/2；R3：4→东/1、2→东/2。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "项目编校解析：A方案去程R1标签3换2到R2、换1到R4、换1到B；回程B标签2经R4换1到R2、再到R1和A。其他方案返自身或产生回程环路。\n\n来源处理：原生池固定抽0/2/3，符合nb_prop3、nb_pos1；TikZ全部连接、原R1/R4表、候选新表及主机初始标签精确保全。",
+    "knowledgePoint": "虚电路标签交换的双向配置",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版 mcq-network-vc:vcmanual（固定原选项池抽样、中译、时序/表图文字化；必要模型明示；项目详解；原文件CC BY 3.0、译编CC BY-SA 3.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-network-vc.rst#L71",
+      "https://creativecommons.org/licenses/by/3.0/",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ]
+  },
+  {
+    "id": "NET-CNP3-QUALITY-VCSYM",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · 标签转发的路径对称性",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "原图端口连接：A—R1西，R1东—R2西，R1南—R3北，R2西南—R3东北，R2南—R4北，R3东—R4西，R4东—B。入标签→出端口/出标签：R1为1→西/1、2→南/2、3→东/3；R4为1→东/4、2→北/5、3→西/6。R2/R3采用选项列出的完整表。哪项既使A、B双向互达，又使去程与回程的路由器路径互为逆向？",
+    "options": [
+      {
+        "id": "A",
+        "text": "A发2，B发3。R3：2→东/1、6→北/1；R2：3→西南/2、5→西/2。"
+      },
+      {
+        "id": "B",
+        "text": "A发2，B发2。R2：5→西/1、6→南/1；R3：2→东/1、5→北/2。"
+      },
+      {
+        "id": "C",
+        "text": "A发2，B发3。R2：2→南/1、1→西/1；R3：6→北/1、1→东/1。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "项目编校解析：A去程R1-R3-R4，回程R4-R3-R1，标签映射分别2/2/1与3/6/1。B虽可双向到达但回程走R2，C去程在R3缺入标签2。\n\n来源处理：原生池固定抽0/2/4，符合nb_prop3、nb_pos1；原负项4的comment路径叙述不符表，但负项结论可直接由R3缺入标签2验证，原comment在来源块完整留档，不改任何原参数。",
+    "knowledgePoint": "标签转发的路径对称性",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版 mcq-network-vc:vcSym（固定原选项池抽样、中译、时序/表图文字化；必要模型明示；项目详解；原文件CC BY 3.0、译编CC BY-SA 3.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-network-vc.rst#L184",
+      "https://creativecommons.org/licenses/by/3.0/",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ]
+  },
+  {
+    "id": "NET-CNP3-QUALITY-IP6PATH1",
+    "category": "计算机网络",
+    "chapter": "高质量公开题 · IPv6逐跳查表与非对称路由",
+    "type": "multiple",
+    "difficulty": "进阶",
+    "stem": "原图连接A—R1、R1—R2、R1—R3、R2—R3、R3—B。A地址2001:db8:1341:1::A，默认网关2001:db8:1341:1::1（R1）；B地址2001:db8:1341:3::B，默认网关2001:db8:1341:3::3（R3）。各直连网均/64。路由器直连地址：R1在网1、12、13用::1；R2在网12、23用::2；R3在网3、23、13用::3。此处网n均指2001:db8:1341:n::/64。非直连转发表如下：\nR1：网3→2001:db8:1341:12::2，网23→2001:db8:1341:13::3。\nR2：网3→2001:db8:1341:23::3，网1→2001:db8:1341:12::1，网13→2001:db8:1341:23::3。\nR3：网1→2001:db8:1341:13::1，网12→2001:db8:1341:23::2。\n以下哪些路径符合表项？请选择所有正确项。",
+    "options": [
+      {
+        "id": "A",
+        "text": "A→R1→R2→R3→B。"
+      },
+      {
+        "id": "B",
+        "text": "B→R3→R2→R1→A。"
+      },
+      {
+        "id": "C",
+        "text": "B→R3→R1→A。"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "explanation": "项目编校解析：发往B的网3在R1指向R2、R2指向R3，再直连B；发往A的网1在R3直接指向R1，再直连A，不强制对称。\n\n来源处理：原生池固定抽0/1/3，符合nb_prop3、nb_pos2；完整前置IPv6地址、直连前缀和表项由原RST与TikZ转文字，网n符号仅减少重复共同前缀。",
+    "knowledgePoint": "IPv6逐跳查表与非对称路由",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版 mcq-ipv6:ip6path1（固定原选项池抽样、中译、时序/表图文字化；必要模型明示；项目详解；原文件CC BY 3.0、译编CC BY-SA 3.0；公开练习，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-ipv6.rst#L175",
+      "https://creativecommons.org/licenses/by/3.0/",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
     ]
   }
 ]
