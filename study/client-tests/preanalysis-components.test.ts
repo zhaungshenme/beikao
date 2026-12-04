@@ -84,6 +84,16 @@ beforeEach(() => {
 afterEach(() => { app?.unmount(); app = undefined; vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe('预先讲解与即时阅读', () => {
+  it('项目详解显示清楚的阅读标题并保留题库原解析', async () => {
+    const text = '先核对题设。\n完整推导：N = λD。\n逐项说明：A应选，B不选。';
+    vi.mocked(api.getPreparedExplanation).mockResolvedValue({ ...ready('Q-1', text), source: '备考项目详细讲解｜公开课程' });
+    app = renderer.createApp(PreparedExplanation, { question: baseQuestion }); app.mount(host); await settle();
+    expect(field('详细讲解').tag).toBe('section');
+    expect(visibleText(host)).toContain(text.replaceAll('\n', ' '));
+    expect(visibleText(host)).toContain('查看题库原解析');
+    expect(visibleText(host)).toContain(baseQuestion.explanation);
+  });
+
   it('缺少历史来源时使用通用说明，不冒充当前平台', async () => {
     vi.mocked(api.getPreparedExplanation).mockResolvedValue({ ...ready(), source: '' });
     app = renderer.createApp(PreparedExplanation, { question: baseQuestion }); app.mount(host); await settle();

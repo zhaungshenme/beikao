@@ -1,0 +1,82 @@
+CNP3 原英文文件的 CC BY 3.0 许可头记录
+
+本文件记录本次使用的九个原英文 RST 文件实际附带的版权与许可头，保留作者 Olivier Bonaventure、原年份、固定版本与出处。以下头部中的 CC BY 3.0 是源文件原声明；不把本项目选择的中文译编许可倒写成原文件的许可。
+
+原文件头所链许可：Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+https://creativecommons.org/licenses/by/3.0/
+许可全文：https://creativecommons.org/licenses/by/3.0/legalcode
+
+本项目的中文译编、固定抽样、图表文字化与编者解释按 CC BY-SA 3.0 共享，保留署名并标明变更；其许可声明见同目录 cnp3-CC-BY-SA-3.0.txt。仓库根级声明与下面逐文件头都按原样保留，不能用软件 MIT 许可替代题目许可。
+
+1. book-2nd/mcq-ex/mcq-app.rst
+固定版本：155b3a61690f282a7c72fe117fcd3b83c7c09035
+原文件：https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-app.rst#L1
+原文件 SHA-256：24e5c80cd3915809163d99c2ecd44392bce43509b1a6358a32d13ea95ba700ff
+原版权与许可头：
+.. Copyright |copy| 2014 by Olivier Bonaventure 
+.. This file is licensed under a `creative commons licence <http://creativecommons.org/licenses/by/3.0/>`_
+
+2. book-2nd/mcq-ex/mcq-ipv6.rst
+固定版本：155b3a61690f282a7c72fe117fcd3b83c7c09035
+原文件：https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-ipv6.rst#L1
+原文件 SHA-256：cc7c60331d748507645e2c42dae2233ae0c9c7086fdf5e65d032924bbe1e22e5
+原版权与许可头：
+.. Copyright |copy| 2014 by Olivier Bonaventure 
+.. This file is licensed under a `creative commons licence <http://creativecommons.org/licenses/by/3.0/>`_
+
+3. book-2nd/mcq-ex/mcq-network.rst
+固定版本：155b3a61690f282a7c72fe117fcd3b83c7c09035
+原文件：https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-network.rst#L1
+原文件 SHA-256：6933b7a46f9363fe4e74a40a2a6618226b406cce2fd98e91851eea8ce40349b4
+原版权与许可头：
+.. Copyright |copy| 2014 by Olivier Bonaventure
+.. This file is licensed under a
+   `creative commons licence <http://creativecommons.org/licenses/by/3.0/>`_
+
+4. book-2nd/mcq-ex/mcq-network-shortest.rst
+固定版本：155b3a61690f282a7c72fe117fcd3b83c7c09035
+原文件：https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-network-shortest.rst#L1
+原文件 SHA-256：c9a0bdac4b2f0657b504642b2b54522d3d4294f054d362e71a334b07c7cf989a
+原版权与许可头：
+.. Copyright |copy| 2014 by Olivier Bonaventure 
+.. This file is licensed under a `creative commons licence <http://creativecommons.org/licenses/by/3.0/>`_
+
+5. book-2nd/mcq-ex/mcq-bgp.rst
+固定版本：155b3a61690f282a7c72fe117fcd3b83c7c09035
+原文件：https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-bgp.rst#L1
+原文件 SHA-256：a839c353346194333202f3b042f28dc8d1502d91a14c41722c3205374608f243
+原版权与许可头：
+.. Copyright |copy| 2014 by Olivier Bonaventure 
+.. This file is licensed under a `creative commons licence <http://creativecommons.org/licenses/by/3.0/>`_
+
+6. book-2nd/mcq-ex/network-stp.rst
+固定版本：155b3a61690f282a7c72fe117fcd3b83c7c09035
+原文件：https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/network-stp.rst#L1
+原文件 SHA-256：ff2cfef96fecbf4772f3cee1135eec98163d7e5ecdee9236d71eda0a0d4bf864
+原版权与许可头：
+.. Copyright |copy| 2014 by Olivier Bonaventure 
+.. This file is licensed under a `creative commons licence <http://creativecommons.org/licenses/by/3.0/>`_
+
+7. book-2nd/mcq-ex/mcq-network-ftable.rst
+固定版本：155b3a61690f282a7c72fe117fcd3b83c7c09035
+原文件：https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-network-ftable.rst#L1
+原文件 SHA-256：dc130b50abadbd746acae85f25f42f10f914a13314ff137d14b2f23beb25314b
+原版权与许可头：
+.. Copyright |copy| 2014 by Olivier Bonaventure 
+.. This file is licensed under a `creative commons licence <http://creativecommons.org/licenses/by/3.0/>`_
+
+8. book-2nd/mcq-ex/mcq-congestion.rst
+固定版本：155b3a61690f282a7c72fe117fcd3b83c7c09035
+原文件：https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-congestion.rst#L1
+原文件 SHA-256：0ccb244d52032afe8081ff25856beaf933bf0ee36f57fdb865bd3474781fa02e
+原版权与许可头：
+.. Copyright |copy| 2013, 2014 by Olivier Bonaventure
+.. This file is licensed under a `creative commons licence <http://creativecommons.org/licenses/by/3.0/>`_
+
+9. mcq-transport.rst
+固定版本：3462c03646d555e9c46ac1b4b45115103c1253a8
+原文件：https://github.com/cnp3/MCQ/blob/3462c03646d555e9c46ac1b4b45115103c1253a8/mcq-transport.rst#L1
+原文件 SHA-256：1f5dd90cda2bb33165cc11ee347d37ffc2158ddf67dacc4c3d8e18aad8056258
+原版权与许可头：
+.. Copyright |copy| 2013, 2014 by Olivier Bonaventure
+.. This file is licensed under a `creative commons licence <http://creativecommons.org/licenses/by/3.0/>`_

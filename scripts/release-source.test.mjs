@@ -46,7 +46,7 @@ test('only explicitly published bank and teaching content are exported; private 
   }
   const files = collectReleaseFiles(root);
   assert.deepEqual([...files.keys()].sort(), [...SOURCE_FILES, 'RELEASE-MANIFEST.json'].sort());
-  for (const relative of ['study/data/SOURCES.md', 'study/data/licenses/javascript-questions-MIT.txt', 'study/data/licenses/cnp3-CC-BY-SA-3.0.txt', 'study/data/licenses/mit-ocw-CC-BY-NC-SA-4.0.txt']) {
+  for (const relative of ['study/data/SOURCES.md', 'study/data/licenses/javascript-questions-MIT.txt', 'study/data/licenses/cnp3-CC-BY-SA-3.0.txt', 'study/data/licenses/mit-ocw-CC-BY-NC-SA-4.0.txt', 'study/data/licenses/microsoft-webdev-MIT.txt', 'study/data/licenses/microsoft-iot-MIT.txt', 'study/data/licenses/cnp3-original-CC-BY-3.0-notice.txt']) {
     assert.ok(files.has(relative), `required third-party attribution exported: ${relative}`);
     assert.deepEqual(files.get(relative), fs.readFileSync(path.join(root, relative)), 'license and attribution bytes are preserved');
   }

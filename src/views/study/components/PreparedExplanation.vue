@@ -10,6 +10,8 @@ const error = ref('');
 const loading = ref(false);
 const standardMismatch = ref(false);
 const ready = computed(() => prepared.value?.questionId === props.question.id && prepared.value.state === 'ready' && !standardMismatch.value && !!prepared.value.text.trim());
+const detailed = computed(() => ready.value && !!prepared.value?.source?.startsWith('备考项目详细讲解｜'));
+const explanationTitle = computed(() => ready.value ? detailed.value ? '详细讲解' : '通用讲解' : '题库讲解');
 const stateText = computed(() => {
   if (standardMismatch.value) return '标准已在其他页面更新，请刷新题目';
   if (ready.value) return '已保存 · 可立即阅读';
@@ -89,8 +91,8 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="prepared-explanation" :aria-label="ready ? '通用讲解' : '题库讲解'">
-    <div class="prepared-heading"><h3>{{ ready ? '通用讲解' : '题库讲解' }}</h3><span>{{ stateText }}</span></div>
+  <section class="prepared-explanation" :aria-label="explanationTitle">
+    <div class="prepared-heading"><h3>{{ explanationTitle }}</h3><span>{{ stateText }}</span></div>
     <p class="explanation-body">{{ displayedExplanation }}</p>
     <p v-if="ready" class="prepared-source">{{ prepared?.source || '来源未记录' }}<span v-if="generatedTime"> · {{ generatedTime }}</span><span v-if="prepared?.validation?.answer === 'not-recorded'"> · 历史记录未保存答案快照</span></p>
     <details v-if="ready && question.explanation" class="original"><summary>查看题库原解析</summary><p class="explanation-body">{{ question.explanation }}</p></details>

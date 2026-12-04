@@ -3,7 +3,7 @@
   "project": "备考",
   "includesQuestionBank": true,
   "includesPreparedExplanations": true,
-  "questionCount": 2125,
+  "questionCount": 2373,
   "includesPrivateData": false,
   "files": [
     {
@@ -13,8 +13,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 1976,
-      "sha256": "acdd487dad8149ca5f1d73073e1ce4579a9d130a2a7d138cb0568472dee1c36c"
+      "bytes": 2124,
+      "sha256": "37feef54e039b0307e34319dc7dac29c27f7dff1825766a546c5ece23990987d"
     },
     {
       "path": "LICENSE",
@@ -23,8 +23,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5253,
-      "sha256": "cf0838abd02b8231d3eda3fce3d75925ec85e37d76f4f07c75879679d56ac3ac"
+      "bytes": 5378,
+      "sha256": "b5f8f3d21051ff52d2c184fd8a0c137fbf8a01dab85fdd899636081b6458fe83"
     },
     {
       "path": "SECURITY.md",
@@ -43,8 +43,8 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "bytes": 3870,
-      "sha256": "5f32a0d21e5e9bb597c04d0a1854fe9a8ec35055d20ff49ee0a640808f01f54a"
+      "bytes": 5649,
+      "sha256": "28596f67086d93d0db26e5bc38750974635ec356af7f90af46dfabc6a0886e4e"
     },
     {
       "path": "package-lock.json",
@@ -58,13 +58,13 @@
     },
     {
       "path": "scripts/release-source.mjs",
-      "bytes": 12660,
-      "sha256": "ff2c7b19c7412b3d6b174b42549e0d432a743558e18dbfe7dd71247dde6469f1"
+      "bytes": 12817,
+      "sha256": "2dc39439ef80b11b0a9a6478a428ec57dc751a30805e6cffb41b74e240ba23d2"
     },
     {
       "path": "scripts/release-source.test.mjs",
-      "bytes": 9057,
-      "sha256": "9563a0c4b328cdddd43d2e6c6b9aec59d47c92aa0b312fa7de2552159a76b57d"
+      "bytes": 9208,
+      "sha256": "0ce560a52ec829f59f91de164323ada1dc39175ca0221f3b18920f5b1673ca9e"
     },
     {
       "path": "src/api/study/index.ts",
@@ -113,13 +113,13 @@
     },
     {
       "path": "src/views/study/components/PreparedExplanation.vue",
-      "bytes": 7243,
-      "sha256": "97486c73e31ee495d2a649c86d7fd664eac8c00816f5b3a0d886bda5f4e082a1"
+      "bytes": 7438,
+      "sha256": "ed5946406309cb3f0342df1757d36957d1bd0f75d4e95bfa843da806fb66a63b"
     },
     {
       "path": "study/README.md",
-      "bytes": 13986,
-      "sha256": "80f7fd3baeebd134a2b94f590409ab1e85328e6a171bba6491338f523ca4e42c"
+      "bytes": 13995,
+      "sha256": "ca38405e238f831253550e630c6d4a3dd879e9162103535da00dc37062134fc8"
     },
     {
       "path": "study/build.mjs",
@@ -173,8 +173,8 @@
     },
     {
       "path": "study/client-tests/preanalysis-components.test.ts",
-      "bytes": 32400,
-      "sha256": "eeebfa2ac3bcd123c82c7157f2ba1382f497c1a793b0ec70ac7903d5dc976711"
+      "bytes": 33104,
+      "sha256": "1ce6135e9d225741817da4a45938ed6c5b826ab3dc571c8cb864d752d30901a5"
     },
     {
       "path": "study/client-tests/study-store-races.test.ts",
@@ -218,13 +218,13 @@
     },
     {
       "path": "study/data/README.md",
-      "bytes": 1759,
-      "sha256": "7336198d73a6485012fb3f50f477db08add28c5dc9633510f0a3cdb35bc61a0d"
+      "bytes": 1468,
+      "sha256": "d33677bff71915e22729bc604d7de28192a24c1e314d60d5d0fe53391e0ff65b"
     },
     {
       "path": "study/data/SOURCES.md",
-      "bytes": 37288,
-      "sha256": "380be6fa556a80cf9de9062d9e0f546a374d6de76d349cd44ad29609ef73f0a4"
+      "bytes": 153459,
+      "sha256": "7d2f2cdb1f8c92eb7ee0d0a0688675538ef8a9d67ac73fc5bec3f92bed35411c"
     },
     {
       "path": "study/data/licenses/cnp3-CC-BY-SA-3.0.txt",
@@ -232,9 +232,24 @@
       "sha256": "1e964fd9d4c8d86f52b4f0aca1adb0a296089fddd5e9b67bb8fc80b8af015407"
     },
     {
+      "path": "study/data/licenses/cnp3-original-CC-BY-3.0-notice.txt",
+      "bytes": 5208,
+      "sha256": "cbba4bd97e5fe553cac724d6e8cfbb8c176efe3cdffd6bfd36260e3179900d15"
+    },
+    {
       "path": "study/data/licenses/javascript-questions-MIT.txt",
       "bytes": 1069,
       "sha256": "a40ad66277b8f10d8664f3e1dfbea803c35a472c927b28afedf479c34f9bfa2e"
+    },
+    {
+      "path": "study/data/licenses/microsoft-iot-MIT.txt",
+      "bytes": 1066,
+      "sha256": "61f7eb781e76358d06f695921c6a709c42cf371234a5e004be9aa62860e48607"
+    },
+    {
+      "path": "study/data/licenses/microsoft-webdev-MIT.txt",
+      "bytes": 1162,
+      "sha256": "9906940f61b1f0b533fa7d99baf55178b2808fbe113ea51dfbfad8572ccd5f2b"
     },
     {
       "path": "study/data/licenses/mit-ocw-CC-BY-NC-SA-4.0.txt",
@@ -243,13 +258,13 @@
     },
     {
       "path": "study/data/prepared-explanations.json",
-      "bytes": 2217342,
-      "sha256": "296e7733217d38a8e6164ddaef6d4640599d246debe4285a0626aa9e1e65124c"
+      "bytes": 2605976,
+      "sha256": "3eeb1908a39e81b819283d3c8bfb661643803c39e73f8845ea0eff0836ad1beb"
     },
     {
       "path": "study/data/questions.json",
-      "bytes": 2915289,
-      "sha256": "745bf100365f72a397f18b770a3ae51e8abbaea21353c501c04ae45fd2b52ae3"
+      "bytes": 3321263,
+      "sha256": "54d6a6bb013e1fb0a370da0aa5285963f9f7638e5b5fb3243e9ad849c22d5c77"
     },
     {
       "path": "study/desktop-launcher.ps1",

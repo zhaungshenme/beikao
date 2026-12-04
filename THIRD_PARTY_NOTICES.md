@@ -24,14 +24,22 @@ Vue、Element Plus、Vite 及其他依赖的名称、版本由 `package.json` �
 
 ## 题库与个人内容
 
-公开源码包随附 2125 道题及对应通用讲解：原有 2000 道原创模拟题，新增 125 道已有公开题译编。个人笔记、学习记录、私人模型回复与检索档案不随包发布。使用者自行导入的题库及外部检索资料不因本项目的源码许可证而获得重新分发许可。
+公开包随附2373题及对应讲解：原有2000原创模拟题保留，累计373道已有公开题，本轮新增248道。全部公开题的详细讲解是本项目编写，并非原作者官方新增解答。个人笔记、学习记录、模型回复、检索档案、账号和密钥不随包发布。
 
-新增第三方题目及其译编按以下许可提供，**不能将软件根目录的 MIT 许可套用于整个题库**：
+软件MIT许可不能套用于整个混合题库：
 
-| 题目来源 | 数量 | 署名与许可 | 本项目变更 |
+| 来源 | 数量 | 署名与许可 | 变更 |
 | --- | ---: | --- | --- |
-| [JavaScript Questions](https://github.com/lydiahallie/javascript-questions) | 88 | Copyright (c) 2019 Lydia Hallie；[MIT 许可副本](study/data/licenses/javascript-questions-MIT.txt) | 选取已有中文译本，整理排版，补充可见运行环境说明；保留作者原解及署名。 |
-| [Computer Networking: Principles, Protocols and Practice，CNP3](https://github.com/obonaventure/cnp3) | 17 | Olivier Bonaventure；[CC BY-SA 3.0 上游许可声明](study/data/licenses/cnp3-CC-BY-SA-3.0.txt) · [许可全文](https://creativecommons.org/licenses/by-sa/3.0/legalcode) | 原题池固定抽样、中译与译者解析；必要时补原章节前题约定，明确记录变更。此部分译编按 CC BY-SA 3.0 共享。 |
-| [MIT OpenCourseWare 6.858 Computer Systems Security](https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/pages/exams/) | 20 | MIT OpenCourseWare；课程教师 Nickolai Zeldovich；[CC BY-NC-SA 4.0 许可全文副本](study/data/licenses/mit-ocw-CC-BY-NC-SA-4.0.txt) | 2011、2012、2013、2014 年 Quiz II 试题中文翻译、子题独立呈现及题型译编；区分官方答案与译者说明。此部分译编按 CC BY-NC-SA 4.0 共享。 |
+| [JavaScript Questions](https://github.com/lydiahallie/javascript-questions) | 123 | Lydia Hallie 与中文译者；[MIT](study/data/licenses/javascript-questions-MIT.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
+| [Microsoft Web-Dev-For-Beginners](https://github.com/microsoft/Web-Dev-For-Beginners) | 77 | Microsoft Corporation；[MIT](study/data/licenses/microsoft-webdev-MIT.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
+| [Microsoft IoT-For-Beginners](https://github.com/microsoft/IoT-For-Beginners) | 21 | Microsoft，Copyright (c) 2021 Microsoft；[MIT](study/data/licenses/microsoft-iot-MIT.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
+| [CNP3 网络教材练习](https://github.com/obonaventure/cnp3) | 42 | Olivier Bonaventure；[原文件 CC BY 3.0；本项目译编 CC BY-SA 3.0](study/data/licenses/cnp3-CC-BY-SA-3.0.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
+| [MIT OCW 6.858 历年试题](https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/pages/exams/) | 25 | MIT OpenCourseWare，Nickolai Zeldovich；[CC BY-NC-SA 4.0](study/data/licenses/mit-ocw-CC-BY-NC-SA-4.0.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
+| [MIT OCW 6.02 公开练习](https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/) | 40 | MIT OpenCourseWare，Hari Balakrishnan、George Verghese；[CC BY-NC-SA 4.0](study/data/licenses/mit-ocw-CC-BY-NC-SA-4.0.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
+| [MIT OCW 6.042J 数论题](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/) | 8 | MIT OpenCourseWare；2005：Albert R. Meyer、Ronitt Rubinfeld；2010：Tom Leighton、Marten van Dijk；[CC BY-NC-SA 4.0](study/data/licenses/mit-ocw-CC-BY-NC-SA-4.0.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
+| [MIT OCW 6.857 密码练习](https://ocw.mit.edu/courses/6-857-network-and-computer-security-spring-2014/) | 7 | MIT OpenCourseWare，Ronald Rivest；参考课程公开样本解；[CC BY-NC-SA 4.0](study/data/licenses/mit-ocw-CC-BY-NC-SA-4.0.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
+| [The Joy of Cryptography 2021 旧稿练习](https://joyofcryptography.com/pdf/book.pdf) | 30 | Mike Rosulek；[CC BY-NC-SA 4.0](study/data/licenses/mit-ocw-CC-BY-NC-SA-4.0.txt) | 中译、明确题型处理；项目详细讲解另编，具体变更见逐题来源。 |
 
-CC BY-NC-SA 4.0 要求署名、限非商业性使用、相同方式共享；CNP3 的 CC BY-SA 3.0 要求署名、相同方式共享。再次分发第三方内容及其译编时，须保留相应许可、来源与变更记录。以上作者和机构未对备考提供背书。逐题题号、固定版本、来源链接及具体变更见 [题库来源清单](study/data/SOURCES.md)。题库原有模拟题和教材练习不冒称官方考试真题；题目参考链接不转授链接目标的版权。
+6.857所引公开样本题解按原PDF署名：Problem 1-2：Anonymous；Problem 2-1：Ben Bitdiddle、Alyssa P. Hacker；Problem 3-3：Anonymous。此处按原文件保留署名，不将其一概署为任课教师；题库原解中的样本结论与本项目另写详细讲解区分。
+
+CNP3所用RST原文件头为CC BY3.0，[原声明摘录](study/data/licenses/cnp3-original-CC-BY-3.0-notice.txt)随包保留，项目译编按CC BY-SA3.0。MIT OCW与Joy旧稿按CC BY-NC-SA4.0，要求署名、非商业性使用及相同方式共享。Joy只采用可译编的2021旧稿，当前ND新版不采用；其原作者没有发布solutions manual，本项目解不得冒称官方解。公开练习不冒称考试真题，也不暗示原作者或机构背书。逐题身份、固定版本及变更见[来源清单](study/data/SOURCES.md)。
