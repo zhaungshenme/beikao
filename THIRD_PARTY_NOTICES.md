@@ -24,4 +24,14 @@ Vue、Element Plus、Vite 及其他依赖的名称、版本由 `package.json` �
 
 ## 题库与个人内容
 
-公开源码包不包含题目、题库解析、用户笔记、个人学习记录或历史模型回复。使用者导入的题库及外部检索资料不因本项目的源码许可证而获得重新分发许可；请自行确认内容来源与使用权限。
+公开源码包随附 2125 道题及对应通用讲解：原有 2000 道原创模拟题，新增 125 道已有公开题译编。个人笔记、学习记录、私人模型回复与检索档案不随包发布。使用者自行导入的题库及外部检索资料不因本项目的源码许可证而获得重新分发许可。
+
+新增第三方题目及其译编按以下许可提供，**不能将软件根目录的 MIT 许可套用于整个题库**：
+
+| 题目来源 | 数量 | 署名与许可 | 本项目变更 |
+| --- | ---: | --- | --- |
+| [JavaScript Questions](https://github.com/lydiahallie/javascript-questions) | 88 | Copyright (c) 2019 Lydia Hallie；[MIT 许可副本](study/data/licenses/javascript-questions-MIT.txt) | 选取已有中文译本，整理排版，补充可见运行环境说明；保留作者原解及署名。 |
+| [Computer Networking: Principles, Protocols and Practice，CNP3](https://github.com/obonaventure/cnp3) | 17 | Olivier Bonaventure；[CC BY-SA 3.0 上游许可声明](study/data/licenses/cnp3-CC-BY-SA-3.0.txt) · [许可全文](https://creativecommons.org/licenses/by-sa/3.0/legalcode) | 原题池固定抽样、中译与译者解析；必要时补原章节前题约定，明确记录变更。此部分译编按 CC BY-SA 3.0 共享。 |
+| [MIT OpenCourseWare 6.858 Computer Systems Security](https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/pages/exams/) | 20 | MIT OpenCourseWare；课程教师 Nickolai Zeldovich；[CC BY-NC-SA 4.0 许可全文副本](study/data/licenses/mit-ocw-CC-BY-NC-SA-4.0.txt) | 2011、2012、2013、2014 年 Quiz II 试题中文翻译、子题独立呈现及题型译编；区分官方答案与译者说明。此部分译编按 CC BY-NC-SA 4.0 共享。 |
+
+CC BY-NC-SA 4.0 要求署名、限非商业性使用、相同方式共享；CNP3 的 CC BY-SA 3.0 要求署名、相同方式共享。再次分发第三方内容及其译编时，须保留相应许可、来源与变更记录。以上作者和机构未对备考提供背书。逐题题号、固定版本、来源链接及具体变更见 [题库来源清单](study/data/SOURCES.md)。题库原有模拟题和教材练习不冒称官方考试真题；题目参考链接不转授链接目标的版权。

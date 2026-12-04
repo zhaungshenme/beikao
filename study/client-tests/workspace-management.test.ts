@@ -111,6 +111,86 @@ function hasButton(label: string) {
 }
 
 describe('题库和记录管理与真实 workspace/store 的整合', () => {
+  it('练习来源通过现有questionIds限定到明确来源，排除未知与已删除题，全部来源保留原请求方式', async () => {
+    canonical.questions[0].source = '已有公开题｜明确的已有题';
+    const unknown = { ...copy(canonical.questions[1]), id: 'Q-unknown', source: '其他文字中的已有公开题｜不是明确来源' };
+    const removed = { ...copy(canonical.questions[0]), id: 'Q-removed' };
+    canonical.questions.push(unknown, removed);
+    canonical.questionRecords![unknown.id] = { removed: false, revision: 0 };
+    canonical.questionRecords![removed.id] = { removed: true, revision: 0 };
+    await mount(); await click(button(host, '题库练习'));
+    const chooseSource = async (value: string) => {
+      const node = descendants(host).find(node => node.tag === 'select' && node.props['aria-label'] === '练习题目来源')!;
+      node.value = value; await node.props.onChange({ target: node }); await settle();
+    };
+    await chooseSource('existing');
+    await click(button(host, '开始答题'));
+    expect(api.createStudySession).toHaveBeenLastCalledWith(expect.objectContaining({ questionIds: ['Q-1'] }));
+    await click(button(host, '题库练习'));
+    await chooseSource('original');
+    await click(button(host, '开始答题'));
+    expect(api.createStudySession).toHaveBeenLastCalledWith(expect.objectContaining({ questionIds: ['Q-2'] }));
+    await click(button(host, '题库练习'));
+    await chooseSource('all');
+    await click(button(host, '开始答题'));
+    expect(vi.mocked(api.createStudySession).mock.calls.at(-1)![0]).not.toHaveProperty('questionIds');
+    expect(api.updateQuestionRecordsBatch).not.toHaveBeenCalled();
+  });
+
+  it('管理页筛选后练习选中25题沿用既有questionIds并按实际选中数量组题', async () => {
+    const sample = canonical.questions[0];
+    const existingIds = Array.from({ length: 25 }, (_, index) => `EXISTING-${index + 1}`);
+    for (const id of existingIds) {
+      canonical.questions.push({ ...copy(sample), id, source: '已有公开题｜明确的已有题' });
+      canonical.questionRecords![id] = { removed: false, revision: 0 };
+    }
+    await mount(); await click(button(host, '题库管理'));
+    const source = descendants(host).find(node => node.tag === 'select' && node.props['aria-label'] === '按来源筛选')!;
+    source.value = 'existing'; await source.props.onChange({ target: source }); await settle();
+    const size = descendants(host).find(node => node.tag === 'select' && node.props['aria-label'] === '每页条数')!;
+    size.value = '50'; await size.props.onChange({ target: size }); await settle();
+    await check('全选本页');
+    await click(button(host, '练习选中题目'));
+    expect(api.createStudySession).toHaveBeenCalledWith(expect.objectContaining({ mode: 'sequential', count: 25, questionIds: existingIds }));
+    expect(api.createStudySession).toHaveBeenCalledOnce();
+    expect(api.updateQuestionRecordsBatch).not.toHaveBeenCalled();
+  });
+
+  it('练习来源与科目共同限定请求，不夹带其他科目、未知来源或已删除题', async () => {
+    canonical.questions[0].source = '已有公开题｜计网已有题';
+    const sample = canonical.questions[0];
+    for (const [id, source, removed] of [
+      ['WEB-existing', '已有公开题｜Web已有题', false],
+      ['WEB-original', '原创Web模拟题', false],
+      ['WEB-unknown', '说明中引用已有公开题｜未归类', false],
+      ['WEB-removed', '已有公开题｜Web已删除题', true],
+    ] as const) {
+      canonical.questions.push({ ...copy(sample), id, category: 'Web安全', source });
+      canonical.questionRecords![id] = { removed, revision: 0 };
+    }
+    await mount(); await click(button(host, '题库练习'));
+    const category = descendants(host).find(node => node.tag === 'select' && node.props['aria-label'] === '知识方向')!;
+    category.props['onUpdate:modelValue']('Web安全'); await settle();
+    const chooseSource = async (value: string) => {
+      const node = descendants(host).find(node => node.tag === 'select' && node.props['aria-label'] === '练习题目来源')!;
+      node.value = value; await node.props.onChange({ target: node }); await settle();
+    };
+    await chooseSource('existing');
+    await click(button(host, '开始答题'));
+    expect(api.createStudySession).toHaveBeenLastCalledWith(expect.objectContaining({ questionIds: ['WEB-existing'] }));
+    await click(button(host, '题库练习'));
+    await chooseSource('original');
+    await click(button(host, '开始答题'));
+    expect(api.createStudySession).toHaveBeenLastCalledWith(expect.objectContaining({ questionIds: ['WEB-original'] }));
+    await click(button(host, '题库练习'));
+    await chooseSource('all');
+    await click(button(host, '开始答题'));
+    const unfilteredSourceRequest = vi.mocked(api.createStudySession).mock.calls.at(-1)![0];
+    expect(unfilteredSourceRequest).toMatchObject({ category: 'Web安全' });
+    expect(unfilteredSourceRequest).not.toHaveProperty('questionIds');
+    expect(api.updateQuestionRecordsBatch).not.toHaveBeenCalled();
+  });
+
   it('无题库发布版说明导入方式且不能启动空练习，重新检查后使用自有分类与难度', async () => {
     const imported = copy(canonical.questions[0]);
     imported.category = '自有科目'; imported.chapter = '自有章节'; imported.difficulty = '自定义难度';

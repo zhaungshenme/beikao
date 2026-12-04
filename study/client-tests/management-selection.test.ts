@@ -235,6 +235,80 @@ describe('管理列表每页条数的真实组件交互', () => {
 });
 
 describe('题库管理真实SFC', () => {
+  it('来源仅按明确前缀分类，未知来源留在全部范围，切换来源清空选择并分别统计已删除题', async () => {
+    slot.current.questions[0].source = '已有公开题｜已有作者题库第1题';
+    slot.current.questions[1].source = '已有公开题｜已有作者题库第2题';
+    slot.current.questions[2].source = '来源未确认的公开网页';
+    slot.current.questions[3].source = '参考已有公开题｜不能据中间文字误归类';
+    slot.current.questions[22].source = '已有公开题｜已删除的已有题';
+    await mount();
+    expect(visibleText(host)).toContain('已有公开题 2 道 · 原创模拟题 18 道 · 来源未分类 2 道');
+    expect(field('按来源筛选').options.map(option => String(option.props.value))).toEqual(['all', 'existing', 'original']);
+    await check('选择题目 Q-01');
+    await value('按来源筛选', 'existing');
+    expect(rowIds('题目')).toEqual(['Q-01', 'Q-02']);
+    expect(visibleText(host)).toContain('已选 0 条');
+    await value('按来源筛选', 'original');
+    expect(rowIds('题目')).toHaveLength(18);
+    expect(rowIds('题目')).not.toContain('Q-03');
+    expect(rowIds('题目')).not.toContain('Q-04');
+    await value('按来源筛选', 'all');
+    expect(rowIds('题目')).toContain('Q-03');
+    expect(rowIds('题目')).toContain('Q-04');
+    await click(button(host, '已删除'));
+    expect(visibleText(host)).toContain('已有公开题 1 道 · 原创模拟题 1 道');
+    await value('按来源筛选', 'existing');
+    expect(rowIds('题目')).toEqual(['Q-23']);
+    expect(descendants(host).some(node => node.tag === 'button' && visibleText(node).includes('练习选中题目'))).toBe(false);
+  });
+
+  it('练习事件只携带当前正常页选中题，来源切换和忙碌期间不会误用旧选择', async () => {
+    slot.current.questions[0].source = '已有公开题｜已有作者题库';
+    slot.current.questions[1].source = '已有公开题｜已有作者题库';
+    await mount();
+    await value('按来源筛选', 'existing');
+    await check('全选本页');
+    await click(button(host, '练习选中题目'));
+    expect(practice).toHaveBeenCalledWith(['Q-01', 'Q-02']);
+    slot.current.busy = true; await settle();
+    expect(field('按来源筛选').props.disabled).toBe(true);
+    await value('按来源筛选', 'original');
+    expect(field('按来源筛选').props.value).toBe('existing');
+    await click(button(host, '练习选中题目'));
+    expect(practice).toHaveBeenCalledOnce();
+    slot.current.busy = false; await settle();
+    await value('按来源筛选', 'original');
+    expect(button(host, '练习选中题目').props.disabled).toBe(true);
+    await click(button(host, '练习选中题目'));
+    expect(practice).toHaveBeenCalledOnce();
+    expect(slot.current.removeQuestionRecords).not.toHaveBeenCalled();
+  });
+
+  it('来源与科目筛选同时生效，改科目清勾选后仅练习新范围', async () => {
+    slot.current.questions[0].source = '已有公开题｜计网已有题';
+    slot.current.questions[1].source = '已有公开题｜Web已有题';
+    slot.current.questions[3].source = '引用已有公开题｜不作为已有题';
+    await mount();
+    await value('按来源筛选', 'existing');
+    await value('按分类筛选', 'Web安全');
+    expect(rowIds('题目')).toEqual(['Q-02']);
+    await check('全选本页');
+    await value('按分类筛选', '计算机网络');
+    expect(rowIds('题目')).toEqual(['Q-01']);
+    expect(visibleText(host)).toContain('已选 0 条');
+    await click(button(host, '练习选中题目'));
+    expect(practice).not.toHaveBeenCalled();
+    await check('全选本页');
+    await click(button(host, '练习选中题目'));
+    expect(practice).toHaveBeenCalledWith(['Q-01']);
+    await value('按来源筛选', 'original');
+    expect(rowIds('题目')).not.toContain('Q-01');
+    expect(rowIds('题目')).not.toContain('Q-02');
+    expect(rowIds('题目')).toHaveLength(10);
+    expect(visibleText(host)).toContain('已选 0 条');
+    expect(slot.current.removeQuestionRecords).not.toHaveBeenCalled();
+  });
+
   it('直接提供完整题目、选项、答案、解析和HTTPS来源，并发出研究及练习事件', async () => {
     await mount();
     expect(rowIds('题目')).toHaveLength(20);

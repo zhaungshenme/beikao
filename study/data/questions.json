@@ -70781,5 +70781,4206 @@
       "https://uefi.org/specs/UEFI/2.10/05_GUID_Partition_Table_Format.html",
       "https://github.com/tianocore/edk2/blob/master/MdePkg/Include/Uefi/UefiGpt.h"
     ]
+  },
+  {
+    "id": "WEB-LH-001",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nfunction sayHi() {\n  console.log(name)\n  console.log(age)\n  var name = 'Lydia'\n  let age = 21\n}\n\nsayHi()",
+    "options": [
+      {
+        "id": "A",
+        "text": "Lydia 和 undefined"
+      },
+      {
+        "id": "B",
+        "text": "Lydia 和 ReferenceError"
+      },
+      {
+        "id": "C",
+        "text": "ReferenceError 和 21"
+      },
+      {
+        "id": "D",
+        "text": "undefined 和 ReferenceError"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "在函数内部，我们首先通过 var 关键字声明了 name 变量。这意味着变量被提升了（内存空间在创建阶段就被设置好了），直到程序运行到定义变量位置之前默认值都是 undefined。因为当我们打印 name 变量时还没有执行到定义变量的位置，因此变量的值保持为 undefined。\n\n通过 let 和 const 关键字声明的变量也会提升，但是和 var 不同，它们不会被初始化。在我们声明（初始化）之前是不能访问它们的。这个行为被称之为暂时性死区。当我们试图在声明之前访问它们时，JavaScript 将会抛出一个 ReferenceError 错误。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 1（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L12"
+    ]
+  },
+  {
+    "id": "WEB-LH-002",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 1)\n}\n\nfor (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 1)\n}",
+    "options": [
+      {
+        "id": "A",
+        "text": "0 1 2 和 0 1 2"
+      },
+      {
+        "id": "B",
+        "text": "0 1 2 和 3 3 3"
+      },
+      {
+        "id": "C",
+        "text": "3 3 3 和 0 1 2"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "由于 JavaScript 的事件循环，setTimeout 回调会在*遍历结束后*才执行。因为在第一个遍历中遍历 i 是通过 var 关键字声明的，所以这个值是全局作用域下的。在遍历过程中，我们通过一元操作符 ++ 来每次递增 i 的值。当 setTimeout 回调执行的时候，i 的值等于 3。\n\n在第二个遍历中，遍历 i 是通过 let 关键字声明的：通过 let 和 const 关键字声明的变量是拥有块级作用域（指的是任何在 {} 中的内容）。在每次的遍历过程中，i 都有一个新值，并且每个值都在循环内的作用域中。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 2（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L44"
+    ]
+  },
+  {
+    "id": "WEB-LH-004",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\n+true;\n!\"Lydia\";",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 and false"
+      },
+      {
+        "id": "B",
+        "text": "false and NaN"
+      },
+      {
+        "id": "C",
+        "text": "false and false"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "一元操作符加号尝试将 bool 转为 number。true 转换为 number 的话为 1，false 为 0。\n\n字符串 'Lydia' 是一个真值，真值取反那么就返回 false。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 4（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L110"
+    ]
+  },
+  {
+    "id": "WEB-LH-012",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nfunction Person(firstName, lastName) {\n  this.firstName = firstName\n  this.lastName = lastName\n}\n\nconst lydia = new Person('Lydia', 'Hallie')\nconst sarah = Person('Sarah', 'Smith')\n\nconsole.log(lydia)\nconsole.log(sarah)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Person {firstName: \"Lydia\", lastName: \"Hallie\"} and undefined"
+      },
+      {
+        "id": "B",
+        "text": "Person {firstName: \"Lydia\", lastName: \"Hallie\"} and Person {firstName: \"Sarah\", lastName: \"Smith\"}"
+      },
+      {
+        "id": "C",
+        "text": "Person {firstName: \"Lydia\", lastName: \"Hallie\"} and {}"
+      },
+      {
+        "id": "D",
+        "text": "Person {firstName: \"Lydia\", lastName: \"Hallie\"} and ReferenceError"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "对于 sarah，我们没有使用 new 关键字。当使用 new 时，this 引用我们创建的空对象。当未使用 new 时，this 引用的是全局对象（global object）。\n\n我们说 this.firstName 等于 \"Sarah\"，并且 this.lastName 等于 \"Smith\"。实际上我们做的是，定义了 global.firstName = 'Sarah' 和 global.lastName = 'Smith'。而 sarah 本身是 undefined。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 12（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L370"
+    ]
+  },
+  {
+    "id": "WEB-LH-013",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n事件传播的三个阶段是什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Target > Capturing > Bubbling"
+      },
+      {
+        "id": "B",
+        "text": "Bubbling > Target > Capturing"
+      },
+      {
+        "id": "C",
+        "text": "Target > Bubbling > Capturing"
+      },
+      {
+        "id": "D",
+        "text": "Capturing > Target > Bubbling"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "在捕获（capturing）阶段中，事件从祖先元素向下传播到目标元素。当事件达到目标（target）元素后，冒泡（bubbling）才开始。\n\n［原文配图：https://i.imgur.com/N18oRgd.png］",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 13（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L404"
+    ]
+  },
+  {
+    "id": "WEB-LH-015",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nfunction sum(a, b) {\n  return a + b\n}\n\nsum(1, '2')",
+    "options": [
+      {
+        "id": "A",
+        "text": "NaN"
+      },
+      {
+        "id": "B",
+        "text": "TypeError"
+      },
+      {
+        "id": "C",
+        "text": "\"12\""
+      },
+      {
+        "id": "D",
+        "text": "3"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "JavaScript 是一种动态类型语言：我们不指定某些变量的类型。值可以在你不知道的情况下自动转换成另一种类型，这种类型称为隐式类型转换（implicit type coercion）。Coercion 是指将一种类型转换为另一种类型。\n\n在本例中，JavaScript 将数字 1 转换为字符串，以便函数有意义并返回一个值。在数字类型（1）和字符串类型（'2'）相加时，该数字被视为字符串。我们可以连接字符串，比如 \"Hello\" + \"World\"，这里发生的是 \"1\" + \"2\"，它返回 \"12\"。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 15（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L442"
+    ]
+  },
+  {
+    "id": "WEB-LH-016",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nlet number = 0\nconsole.log(number++)\nconsole.log(++number)\nconsole.log(number)",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 1 2"
+      },
+      {
+        "id": "B",
+        "text": "1 2 2"
+      },
+      {
+        "id": "C",
+        "text": "0 2 2"
+      },
+      {
+        "id": "D",
+        "text": "0 1 2"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "一元后自增运算符 ++：\n\n1. 返回值（返回 0）\n2. 值自增（number 现在是 1）\n\n一元前自增运算符 ++：\n\n1. 值自增（number 现在是 2）\n2. 返回值（返回 2）\n\n结果是 0 2 2.",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 16（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L471"
+    ]
+  },
+  {
+    "id": "WEB-LH-017",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nfunction getPersonInfo(one, two, three) {\n  console.log(one)\n  console.log(two)\n  console.log(three)\n}\n\nconst person = 'Lydia'\nconst age = 21\n\ngetPersonInfo`${person} is ${age} years old`",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Lydia\" 21 [\"\", \" is \", \" years old\"]"
+      },
+      {
+        "id": "B",
+        "text": "[\"\", \" is \", \" years old\"] \"Lydia\" 21"
+      },
+      {
+        "id": "C",
+        "text": "\"Lydia\" [\"\", \" is \", \" years old\"] 21"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "如果使用标记模板字面量，第一个参数的值总是包含字符串的数组。其余的参数获取的是传递的表达式的值！",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 17（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L507"
+    ]
+  },
+  {
+    "id": "WEB-LH-018",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nfunction checkAge(data) {\n  if (data === { age: 18 }) {\n    console.log('You are an adult!')\n  } else if (data == { age: 18 }) {\n    console.log('You are still an adult.')\n  } else {\n    console.log(`Hmm.. You don't have an age I guess`)\n  }\n}\n\ncheckAge({ age: 18 })",
+    "options": [
+      {
+        "id": "A",
+        "text": "You are an adult!"
+      },
+      {
+        "id": "B",
+        "text": "You are still an adult."
+      },
+      {
+        "id": "C",
+        "text": "Hmm.. You don't have an age I guess"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "在测试相等性时，基本类型通过它们的值（value）进行比较，而对象通过它们的引用（reference）进行比较。JavaScript 检查对象是否具有对内存中相同位置的引用。\n\n题目中我们正在比较的两个对象不是同一个引用：作为参数传递的对象引用的内存位置，与用于判断相等的对象所引用的内存位置并不同。\n\n这也是 { age: 18 } === { age: 18 } 和 { age: 18 } == { age: 18 } 都返回 false 的原因。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 18（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L538"
+    ]
+  },
+  {
+    "id": "WEB-LH-020",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nfunction getAge() {\n  'use strict'\n  age = 21\n  console.log(age)\n}\n\ngetAge()",
+    "options": [
+      {
+        "id": "A",
+        "text": "21"
+      },
+      {
+        "id": "B",
+        "text": "undefined"
+      },
+      {
+        "id": "C",
+        "text": "ReferenceError"
+      },
+      {
+        "id": "D",
+        "text": "TypeError"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "使用 \"use strict\"，你可以确保不会意外地声明全局变量。我们从来没有声明变量 age，因为我们使用 \"use strict\"，它将抛出一个引用错误。如果我们不使用 \"use strict\"，它就会工作，因为属性 age 会被添加到全局对象中了。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 20（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L601"
+    ]
+  },
+  {
+    "id": "WEB-LH-021",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nconst sum = eval('10*10+5')",
+    "options": [
+      {
+        "id": "A",
+        "text": "105"
+      },
+      {
+        "id": "B",
+        "text": "\"105\""
+      },
+      {
+        "id": "C",
+        "text": "TypeError"
+      },
+      {
+        "id": "D",
+        "text": "\"10*10+5\""
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "代码以字符串形式传递进来，eval 对其求值。如果它是一个表达式，就像本例中那样，它对表达式求值。表达式是 10 * 10 + 5。这将返回数字 105。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 21（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L630"
+    ]
+  },
+  {
+    "id": "WEB-LH-023",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nvar num = 8\nvar num = 10\n\nconsole.log(num)",
+    "options": [
+      {
+        "id": "A",
+        "text": "8"
+      },
+      {
+        "id": "B",
+        "text": "10"
+      },
+      {
+        "id": "C",
+        "text": "SyntaxError"
+      },
+      {
+        "id": "D",
+        "text": "ReferenceError"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "使用 var 关键字，你可以用相同的名称声明多个变量。然后变量将保存最新的值。\n\n你不能使用 let 或 const 来实现这一点，因为它们是块作用域的。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 23（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L678"
+    ]
+  },
+  {
+    "id": "WEB-LH-024",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nconst obj = { 1: 'a', 2: 'b', 3: 'c' }\nconst set = new Set([1, 2, 3, 4, 5])\n\nobj.hasOwnProperty('1')\nobj.hasOwnProperty(1)\nset.has('1')\nset.has(1)",
+    "options": [
+      {
+        "id": "A",
+        "text": "false true false true"
+      },
+      {
+        "id": "B",
+        "text": "false true true true"
+      },
+      {
+        "id": "C",
+        "text": "true true false true"
+      },
+      {
+        "id": "D",
+        "text": "true true true true"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "所有对象的键（不包括 Symbol）在底层都是字符串，即使你自己没有将其作为字符串输入。这就是为什么 obj.hasOwnProperty('1') 也返回 true。\n\n对于集合，它不是这样工作的。在我们的集合中没有 '1'：set.has('1') 返回 false。它有数字类型为 1，set.has(1) 返回 true。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 24（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L706"
+    ]
+  },
+  {
+    "id": "WEB-LH-025",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nconst obj = { a: 'one', b: 'two', a: 'three' }\nconsole.log(obj)",
+    "options": [
+      {
+        "id": "A",
+        "text": "{ a: \"one\", b: \"two\" }"
+      },
+      {
+        "id": "B",
+        "text": "{ b: \"two\", a: \"three\" }"
+      },
+      {
+        "id": "C",
+        "text": "{ a: \"three\", b: \"two\" }"
+      },
+      {
+        "id": "D",
+        "text": "SyntaxError"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "如果你有两个名称相同的键，则键会被替换掉。它仍然位于第一个键出现的位置，但是值是最后出现那个键的值。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 25（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L737"
+    ]
+  },
+  {
+    "id": "WEB-LH-026",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\nJavaScript 全局执行上下文为你做了两件事：全局对象和 this 关键字。",
+    "options": [
+      {
+        "id": "A",
+        "text": "对"
+      },
+      {
+        "id": "B",
+        "text": "错"
+      },
+      {
+        "id": "C",
+        "text": "看情况"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "基本执行上下文是全局执行上下文：它是代码中随处可访问的内容。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 26（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L761"
+    ]
+  },
+  {
+    "id": "WEB-LH-027",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nfor (let i = 1; i < 5; i++) {\n  if (i === 3) continue\n  console.log(i)\n}",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 2"
+      },
+      {
+        "id": "B",
+        "text": "1 2 3"
+      },
+      {
+        "id": "C",
+        "text": "1 2 4"
+      },
+      {
+        "id": "D",
+        "text": "1 3 4"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "如果某个条件返回 true，则 continue 语句跳过本次迭代。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 27（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L779"
+    ]
+  },
+  {
+    "id": "WEB-LH-028",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nString.prototype.giveLydiaPizza = () => {\n  return 'Just give Lydia pizza already!'\n}\n\nconst name = 'Lydia'\n\nname.giveLydiaPizza()",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Just give Lydia pizza already!\""
+      },
+      {
+        "id": "B",
+        "text": "TypeError: not a function"
+      },
+      {
+        "id": "C",
+        "text": "SyntaxError"
+      },
+      {
+        "id": "D",
+        "text": "undefined"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "String 是内置的构造函数，我们可以向它添加属性。我只是在它的原型中添加了一个方法。基本类型字符串被自动转换为字符串对象，由字符串原型函数生成。因此，所有 string(string 对象) 都可以访问该方法！",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 28（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L805"
+    ]
+  },
+  {
+    "id": "WEB-LH-029",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nconst a = {}\nconst b = { key: 'b' }\nconst c = { key: 'c' }\n\na[b] = 123\na[c] = 456\n\nconsole.log(a[b])",
+    "options": [
+      {
+        "id": "A",
+        "text": "123"
+      },
+      {
+        "id": "B",
+        "text": "456"
+      },
+      {
+        "id": "C",
+        "text": "undefined"
+      },
+      {
+        "id": "D",
+        "text": "ReferenceError"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "对象的键被自动转换为字符串。我们试图将一个对象 b 设置为对象 a 的键，且相应的值为 123。\n\n然而，当字符串化一个对象时，它会变成 \"[object Object]\"。因此这里说的是，a[\"[object Object]\"] = 123。然后，我们再一次做了同样的事情，c 是另外一个对象，这里也有隐式字符串化，于是，a[\"[object Object]\"] = 456。\n\n然后，我们打印 a[b]，也就是 a[\"[object Object]\"]。之前刚设置为 456，因此返回的是 456。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 29（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L834"
+    ]
+  },
+  {
+    "id": "WEB-LH-031",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n当点击按钮时，event.target 是什么？\n\n<div onclick=\"console.log('first div')\">\n  <div onclick=\"console.log('second div')\">\n    <button onclick=\"console.log('button')\">\n      Click!\n    </button>\n  </div>\n</div>",
+    "options": [
+      {
+        "id": "A",
+        "text": "Outer div"
+      },
+      {
+        "id": "B",
+        "text": "Inner div"
+      },
+      {
+        "id": "C",
+        "text": "button"
+      },
+      {
+        "id": "D",
+        "text": "一个包含所有嵌套元素的数组。"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "导致事件的最深嵌套的元素是事件的 target。你可以通过 event.stopPropagation 来停止冒泡。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 31（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L921"
+    ]
+  },
+  {
+    "id": "WEB-LH-036",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nconsole.log(typeof typeof 1)",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"number\""
+      },
+      {
+        "id": "B",
+        "text": "\"string\""
+      },
+      {
+        "id": "C",
+        "text": "\"object\""
+      },
+      {
+        "id": "D",
+        "text": "\"undefined\""
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "typeof 1 返回 \"number\"。\ntypeof \"number\" 返回 \"string\"。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 36（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1079"
+    ]
+  },
+  {
+    "id": "WEB-LH-038",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\n(() => {\n  let x, y\n  try {\n    throw new Error()\n  } catch (x) {\n    (x = 1), (y = 2)\n    console.log(x)\n  }\n  console.log(x)\n  console.log(y)\n})()",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 undefined 2"
+      },
+      {
+        "id": "B",
+        "text": "undefined undefined undefined"
+      },
+      {
+        "id": "C",
+        "text": "1 1 2"
+      },
+      {
+        "id": "D",
+        "text": "1 undefined undefined"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "catch 代码块接收参数 x。当我们传递参数时，这与之前定义的变量 x 不同。这个 x 是属于 catch 块级作用域的。\n\n然后，我们将块级作用域中的变量赋值为 1，同时也设置了变量 y 的值。现在，我们打印块级作用域中的变量 x，值为 1。\n\ncatch 块之外的变量 x 的值仍为 undefined，y 的值为 2。当我们在 catch 块之外执行 console.log(x) 时，返回 undefined，y 返回 2。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 38（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1132"
+    ]
+  },
+  {
+    "id": "WEB-LH-039",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\nJavaScript 中的一切都是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "基本类型与对象"
+      },
+      {
+        "id": "B",
+        "text": "函数与对象"
+      },
+      {
+        "id": "C",
+        "text": "只有对象"
+      },
+      {
+        "id": "D",
+        "text": "数字与对象"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "JavaScript 只有基本类型和对象。\n\n基本类型包括 boolean, null, undefined, bigint, number, string, symbol。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 39（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1169"
+    ]
+  },
+  {
+    "id": "WEB-LH-040",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\n[[0, 1], [2, 3]].reduce(\n  (acc, cur) => {\n    return acc.concat(cur)\n  },\n  [1, 2]\n)",
+    "options": [
+      {
+        "id": "A",
+        "text": "[0, 1, 2, 3, 1, 2]"
+      },
+      {
+        "id": "B",
+        "text": "[6, 1, 2]"
+      },
+      {
+        "id": "C",
+        "text": "[1, 2, 0, 1, 2, 3]"
+      },
+      {
+        "id": "D",
+        "text": "[1, 2, 6]"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "[1, 2]是初始值。初始值将会作为首次调用时第一个参数 acc 的值。在第一次执行时，acc 的值是 [1, 2]，cur 的值是 [0, 1]。合并它们，结果为 [1, 2, 0, 1]。\n第二次执行，acc 的值是 [1, 2, 0, 1]，cur 的值是 [2, 3]。合并它们，最终结果为 [1, 2, 0, 1, 2, 3]",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 40（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1190"
+    ]
+  },
+  {
+    "id": "WEB-LH-041",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\n!!null\n!!''\n!!1",
+    "options": [
+      {
+        "id": "A",
+        "text": "false true false"
+      },
+      {
+        "id": "B",
+        "text": "false false true"
+      },
+      {
+        "id": "C",
+        "text": "false true true"
+      },
+      {
+        "id": "D",
+        "text": "true true false"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "null 是 falsy（https://developer.mozilla.org/zh-CN/docs/Glossary/Falsy）。!null 的值是 true。!true 的值是 false。\n\n\"\" 是 falsy（https://developer.mozilla.org/zh-CN/docs/Glossary/Falsy）。!\"\" 的值是 true。!true 的值是 false。\n\n1 是 truthy（https://developer.mozilla.org/zh-CN/docs/Glossary/Truthy）。!1 的值是 false。!false 的值是 true。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 41（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1219"
+    ]
+  },
+  {
+    "id": "WEB-LH-042",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\nsetInterval 方法的返回值是什么？\n\nsetInterval(() => console.log('Hi'), 1000)",
+    "options": [
+      {
+        "id": "A",
+        "text": "一个唯一的 id"
+      },
+      {
+        "id": "B",
+        "text": "该方法指定的毫秒数"
+      },
+      {
+        "id": "C",
+        "text": "传递的函数"
+      },
+      {
+        "id": "D",
+        "text": "undefined"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "setInterval 返回一个唯一的 id。此 id 可被用于 clearInterval 函数来取消定时。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 42（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1248"
+    ]
+  },
+  {
+    "id": "WEB-LH-043",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\n[...'Lydia']",
+    "options": [
+      {
+        "id": "A",
+        "text": "[\"L\", \"y\", \"d\", \"i\", \"a\"]"
+      },
+      {
+        "id": "B",
+        "text": "[\"Lydia\"]"
+      },
+      {
+        "id": "C",
+        "text": "[[], \"Lydia\"]"
+      },
+      {
+        "id": "D",
+        "text": "[[\"L\", \"y\", \"d\", \"i\", \"a\"]]"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "string 类型是可迭代的。扩展运算符将迭代的每个字符映射成一个元素。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 43（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1271"
+    ]
+  },
+  {
+    "id": "WEB-LH-044",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nfunction* generator(i) {\n  yield i;\n  yield i * 2;\n}\n\nconst gen = generator(10);\n\nconsole.log(gen.next().value);\nconsole.log(gen.next().value);",
+    "options": [
+      {
+        "id": "A",
+        "text": "[0, 10], [10, 20]"
+      },
+      {
+        "id": "B",
+        "text": "20, 20"
+      },
+      {
+        "id": "C",
+        "text": "10, 20"
+      },
+      {
+        "id": "D",
+        "text": "0, 10 and 10, 20"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "一般的函数在执行之后是不能中途停下的。但是，生成器函数却可以中途“停下”，之后可以再从停下的地方继续。当生成器遇到yield关键字的时候，会生成yield后面的值。注意，生成器在这种情况下不 _返回_ (_return_ ) 值，而是 _生成_ (_yield_) 值。\n\n首先，我们用10作为参数i来初始化生成器函数。然后使用next()方法一步步执行生成器。第一次执行生成器的时候，i的值为10，遇到第一个yield关键字，它要生成i的值。此时，生成器“暂停”，生成了10。\n\n然后，我们再执行next()方法。生成器会从刚才暂停的地方继续，这个时候i还是10。于是我们走到了第二个yield关键字处，这时候需要生成的值是i*2，i为10，那么此时生成的值便是20。所以这道题的最终结果是10,20。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 44（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1294"
+    ]
+  },
+  {
+    "id": "WEB-LH-047",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nconst person = {\n  name: \"Lydia\",\n  age: 21\n};\n\nfor (const item in person) {\n  console.log(item);\n}",
+    "options": [
+      {
+        "id": "A",
+        "text": "{ name: \"Lydia\" }, { age: 21 }"
+      },
+      {
+        "id": "B",
+        "text": "\"name\", \"age\""
+      },
+      {
+        "id": "C",
+        "text": "\"Lydia\", 21"
+      },
+      {
+        "id": "D",
+        "text": "[\"name\", \"Lydia\"], [\"age\", 21]"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "在for-in循环中，我们可以通过对象的 key 来进行迭代，也就是这里的name和age。在底层，对象的 key 都是字符串（如果他们不是 Symbol 的话）。在每次循环中，我们将item设定为当前遍历到的 key.所以一开始，item是name，之后 item输出的则是age。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 47（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1399"
+    ]
+  },
+  {
+    "id": "WEB-LH-048",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nconsole.log(3 + 4 + \"5\");",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"345\""
+      },
+      {
+        "id": "B",
+        "text": "\"75\""
+      },
+      {
+        "id": "C",
+        "text": "12"
+      },
+      {
+        "id": "D",
+        "text": "\"12\""
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "当所有运算符的 _优先级_ 相同时，计算表达式需要确定运算符的结合顺序，即从右到左还是从左往右。在这个例子中，我们只有一类运算符+，对于加法来说，结合顺序就是从左到右。\n\n3 + 4首先计算，得到数字7.\n\n由于类型的强制转换，7 + '5'的结果是\"75\". JavaScript 将7转换成了字符串，可以参考问题 15.我们可以用+号把两个字符串连接起来。\"7\" + \"5\" 就得到了\"75\".",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 48（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1429"
+    ]
+  },
+  {
+    "id": "WEB-LH-049",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\nnum的值是什么？\n\nconst num = parseInt(\"7*6\", 10);",
+    "options": [
+      {
+        "id": "A",
+        "text": "42"
+      },
+      {
+        "id": "B",
+        "text": "\"42\""
+      },
+      {
+        "id": "C",
+        "text": "7"
+      },
+      {
+        "id": "D",
+        "text": "NaN"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "只返回了字符串中第一个字母。设定了 _进制_ 后 (也就是第二个参数，指定需要解析的数字是什么进制：十进制、十六机制、八进制、二进制等等……),parseInt 检查字符串中的字符是否合法。一旦遇到一个在指定进制中不合法的字符后，立即停止解析并且忽略后面所有的字符。\n\n*就是不合法的数字字符。所以只解析到\"7\"，并将其解析为十进制的7. num的值即为7.",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 49（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1456"
+    ]
+  },
+  {
+    "id": "WEB-LH-050",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\n[1, 2, 3].map(num => {\n  if (typeof num === \"number\") return;\n  return num * 2;\n});",
+    "options": [
+      {
+        "id": "A",
+        "text": "[]"
+      },
+      {
+        "id": "B",
+        "text": "[null, null, null]"
+      },
+      {
+        "id": "C",
+        "text": "[undefined, undefined, undefined]"
+      },
+      {
+        "id": "D",
+        "text": "[ 3 x empty ]"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "对数组进行映射的时候，num就是当前循环到的元素。在这个例子中，所有的映射都是 number 类型，所以 if 中的判断typeof num === \"number\"结果都是true.map 函数创建了新数组并且将函数的返回值插入数组。\n\n但是，没有任何值返回。当函数没有返回任何值时，即默认返回undefined.对数组中的每一个元素来说，函数块都得到了这个返回值，所以结果中每一个元素都是undefined.",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 50（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1481"
+    ]
+  },
+  {
+    "id": "WEB-LH-054",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\n(() => {\n  let x = (y = 10);\n})();\n\nconsole.log(typeof x);\nconsole.log(typeof y);",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"undefined\", \"number\""
+      },
+      {
+        "id": "B",
+        "text": "\"number\", \"number\""
+      },
+      {
+        "id": "C",
+        "text": "\"object\", \"number\""
+      },
+      {
+        "id": "D",
+        "text": "\"number\", \"undefined\""
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "let x = y = 10; 是下面这个表达式的缩写：\n\ny = 10;\nlet x = y;\n\n我们设定y等于10时，我们实际上增加了一个属性y给全局对象 (浏览器里的window, Nodejs 里的global)。在浏览器中，window.y等于10.\n\n然后我们声明了变量x等于y，也是10.但变量是使用 let声明的，它只作用于 _块级作用域_，仅在声明它的块中有效；就是案例中的立即调用表达式 (IIFE)。使用typeof操作符时，操作值 x没有被定义：因为我们在x声明块的外部，无法调用它。这就意味着x未定义。未分配或是未声明的变量类型为\"undefined\". console.log(typeof x)返回\"undefined\".\n\n而我们创建了全局变量y，并且设定y等于10.这个值在我们的代码各处都访问的到。y已经被定义了，而且有一个\"number\"类型的值。console.log(typeof y)返回\"number\".",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 54（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1613"
+    ]
+  },
+  {
+    "id": "WEB-LH-055",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nclass Dog {\n  constructor(name) {\n    this.name = name;\n  }\n}\n\nDog.prototype.bark = function() {\n  console.log(`Woof I am ${this.name}`);\n};\n\nconst pet = new Dog(\"Mara\");\n\npet.bark();\n\ndelete Dog.prototype.bark;\n\npet.bark();",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Woof I am Mara\", TypeError"
+      },
+      {
+        "id": "B",
+        "text": "\"Woof I am Mara\",\"Woof I am Mara\""
+      },
+      {
+        "id": "C",
+        "text": "\"Woof I am Mara\", undefined"
+      },
+      {
+        "id": "D",
+        "text": "TypeError, TypeError"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "我们可以用delete关键字删除对象的属性，对原型也是适用的。删除了原型的属性后，该属性在原型链上就不可用了。在本例中，函数bark在执行了delete Dog.prototype.bark后不可用，然而后面的代码还在调用它。\n\n当我们尝试调用一个不存在的函数时TypeError异常会被抛出。在本例中就是 TypeError: pet.bark is not a function，因为pet.bark是undefined.",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 55（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1652"
+    ]
+  },
+  {
+    "id": "WEB-LH-056",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nconst set = new Set([1, 1, 2, 3, 4]);\n\nconsole.log(set);",
+    "options": [
+      {
+        "id": "A",
+        "text": "[1, 1, 2, 3, 4]"
+      },
+      {
+        "id": "B",
+        "text": "[1, 2, 3, 4]"
+      },
+      {
+        "id": "C",
+        "text": "{1, 1, 2, 3, 4}"
+      },
+      {
+        "id": "D",
+        "text": "{1, 2, 3, 4}"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "Set对象是独一无二的值的集合：也就是说同一个值在其中仅出现一次。\n\n我们传入了数组[1, 1, 2, 3, 4]，他有一个重复值1.以为一个集合里不能有两个重复的值，其中一个就被移除了。所以结果是 {1, 2, 3, 4}.",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 56（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1693"
+    ]
+  },
+  {
+    "id": "WEB-LH-058",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nconst name = \"Lydia\";\nage = 21;\n\nconsole.log(delete name);\nconsole.log(delete age);",
+    "options": [
+      {
+        "id": "A",
+        "text": "false, true"
+      },
+      {
+        "id": "B",
+        "text": "\"Lydia\", 21"
+      },
+      {
+        "id": "C",
+        "text": "true, true"
+      },
+      {
+        "id": "D",
+        "text": "undefined, undefined"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "delete操作符返回一个布尔值：true指删除成功，否则返回false. 但是通过 var, const 或 let 关键字声明的变量无法用 delete 操作符来删除。\n\nname变量由const关键字声明，所以删除不成功：返回 false. 而我们设定age等于21时，我们实际上添加了一个名为age的属性给全局对象。对象中的属性是可以删除的，全局对象也是如此，所以delete age返回true.",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 58（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1756"
+    ]
+  },
+  {
+    "id": "WEB-LH-059",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nconst numbers = [1, 2, 3, 4, 5];\nconst [y] = numbers;\n\nconsole.log(y);",
+    "options": [
+      {
+        "id": "A",
+        "text": "[[1, 2, 3, 4, 5]]"
+      },
+      {
+        "id": "B",
+        "text": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "id": "C",
+        "text": "1"
+      },
+      {
+        "id": "D",
+        "text": "[1]"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "我们可以通过解构赋值来解析来自对象的数组或属性的值，比如说：\n\n[a, b] = [1, 2];\n\n［原文配图：https://i.imgur.com/ADFpVop.png］\n\na的值现在是1，b的值现在是2.而在题目中，我们是这么做的：\n\n[y] = [1, 2, 3, 4, 5];\n\n［原文配图：https://i.imgur.com/NzGkMNk.png］\n\n也就是说，y等于数组的第一个值就是数字1.我们输出y，返回1.",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 59（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1785"
+    ]
+  },
+  {
+    "id": "WEB-LH-060",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nconst user = { name: \"Lydia\", age: 21 };\nconst admin = { admin: true, ...user };\n\nconsole.log(admin);",
+    "options": [
+      {
+        "id": "A",
+        "text": "{ admin: true, user: { name: \"Lydia\", age: 21 } }"
+      },
+      {
+        "id": "B",
+        "text": "{ admin: true, name: \"Lydia\", age: 21 }"
+      },
+      {
+        "id": "C",
+        "text": "{ admin: true, user: [\"Lydia\", 21] }"
+      },
+      {
+        "id": "D",
+        "text": "{ admin: true }"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "扩展运算符...为对象的组合提供了可能。你可以复制对象中的键值对，然后把它们加到另一个对象里去。在本例中，我们复制了user对象键值对，然后把它们加入到admin对象中。admin对象就拥有了这些键值对，所以结果为{ admin: true, name: \"Lydia\", age: 21 }.",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 60（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1827"
+    ]
+  },
+  {
+    "id": "WEB-LH-061",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nconst person = { name: \"Lydia\" };\n\nObject.defineProperty(person, \"age\", { value: 21 });\n\nconsole.log(person);\nconsole.log(Object.keys(person));",
+    "options": [
+      {
+        "id": "A",
+        "text": "{ name: \"Lydia\", age: 21 }, [\"name\", \"age\"]"
+      },
+      {
+        "id": "B",
+        "text": "{ name: \"Lydia\", age: 21 }, [\"name\"]"
+      },
+      {
+        "id": "C",
+        "text": "{ name: \"Lydia\"}, [\"name\", \"age\"]"
+      },
+      {
+        "id": "D",
+        "text": "{ name: \"Lydia\"}, [\"age\"]"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "通过defineProperty方法，我们可以给对象添加一个新属性，或者修改已经存在的属性。而我们使用defineProperty方法给对象添加了一个属性之后，属性默认为 _不可枚举 (not enumerable)_. Object.keys方法仅返回对象中 _可枚举 (enumerable)_ 的属性，因此只剩下了\"name\".\n\n用defineProperty方法添加的属性默认不可变。你可以通过writable, configurable 和 enumerable属性来改变这一行为。这样，defineProperty方法可以让您更好地控制要添加到对象的属性。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 61（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1853"
+    ]
+  },
+  {
+    "id": "WEB-LH-063",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nlet num = 10;\n\nconst increaseNumber = () => num++;\nconst increasePassedNumber = number => number++;\n\nconst num1 = increaseNumber();\nconst num2 = increasePassedNumber(num1);\n\nconsole.log(num1);\nconsole.log(num2);",
+    "options": [
+      {
+        "id": "A",
+        "text": "10, 10"
+      },
+      {
+        "id": "B",
+        "text": "10, 11"
+      },
+      {
+        "id": "C",
+        "text": "11, 11"
+      },
+      {
+        "id": "D",
+        "text": "11, 12"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "一元操作符 ++ _先返回_ 操作值，_再累加_ 操作值。num1的值是10，因为increaseNumber函数首先返回num的值，也就是10，随后再进行 num的累加。\n\nnum2是10因为我们将 num1传入increasePassedNumber. number等于10（num1的值。同样道理，++ _先返回_ 操作值，_再累加_ 操作值。）number是10，所以num2也是10.",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 63（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L1918"
+    ]
+  },
+  {
+    "id": "WEB-LH-068",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconsole.log(Number(2) === Number(2))\nconsole.log(Boolean(false) === Boolean(false))\nconsole.log(Symbol('foo') === Symbol('foo'))",
+    "options": [
+      {
+        "id": "A",
+        "text": "true, true, false"
+      },
+      {
+        "id": "B",
+        "text": "false, true, false"
+      },
+      {
+        "id": "C",
+        "text": "true, false, true"
+      },
+      {
+        "id": "D",
+        "text": "true, true, true"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "每个Symbol都是完全唯一的。传递给Symbol的参数只是给Symbol的一个描述。Symbol的值不依赖于传递的参数。当我们测试相等时，我们创建了两个全新的符号：第一个Symbol（'foo'），第二个Symbol（'foo'），这两个值是唯一的，彼此不相等，因此返回false。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 68（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2114"
+    ]
+  },
+  {
+    "id": "WEB-LH-069",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst name = \"Lydia Hallie\"\nconsole.log(name.padStart(13))\nconsole.log(name.padStart(2))",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Lydia Hallie\", \"Lydia Hallie\""
+      },
+      {
+        "id": "B",
+        "text": "\"           Lydia Hallie\", \"  Lydia Hallie\" (\"[13x whitespace]Lydia Hallie\", \"[2x whitespace]Lydia Hallie\")"
+      },
+      {
+        "id": "C",
+        "text": "\" Lydia Hallie\", \"Lydia Hallie\" (\"[1x whitespace]Lydia Hallie\", \"Lydia Hallie\")"
+      },
+      {
+        "id": "D",
+        "text": "\"Lydia Hallie\", \"Lyd\""
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "使用padStart方法，我们可以在字符串的开头添加填充。传递给此方法的参数是字符串的总长度（包含填充）。字符串Lydia Hallie的长度为12，因此name.padStart（13）在字符串的开头只会插入 1（13 - 12 = 1）个空格。\n\n如果传递给padStart方法的参数小于字符串的长度，则不会添加填充。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 69（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2139"
+    ]
+  },
+  {
+    "id": "WEB-LH-070",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconsole.log(\"🥑\" + \"💻\");",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"🥑💻\""
+      },
+      {
+        "id": "B",
+        "text": "257548"
+      },
+      {
+        "id": "C",
+        "text": "A string containing their code points"
+      },
+      {
+        "id": "D",
+        "text": "Error"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "使用+运算符，您可以连接字符串。上述情况，我们将字符串“🥑”与字符串”💻“连接起来，产生”🥑💻“。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 70（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2166"
+    ]
+  },
+  {
+    "id": "WEB-LH-073",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nasync function getData() {\n  return await Promise.resolve(\"I made it!\");\n}\n\nconst data = getData();\nconsole.log(data);",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"I made it!\""
+      },
+      {
+        "id": "B",
+        "text": "Promise {<resolved>: \"I made it!\"}"
+      },
+      {
+        "id": "C",
+        "text": "Promise {<pending>}"
+      },
+      {
+        "id": "D",
+        "text": "undefined"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "异步函数始终返回一个 promise。await仍然需要等待 promise 的解决：当我们调用getData()并将其赋值给data，此时data为getData方法返回的一个挂起的 promise，该 promise 并没有解决。\n\n如果我们想要访问已解决的值\"I made it!\"，可以在data上使用.then()方法：\n\ndata.then(res => console.log(res))\n\n这样将打印 \"I made it!\"",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 73（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2264"
+    ]
+  },
+  {
+    "id": "WEB-LH-074",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nfunction addToList(item, list) {\n  return list.push(item);\n}\n\nconst result = addToList(\"apple\", [\"banana\"]);\nconsole.log(result);",
+    "options": [
+      {
+        "id": "A",
+        "text": "['apple', 'banana']"
+      },
+      {
+        "id": "B",
+        "text": "2"
+      },
+      {
+        "id": "C",
+        "text": "true"
+      },
+      {
+        "id": "D",
+        "text": "undefined"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "push()方法返回新数组的长度。一开始，数组包含一个元素（字符串\"banana\"），长度为 1。在数组中添加字符串\"apple\"后，长度变为 2，并将从addToList函数返回。\n\npush方法修改原始数组，如果你想从函数返回数组而不是数组长度，那么应该在 push item之后返回list。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 74（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2298"
+    ]
+  },
+  {
+    "id": "WEB-LH-078",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst add = () => {\n  const cache = {};\n  return num => {\n    if (num in cache) {\n      return `From cache! ${cache[num]}`;\n    } else {\n      const result = num + 10;\n      cache[num] = result;\n      return `Calculated! ${result}`;\n    }\n  };\n};\n\nconst addFunction = add();\nconsole.log(addFunction(10));\nconsole.log(addFunction(10));\nconsole.log(addFunction(5 * 2));",
+    "options": [
+      {
+        "id": "A",
+        "text": "Calculated! 20 Calculated! 20 Calculated! 20"
+      },
+      {
+        "id": "B",
+        "text": "Calculated! 20 From cache! 20 Calculated! 20"
+      },
+      {
+        "id": "C",
+        "text": "Calculated! 20 From cache! 20 From cache! 20"
+      },
+      {
+        "id": "D",
+        "text": "Calculated! 20 From cache! 20 Error"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "add函数是一个记忆函数。通过记忆化，我们可以缓存函数的结果，以加快其执行速度。上述情况，我们创建一个cache对象，用于存储先前返回过的值。\n\n如果我们使用相同的参数多次调用addFunction函数，它首先检查缓存中是否已有该值，如果有，则返回缓存值，这将节省执行时间。如果没有，那么它将计算该值，并存储在缓存中。\n\n我们用相同的值三次调用了addFunction函数：\n\n在第一次调用，num等于10时函数的值尚未缓存，if 语句num in cache返回false，else 块的代码被执行：Calculated! 20，并且其结果被添加到缓存对象，cache现在看起来像{10:20}。\n\n第二次，cache对象包含10的返回值。if 语句 num in cache 返回true，From cache! 20被打印。\n\n第三次，我们将5 * 2(值为 10) 传递给函数。cache对象包含10的返回值。if 语句 num in cache 返回true，From cache! 20被打印。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 78（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2419"
+    ]
+  },
+  {
+    "id": "WEB-LH-079",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst myLifeSummedUp = [\"☕\", \"💻\", \"🍷\", \"🍫\"]\n\nfor (let item in myLifeSummedUp) {\n  console.log(item)\n}\n\nfor (let item of myLifeSummedUp) {\n  console.log(item)\n}",
+    "options": [
+      {
+        "id": "A",
+        "text": "0 1 2 3 and \"☕\"  \"💻\" \"🍷\" \"🍫\""
+      },
+      {
+        "id": "B",
+        "text": "\"☕\"  \"💻\" \"🍷\" \"🍫\" and \"☕\"  \"💻\" \"🍷\" \"🍫\""
+      },
+      {
+        "id": "C",
+        "text": "\"☕\"  \"💻\" \"🍷\" \"🍫\" and 0 1 2 3"
+      },
+      {
+        "id": "D",
+        "text": "0 1 2 3 and {0: \"☕\", 1: \"💻\", 2: \"🍷\", 3: \"🍫\"}"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "通过for-in循环，我们可以遍历一个对象自有的、继承的、可枚举的、非 Symbol 的属性。在数组中，可枚举属性是数组元素的“键”，即它们的索引。类似于下面这个对象：\n\n{0: \"☕\", 1: \"💻\", 2: \"🍷\", 3: \"🍫\"}\n\n其中键则是可枚举属性，因此 0，1，2，3被记录。\n\n通过for-of循环，我们可以迭代可迭代对象（包括 Array，Map，Set，String，arguments等）。当我们迭代数组时，在每次迭代中，不同属性的值将被分配给变量item，因此“☕”，“💻”，“🍷”，“🍫”被打印。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 79（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2468"
+    ]
+  },
+  {
+    "id": "WEB-LH-081",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nfunction sayHi(name) {\n  return `Hi there, ${name}`\n}\n\nconsole.log(sayHi())",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hi there,"
+      },
+      {
+        "id": "B",
+        "text": "Hi there, undefined"
+      },
+      {
+        "id": "C",
+        "text": "Hi there, null"
+      },
+      {
+        "id": "D",
+        "text": "ReferenceError"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "默认情况下，如果不给函数传参，参数的值将为undefined。上述情况，我们没有给参数name传值。name等于undefined，并被打印。\n\n在 ES6 中，我们可以使用默认参数覆盖此默认的undefined值。例如：\n\nfunction sayHi (name =“Lydia”){...}\n\n在这种情况下，如果我们没有传递值或者如果我们传递undefined，name总是等于字符串Lydia",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 81（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2531"
+    ]
+  },
+  {
+    "id": "WEB-LH-082",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nvar status = \"😎\"\n\nsetTimeout(() => {\n  const status = \"😍\"\n\n  const data = {\n    status: \"🥑\",\n    getStatus() {\n      return this.status\n    }\n  }\n\n  console.log(data.getStatus())\n  console.log(data.getStatus.call(this))\n}, 0)",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"🥑\" and \"😍\""
+      },
+      {
+        "id": "B",
+        "text": "\"🥑\" and \"😎\""
+      },
+      {
+        "id": "C",
+        "text": "\"😍\" and \"😎\""
+      },
+      {
+        "id": "D",
+        "text": "\"😎\" and \"😎\""
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "this关键字的指向取决于使用它的位置。在函数中，比如getStatus，this指向的是调用它的对象，上述例子中data对象调用了getStatus，因此this指向的就是data对象。当我们打印this.status时，data对象的status属性被打印，即\"🥑\"。\n\n使用call方法，可以更改this指向的对象。data.getStatus.call(this)是将this的指向由data对象更改为全局对象。在全局对象上，有一个名为status的变量，其值为”😎“。因此打印this.status时，会打印“😎”。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 82（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2564"
+    ]
+  },
+  {
+    "id": "WEB-LH-083",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst person = {\n  name: \"Lydia\",\n  age: 21\n}\n\nlet city = person.city\ncity = \"Amsterdam\"\n\nconsole.log(person)",
+    "options": [
+      {
+        "id": "A",
+        "text": "{ name: \"Lydia\", age: 21 }"
+      },
+      {
+        "id": "B",
+        "text": "{ name: \"Lydia\", age: 21, city: \"Amsterdam\" }"
+      },
+      {
+        "id": "C",
+        "text": "{ name: \"Lydia\", age: 21, city: undefined }"
+      },
+      {
+        "id": "D",
+        "text": "\"Amsterdam\""
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "我们将变量city设置为等于person对象上名为city的属性的值。这个对象上没有名为city的属性，因此变量city的值为undefined。\n\n请注意，我们没有引用person对象本身，只是将变量city设置为等于person对象上city属性的当前值。\n\n然后，我们将city设置为等于字符串“Amsterdam”。这不会更改 person 对象：没有对该对象的引用。\n\n因此打印person对象时，会返回未修改的对象。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 83（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2602"
+    ]
+  },
+  {
+    "id": "WEB-LH-084",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nfunction checkAge(age) {\n  if (age < 18) {\n    const message = \"Sorry, you're too young.\"\n  } else {\n    const message = \"Yay! You're old enough!\"\n  }\n\n  return message\n}\n\nconsole.log(checkAge(21))",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Sorry, you're too young.\""
+      },
+      {
+        "id": "B",
+        "text": "\"Yay! You're old enough!\""
+      },
+      {
+        "id": "C",
+        "text": "ReferenceError"
+      },
+      {
+        "id": "D",
+        "text": "undefined"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "const和let声明的变量是具有块级作用域的，块是大括号（{}）之间的任何东西，即上述情况if / else语句的花括号。由于块级作用域，我们无法在声明的块之外引用变量，因此抛出ReferenceError。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 84（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2639"
+    ]
+  },
+  {
+    "id": "WEB-LH-086",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n哪个选项是将hasName设置为true的方法，前提是不能将true作为参数传递？\n\nfunction getName(name) {\n  const hasName = //\n}",
+    "options": [
+      {
+        "id": "A",
+        "text": "!!name"
+      },
+      {
+        "id": "B",
+        "text": "name"
+      },
+      {
+        "id": "C",
+        "text": "new Boolean(name)"
+      },
+      {
+        "id": "D",
+        "text": "name.length"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "使用逻辑非运算符!，将返回一个布尔值，使用!! name，我们可以确定name的值是真的还是假的。如果name是真实的，那么!name返回false。!false返回true。\n\n通过将hasName设置为name，可以将hasName设置为等于传递给getName函数的值，而不是布尔值true。\n\nnew Boolean（true）返回一个对象包装器，而不是布尔值本身。\n\nname.length返回传递的参数的长度，而不是布尔值true。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 86（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2697"
+    ]
+  },
+  {
+    "id": "WEB-LH-087",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconsole.log(\"I want pizza\"[0])",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"\"\""
+      },
+      {
+        "id": "B",
+        "text": "\"I\""
+      },
+      {
+        "id": "C",
+        "text": "SyntaxError"
+      },
+      {
+        "id": "D",
+        "text": "undefined"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "可以使用方括号表示法获取字符串中特定索引的字符，字符串中的第一个字符具有索引 0，依此类推。在这种情况下，我们想要得到索引为 0 的元素，字符'I'被记录。\n\n请注意，IE7 及更低版本不支持此方法。在这种情况下，应该使用.charAt（）",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 87（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2726"
+    ]
+  },
+  {
+    "id": "WEB-LH-088",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nfunction sum(num1, num2 = num1) {\n  console.log(num1 + num2)\n}\n\nsum(10)",
+    "options": [
+      {
+        "id": "A",
+        "text": "NaN"
+      },
+      {
+        "id": "B",
+        "text": "20"
+      },
+      {
+        "id": "C",
+        "text": "ReferenceError"
+      },
+      {
+        "id": "D",
+        "text": "undefined"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "您可以将默认参数的值设置为函数的另一个参数，只要另一个参数定义在其之前即可。我们将值10传递给sum函数。如果sum函数只接收 1 个参数，则意味着没有传递num2的值，这种情况下，num1的值等于传递的值10。num2的默认值是num1的值，即10。``num1 + num2`返回20`。\n\n如果您尝试将默认参数的值设置为后面定义的参数，则可能导致参数的值尚未初始化，从而引发错误。比如：\nfunction test(m = n, n = 2) {\n\tconsole.log(m, n)\n}\ntest() // Uncaught ReferenceError: Cannot access 'n' before initialization\ntest(3) // 3 2\ntest(3, 4) // 3 4",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 88（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2751"
+    ]
+  },
+  {
+    "id": "WEB-LH-089",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\n// module.js \nexport default () => \"Hello world\"\nexport const name = \"Lydia\"\n\n// index.js \nimport * as data from \"./module\"\n\nconsole.log(data)",
+    "options": [
+      {
+        "id": "A",
+        "text": "{ default: function default(), name: \"Lydia\" }"
+      },
+      {
+        "id": "B",
+        "text": "{ default: function default() }"
+      },
+      {
+        "id": "C",
+        "text": "{ default: \"Hello world\", name: \"Lydia\" }"
+      },
+      {
+        "id": "D",
+        "text": "Global object of module.js"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "使用import * as name语法，我们将module.js文件中所有export导入到index.js文件中，并且创建了一个名为data的新对象。在module.js文件中，有两个导出：默认导出和命名导出。默认导出是一个返回字符串“Hello World”的函数，命名导出是一个名为name的变量，其值为字符串“Lydia”。\n\ndata对象具有默认导出的default属性，其他属性具有指定 exports 的名称及其对应的值。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 89（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2788"
+    ]
+  },
+  {
+    "id": "WEB-LH-091",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nlet newList = [1, 2, 3].push(4)\n\nconsole.log(newList.push(5))",
+    "options": [
+      {
+        "id": "A",
+        "text": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "id": "B",
+        "text": "[1, 2, 3, 5]"
+      },
+      {
+        "id": "C",
+        "text": "[1, 2, 3, 4]"
+      },
+      {
+        "id": "D",
+        "text": "Error"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": ".push方法返回数组的长度，而不是数组本身！通过将newList设置为[1,2,3].push(4)，实际上newList等于数组的新长度：4。\n\n然后，尝试在newList上使用.push方法。由于newList是数值4，抛出 TypeError。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 91（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2858"
+    ]
+  },
+  {
+    "id": "WEB-LH-092",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nfunction giveLydiaPizza() {\n  return \"Here is pizza!\"\n}\n\nconst giveLydiaChocolate = () => \"Here's chocolate... now go hit the gym already.\"\n\nconsole.log(giveLydiaPizza.prototype)\nconsole.log(giveLydiaChocolate.prototype)",
+    "options": [
+      {
+        "id": "A",
+        "text": "{ constructor: ...} { constructor: ...}"
+      },
+      {
+        "id": "B",
+        "text": "{} { constructor: ...}"
+      },
+      {
+        "id": "C",
+        "text": "{ constructor: ...} {}"
+      },
+      {
+        "id": "D",
+        "text": "{ constructor: ...} undefined"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "常规函数，例如giveLydiaPizza函数，有一个prototype属性，它是一个带有constructor属性的对象（原型对象）。然而，箭头函数，例如giveLydiaChocolate函数，没有这个prototype属性。尝试使用giveLydiaChocolate.prototype访问prototype属性时会返回undefined。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 92（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2885"
+    ]
+  },
+  {
+    "id": "WEB-LH-093",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst person = {\n  name: \"Lydia\",\n  age: 21\n}\n\nfor (const [x, y] of Object.entries(person)) {\n  console.log(x, y)\n}",
+    "options": [
+      {
+        "id": "A",
+        "text": "name Lydia and age 21"
+      },
+      {
+        "id": "B",
+        "text": "[\"name\", \"Lydia\"] and [\"age\", 21]"
+      },
+      {
+        "id": "C",
+        "text": "[\"name\", \"age\"] and undefined"
+      },
+      {
+        "id": "D",
+        "text": "Error"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Object.entries()方法返回一个给定对象自身可枚举属性的键值对数组，上述情况返回一个二维数组，数组每个元素是一个包含键和值的数组：\n\n[['name','Lydia'],['age', 21]]\n\n使用for-of循环，我们可以迭代数组中的每个元素，上述情况是子数组。我们可以使用const [x，y]在for-of循环中解构子数组。x等于子数组中的第一个元素，y等于子数组中的第二个元素。\n\n第一个子阵列是[“name”，“Lydia”]，其中x等于name，而y等于Lydia。\n第二个子阵列是[“age”，21]，其中x等于age，而y等于21。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 93（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2915"
+    ]
+  },
+  {
+    "id": "WEB-LH-094",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nfunction getItems(fruitList, ...args, favoriteFruit) {\n  return [...fruitList, ...args, favoriteFruit]\n}\n\ngetItems([\"banana\", \"apple\"], \"pear\", \"orange\")",
+    "options": [
+      {
+        "id": "A",
+        "text": "[\"banana\", \"apple\", \"pear\", \"orange\"]"
+      },
+      {
+        "id": "B",
+        "text": "[[\"banana\", \"apple\"], \"pear\", \"orange\"]"
+      },
+      {
+        "id": "C",
+        "text": "[\"banana\", \"apple\", [\"pear\"], \"orange\"]"
+      },
+      {
+        "id": "D",
+        "text": "SyntaxError"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "... args是剩余参数，剩余参数的值是一个包含所有剩余参数的数组，并且只能作为最后一个参数。上述示例中，剩余参数是第二个参数，这是不可能的，并会抛出语法错误。\n\nfunction getItems(fruitList, favoriteFruit, ...args) {\n  return [...fruitList, ...args, favoriteFruit]\n}\n\ngetItems([\"banana\", \"apple\"], \"pear\", \"orange\")\n\n上述例子是有效的，将会返回数组：[ 'banana', 'apple', 'orange', 'pear' ]",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 94（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2951"
+    ]
+  },
+  {
+    "id": "WEB-LH-095",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nfunction nums(a, b) {\n  if\n  (a > b)\n  console.log('a is bigger')\n  else \n  console.log('b is bigger')\n  return \n  a + b\n}\n\nconsole.log(nums(4, 2))\nconsole.log(nums(1, 2))",
+    "options": [
+      {
+        "id": "A",
+        "text": "a is bigger, 6 and b is bigger, 3"
+      },
+      {
+        "id": "B",
+        "text": "a is bigger, undefined and b is bigger, undefined"
+      },
+      {
+        "id": "C",
+        "text": "undefined and undefined"
+      },
+      {
+        "id": "D",
+        "text": "SyntaxError"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "在 JavaScript 中，我们不必显式地编写分号 (;)，但是 JavaScript 引擎仍然在语句之后自动添加分号。这称为自动分号插入。例如，一个语句可以是变量，或者像throw、return、break这样的关键字。\n\n在这里，我们在新的一行上写了一个return语句和另一个值a + b 。然而，由于它是一个新行，引擎并不知道它实际上是我们想要返回的值。相反，它会在return后面自动添加分号。你可以这样看：\n\n  return;\n  a + b\n\n这意味着永远不会到达a + b，因为函数在return关键字之后停止运行。如果没有返回值，就像这里，函数返回undefined。注意，在if/else语句之后没有自动插入！",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 95（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L2987"
+    ]
+  },
+  {
+    "id": "WEB-LH-099",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst name = \"Lydia\"\n\nconsole.log(name())",
+    "options": [
+      {
+        "id": "A",
+        "text": "SyntaxError"
+      },
+      {
+        "id": "B",
+        "text": "ReferenceError"
+      },
+      {
+        "id": "C",
+        "text": "TypeError"
+      },
+      {
+        "id": "D",
+        "text": "undefined"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "变量name保存字符串的值，该字符串不是函数，因此无法调用。\n\n当值不是预期类型时，会抛出TypeErrors。JavaScript 期望name是一个函数，因为我们试图调用它。但它是一个字符串，因此抛出TypeError：name is not a function\n\n当你编写了一些非有效的 JavaScript 时，会抛出语法错误，例如当你把return这个词写成retrun时。\n当 JavaScript 无法找到您尝试访问的值的引用时，抛出ReferenceErrors。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 99（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L3141"
+    ]
+  },
+  {
+    "id": "WEB-LH-101",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst one = (false || {} || null)\nconst two = (null || false || \"\")\nconst three = ([] || 0 || true)\n\nconsole.log(one, two, three)",
+    "options": [
+      {
+        "id": "A",
+        "text": "false null []"
+      },
+      {
+        "id": "B",
+        "text": "null \"\" true"
+      },
+      {
+        "id": "C",
+        "text": "{} \"\" []"
+      },
+      {
+        "id": "D",
+        "text": "null null true"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "使用||运算符，我们可以返回第一个真值。如果所有值都是假值，则返回最后一个值。\n\n（false || {} || null）：空对象{}是一个真值。这是第一个（也是唯一的）真值，它将被返回。one等于{}。\n\n（null || false ||“”）：所有值都是假值。这意味着返回传递的值\"\"。two等于\"\"。\n\n（[] || 0 ||“”）：空数组[]是一个真值。这是第一个返回的真值。three等于[]。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 101（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L3201"
+    ]
+  },
+  {
+    "id": "WEB-LH-107",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconsole.log('❤️' === '❤️')",
+    "options": [
+      {
+        "id": "A",
+        "text": "true"
+      },
+      {
+        "id": "B",
+        "text": "false"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "在内部，表情符号是 unicode。heat 表情符号的 unicode 是“U + 2764 U + FE0F”。对于相同的表情符号，它们总是相同的，因此我们将两个相等的字符串相互比较，这将返回 true。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 107（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L3418"
+    ]
+  },
+  {
+    "id": "WEB-LH-109",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst food = ['🍕', '🍫', '🥑', '🍔']\nconst info = { favoriteFood: food[0] }\n\ninfo.favoriteFood = '🍝'\n\nconsole.log(food)",
+    "options": [
+      {
+        "id": "A",
+        "text": "['🍕', '🍫', '🥑', '🍔']"
+      },
+      {
+        "id": "B",
+        "text": "['🍝', '🍫', '🥑', '🍔']"
+      },
+      {
+        "id": "C",
+        "text": "['🍝', '🍕', '🍫', '🥑', '🍔']"
+      },
+      {
+        "id": "D",
+        "text": "ReferenceError"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "我们将info对象上的favoriteFood属性的值设置为披萨表情符号“🍕”的字符串。字符串是原始数据类型。在 JavaScript 中，原始数据类型通过值起作用\n\n在这种情况下，我们将info对象上的favoriteFood属性的值设置为等于food数组中的第一个元素的值，字符串为披萨表情符号（'🍕'）。字符串是原始数据类型，并且通过值进行交互，我们更改info对象上favoriteFood属性的值。food 数组没有改变，因为 favoriteFood 的值只是该数组中第一个元素的值的复制，并且与该元素上的元素没有相同的内存引用食物[0]。当我们记录食物时，它仍然是原始数组['🍕'，'🍫'，'🥑'，'🍔']。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 109（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L3472"
+    ]
+  },
+  {
+    "id": "WEB-LH-110",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n这个函数干了什么？\n\nJSON.parse()",
+    "options": [
+      {
+        "id": "A",
+        "text": "Parses JSON to a JavaScript value"
+      },
+      {
+        "id": "B",
+        "text": "Parses a JavaScript object to JSON"
+      },
+      {
+        "id": "C",
+        "text": "Parses any JavaScript value to JSON"
+      },
+      {
+        "id": "D",
+        "text": "Parses JSON to a JavaScript object only"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "使用JSON.parse()方法，我们可以将 JSON 字符串解析为 JavaScript 值。\n\n// 将数字字符串化为有效的 JSON，然后将 JSON 字符串解析为 JavaScript 值：\nconst jsonNumber = JSON.stringify(4) // '4'\nJSON.parse(jsonNumber) // 4\n\n// 将数组值字符串化为有效的 JSON，然后将 JSON 字符串解析为 JavaScript 值：\nconst jsonArray = JSON.stringify([1, 2, 3]) // '[1, 2, 3]'\nJSON.parse(jsonArray) // [1, 2, 3]\n\n// 将对象字符串化为有效的 JSON，然后将 JSON 字符串解析为 JavaScript 值：\nconst jsonArray = JSON.stringify({ name: \"Lydia\" }) // '{\"name\":\"Lydia\"}'\nJSON.parse(jsonArray) // { name: 'Lydia' }",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 110（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L3502"
+    ]
+  },
+  {
+    "id": "WEB-LH-113",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconsole.log(`${(x => x)('I love')} to program`)",
+    "options": [
+      {
+        "id": "A",
+        "text": "I love to program"
+      },
+      {
+        "id": "B",
+        "text": "undefined to program"
+      },
+      {
+        "id": "C",
+        "text": "${(x => x)('I love') to program"
+      },
+      {
+        "id": "D",
+        "text": "TypeError"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "带有模板字面量的表达式首先被执行。相当于字符串会包含表达式，这个立即执行函数 (x => x)('I love') 返回的值。我们向箭头函数 x => x 传递 'I love' 作为参数。x 等价于返回的 'I love'。这就是结果 I love to program。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 113（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L3634"
+    ]
+  },
+  {
+    "id": "WEB-LH-115",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n哪一个方法会返回 'Hello world!' ？\n\nconst myMap = new Map()\nconst myFunc = () => 'greeting'\n\nmyMap.set(myFunc, 'Hello world!')\n\n//1\nmyMap.get('greeting')\n//2\nmyMap.get(myFunc)\n//3\nmyMap.get(() => 'greeting')",
+    "options": [
+      {
+        "id": "A",
+        "text": "1"
+      },
+      {
+        "id": "B",
+        "text": "2"
+      },
+      {
+        "id": "C",
+        "text": "2 and 3"
+      },
+      {
+        "id": "D",
+        "text": "All of them"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "当通过 set 方法添加一个键值对，一个传递给 set方法的参数将会是键名，第二个参数将会是值。在这个 case 里，键名为 _函数_ () => 'greeting'，值为'Hello world'。 myMap 现在就是 { () => 'greeting' => 'Hello world!' }。\n\n1 是错的，因为键名不是 'greeting' 而是 () => 'greeting'。\n3 是错的，因为我们给get 方法传递了一个新的函数。对象受 _引用_ 影响。函数也是对象，因此两个函数严格上并不等价，尽管他们相同：他们有两个不同的内存引用地址。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 115（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L3686"
+    ]
+  },
+  {
+    "id": "WEB-LH-116",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst person = {\n  name: \"Lydia\",\n  age: 21\n}\n\nconst changeAge = (x = { ...person }) => x.age += 1\nconst changeAgeAndName = (x = { ...person }) => {\n  x.age += 1\n  x.name = \"Sarah\"\n}\n\nchangeAge(person)\nchangeAgeAndName()\n\nconsole.log(person)",
+    "options": [
+      {
+        "id": "A",
+        "text": "{name: \"Sarah\", age: 22}"
+      },
+      {
+        "id": "B",
+        "text": "{name: \"Sarah\", age: 23}"
+      },
+      {
+        "id": "C",
+        "text": "{name: \"Lydia\", age: 22}"
+      },
+      {
+        "id": "D",
+        "text": "{name: \"Lydia\", age: 23}"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "函数 changeAge 和函数 changeAgeAndName 有着不同的参数，定义一个 _新_ 生成的对象 { ...person }。这个对象有着所有 person 对象 中 k/v 值的副本。\n\n首项，我们调用 changeAge 函数并传递 person 对象作为它的参数。这个函数对 age 属性进行加一操作。person 现在是 { name: \"Lydia\", age: 22 }。\n\n然后，我们调用函数 changeAgeAndName，然而我们没有传递参数。取而代之，x 的值等价 _new_ 生成的对象：{ ...person }。因为它是一个新生成的对象，它并不会对对象 person 造成任何副作用。person 仍然等价于 { name: \"Lydia\", age: 22 }。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 116（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L3722"
+    ]
+  },
+  {
+    "id": "WEB-LH-117",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n下面那个选项将会返回 6?\n\nfunction sumValues(x, y, z) {\n\treturn x + y + z;\n}",
+    "options": [
+      {
+        "id": "A",
+        "text": "sumValues([...1, 2, 3])"
+      },
+      {
+        "id": "B",
+        "text": "sumValues([...[1, 2, 3]])"
+      },
+      {
+        "id": "C",
+        "text": "sumValues(...[1, 2, 3])"
+      },
+      {
+        "id": "D",
+        "text": "sumValues([1, 2, 3])"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "通过展开操作符 ...，我们可以 _暂开_ 单个可迭代的元素。函数 sumValues function 接收三个参数：x, y 和 z。...[1, 2, 3] 的执行结果为 1, 2, 3，将会传递给函数 sumValues。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 117（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L3763"
+    ]
+  },
+  {
+    "id": "WEB-LH-122",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst name = \"Lydia Hallie\";\n\nconsole.log(!typeof name === \"object\");\nconsole.log(!typeof name === \"string\");",
+    "options": [
+      {
+        "id": "A",
+        "text": "false true"
+      },
+      {
+        "id": "B",
+        "text": "true false"
+      },
+      {
+        "id": "C",
+        "text": "false false"
+      },
+      {
+        "id": "D",
+        "text": "true true"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "typeof name 返回 \"string\"。字符串 \"string\" 是一个 truthy 的值，因此 !typeof name 返回一个布尔值 false。false === \"object\" 和 false === \"string\" 都返回 false。\n\n（如果我们想检测一个值的类型，我们应该用 !== 而不是 !typeof）",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 122（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L3916"
+    ]
+  },
+  {
+    "id": "WEB-LH-123",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst add = x => y => z => {\n\tconsole.log(x, y, z);\n\treturn x + y + z;\n};\n\nadd(4)(5)(6);",
+    "options": [
+      {
+        "id": "A",
+        "text": "4 5 6"
+      },
+      {
+        "id": "B",
+        "text": "6 5 4"
+      },
+      {
+        "id": "C",
+        "text": "4 function function"
+      },
+      {
+        "id": "D",
+        "text": "undefined undefined 6"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "函数 add 是一个返回 返回箭头函数的箭头函数 的箭头函数（still with me?）。第一个函数接收一个值为 4 的参数 x。我们调用第二个函数，它接收一个值为 5 的参数 y。然后我们调用第三个函数，它接收一个值为 6 的参数 z。当我们尝试在最后一个箭头函数中获取 x, y 和 z 的值，JS 引擎根据作用域链去找 x 和 y 的值。得到 4 5 6.",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 123（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L3944"
+    ]
+  },
+  {
+    "id": "WEB-LH-125",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst myFunc = ({ x, y, z }) => {\n\tconsole.log(x, y, z);\n};\n\nmyFunc(1, 2, 3);",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 2 3"
+      },
+      {
+        "id": "B",
+        "text": "{1: 1} {2: 2} {3: 3}"
+      },
+      {
+        "id": "C",
+        "text": "{ 1: undefined } undefined undefined"
+      },
+      {
+        "id": "D",
+        "text": "undefined undefined undefined"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "myFunc 期望接收一个包含 x, y 和 z 属性的对象作为它的参数。因为我们仅仅传递三个单独的数字值 (1, 2, 3) 而不是一个含有 x, y 和 z 属性的对象 ({x: 1, y: 2, z: 3})，x, y 和 z 有着各自的默认值 undefined.",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 125（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L4006"
+    ]
+  },
+  {
+    "id": "WEB-LH-127",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst spookyItems = [\"👻\", \"🎃\", \"🕸\"];\n({ item: spookyItems[3] } = { item: \"💀\" });\n\nconsole.log(spookyItems);",
+    "options": [
+      {
+        "id": "A",
+        "text": "[\"👻\", \"🎃\", \"🕸\"]"
+      },
+      {
+        "id": "B",
+        "text": "[\"👻\", \"🎃\", \"🕸\", \"💀\"]"
+      },
+      {
+        "id": "C",
+        "text": "[\"👻\", \"🎃\", \"🕸\", { item: \"💀\" }]"
+      },
+      {
+        "id": "D",
+        "text": "[\"👻\", \"🎃\", \"🕸\", \"[object Object]\"]"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "通过解构对象们，我们可以从右手边的对象中拆出值，并且将拆出的值分配给左手边对象同名的属性。在这种情况下，我们将值 \"💀\" 分配给 spookyItems[3]。相当于我们正在篡改数组 spookyItems，我们给它添加了值 \"💀\"。当输出 spookyItems 时，结果为 [\"👻\", \"🎃\", \"🕸\", \"💀\"]。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 127（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L4070"
+    ]
+  },
+  {
+    "id": "WEB-LH-129",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst randomValue = 21;\n\nfunction getInfo() {\n\tconsole.log(typeof randomValue);\n\tconst randomValue = \"Lydia Hallie\";\n}\n\ngetInfo();",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"number\""
+      },
+      {
+        "id": "B",
+        "text": "\"string\""
+      },
+      {
+        "id": "C",
+        "text": "undefined"
+      },
+      {
+        "id": "D",
+        "text": "ReferenceError"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "通过 const 关键字声明的变量在被初始化之前不可被引用：这被称之为 _暂时性死区_。在函数 getInfo 中，变量 randomValue 声明在getInfo 的作用域的此法环境中。在想要对 typeof randomValue 进行 log 之前，变量 randomValue 仍未被初始化：错误ReferenceError 被抛出！JS 引擎并不会根据作用域链网上寻找该变量，因为我们已经在 getInfo 函数中声明了 randomValue 变量。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 129（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L4128"
+    ]
+  },
+  {
+    "id": "WEB-LH-130",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst myPromise = Promise.resolve(\"Woah some cool data\");\n\n(async () => {\n\ttry {\n\t\tconsole.log(await myPromise);\n\t} catch {\n\t\tthrow new Error(`Oops didn't work`);\n\t} finally {\n\t\tconsole.log(\"Oh finally!\");\n\t}\n})();",
+    "options": [
+      {
+        "id": "A",
+        "text": "Woah some cool data"
+      },
+      {
+        "id": "B",
+        "text": "Oh finally!"
+      },
+      {
+        "id": "C",
+        "text": "Woah some cool data Oh finally!"
+      },
+      {
+        "id": "D",
+        "text": "Oops didn't work Oh finally!"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "在 try 块区，我们打印 myPromise 变量的 awaited 值：\"Woah some cool data\"。因为try 块区没有错误抛出，catch 块区的代码并不执行。finally 块区的代码 _总是_ 执行，\"Oh finally!\" 被输出。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 130（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L4158"
+    ]
+  },
+  {
+    "id": "WEB-LH-131",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst emojis = [\"🥑\", [\"✨\", \"✨\", [\"🍕\", \"🍕\"]]];\n\nconsole.log(emojis.flat(1));",
+    "options": [
+      {
+        "id": "A",
+        "text": "['🥑', ['✨', '✨', ['🍕', '🍕']]]"
+      },
+      {
+        "id": "B",
+        "text": "['🥑', '✨', '✨', ['🍕', '🍕']]"
+      },
+      {
+        "id": "C",
+        "text": "['🥑', ['✨', '✨', '🍕', '🍕']]"
+      },
+      {
+        "id": "D",
+        "text": "['🥑', '✨', '✨', '🍕', '🍕']"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "通过方法 flat，我们可以创建一个新的，已被扁平化的数组。被扁平化的深度取决于我们传递的值。在这个 case 里，我们传递了值 1 (并不必要，这是默认值)，相当于只有第一层的数组才会被连接。即这个 case 里的 ['🥑'] and ['✨', '✨', ['🍕', '🍕']]。连接这两个数组得到结果 ['🥑', '✨', '✨', ['🍕', '🍕']].",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 131（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L4191"
+    ]
+  },
+  {
+    "id": "WEB-LH-134",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n我们怎样才能在 index.js 中调用 sum.js? 中的 sum？\n\n// sum.js\nexport default function sum(x) {\n\treturn x + x;\n}\n\n// index.js\nimport * as sum from \"./sum\";",
+    "options": [
+      {
+        "id": "A",
+        "text": "sum(4)"
+      },
+      {
+        "id": "B",
+        "text": "sum.sum(4)"
+      },
+      {
+        "id": "C",
+        "text": "sum.default(4)"
+      },
+      {
+        "id": "D",
+        "text": "默认导出不用 * 来导入，只能具名导出"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "使用符号 *，我们引入文件中的所有值，包括默认和具名。如果我们有以下文件：\n\n// info.js\nexport const name = \"Lydia\";\nexport const age = 21;\nexport default \"I love JavaScript\";\n\n// index.js\nimport * as info from \"./info\";\nconsole.log(info);\n\n将会输出以下内容：\n\n{\n  default: \"I love JavaScript\",\n  name: \"Lydia\",\n  age: 21\n}\n\n以 sum 为例，相当于以下形式引入值 sum：\n\n{ default: function sum(x) { return x + x } }\n\n我们可以通过调用 sum.default 来调用该函数",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 134（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L4311"
+    ]
+  },
+  {
+    "id": "WEB-LH-136",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n以下哪一项会对对象 person 有副作用？\n\nconst person = { name: \"Lydia Hallie\" };\n\nObject.seal(person);",
+    "options": [
+      {
+        "id": "A",
+        "text": "person.name = \"Evan Bacon\""
+      },
+      {
+        "id": "B",
+        "text": "person.age = 21"
+      },
+      {
+        "id": "C",
+        "text": "delete person.name"
+      },
+      {
+        "id": "D",
+        "text": "Object.assign(person, { age: 21 })"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "使用 Object.seal 我们可以防止新属性 _被添加_，或者存在属性 _被移除_.\n\n然而，你仍然可以对存在属性进行更改。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 136（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L4406"
+    ]
+  },
+  {
+    "id": "WEB-LH-137",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n以下哪一项会对对象 person 有副作用？\n\nconst person = {\n\tname: \"Lydia Hallie\",\n\taddress: {\n\t\tstreet: \"100 Main St\"\n\t}\n};\n\nObject.freeze(person);",
+    "options": [
+      {
+        "id": "A",
+        "text": "person.name = \"Evan Bacon\""
+      },
+      {
+        "id": "B",
+        "text": "delete person.address"
+      },
+      {
+        "id": "C",
+        "text": "person.address.street = \"101 Main St\""
+      },
+      {
+        "id": "D",
+        "text": "person.pet = { name: \"Mara\" }"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "使用方法 Object.freeze 对一个对象进行 _冻结_。不能对属性进行添加，修改，删除。\n\n然而，它仅 对对象进行 _浅_ 冻结，意味着只有 对象中的 _直接_ 属性被冻结。如果属性是另一个 object，像案例中的 address，address 中的属性没有被冻结，仍然可以被修改。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 137（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L4433"
+    ]
+  },
+  {
+    "id": "WEB-LH-138",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst add = x => x + x;\n\nfunction myFunc(num = 2, value = add(num)) {\n\tconsole.log(num, value);\n}\n\nmyFunc();\nmyFunc(3);",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 4 and 3 6"
+      },
+      {
+        "id": "B",
+        "text": "2 NaN and 3 NaN"
+      },
+      {
+        "id": "C",
+        "text": "2 Error and 3 6"
+      },
+      {
+        "id": "D",
+        "text": "2 4 and 3 Error"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "首先我们不传递任何参数调用 myFunc()。因为我们没有传递参数，num 和 value 获取它们各自的默认值：num 为 2，而 value 为函数 add 的返回值。对于函数 add，我们传递值为 2 的 num 作为参数。函数 add 返回 4 作为 value 的值。\n\n然后，我们调用 myFunc(3) 并传递值 3 参数 num 的值。我们没有给 value 传递值。因为我们没有给参数 value 传递值，它获取默认值：函数 add 的返回值。对于函数 add，我们传递值为 3 的 num给它。函数 add 返回 6 作为 value 的值。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 138（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L4465"
+    ]
+  },
+  {
+    "id": "WEB-LH-142",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nclass Bird {\n\tconstructor() {\n\t\tconsole.log(\"I'm a bird. 🦢\");\n\t}\n}\n\nclass Flamingo extends Bird {\n\tconstructor() {\n\t\tconsole.log(\"I'm pink. 🌸\");\n\t\tsuper();\n\t}\n}\n\nconst pet = new Flamingo();",
+    "options": [
+      {
+        "id": "A",
+        "text": "I'm pink. 🌸"
+      },
+      {
+        "id": "B",
+        "text": "I'm pink. 🌸 I'm a bird. 🦢"
+      },
+      {
+        "id": "C",
+        "text": "I'm a bird. 🦢 I'm pink. 🌸"
+      },
+      {
+        "id": "D",
+        "text": "Nothing, we didn't call any method"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "我们创建了类 Flamingo 的实例 pet。当我们实例化这个实例，Flamingo 中的 constructor 被调用。首相，输出 \"I'm pink. 🌸\"，之后我们调用super()。super() 调用父类的构造函数，Bird。Bird 的构造函数被调用，并输出 \"I'm a bird. 🦢\"。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 142（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L4624"
+    ]
+  },
+  {
+    "id": "WEB-LH-145",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nlet count = 0;\nconst nums = [0, 1, 2, 3];\n\nnums.forEach(num => {\n\tif (num) count += 1\n})\n\nconsole.log(count)",
+    "options": [
+      {
+        "id": "A",
+        "text": "1"
+      },
+      {
+        "id": "B",
+        "text": "2"
+      },
+      {
+        "id": "C",
+        "text": "3"
+      },
+      {
+        "id": "D",
+        "text": "4"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "在 forEach 循环内部的 if 会判断 num 的值是 truthy 或者是 falsy。因为 nums 数组的第一个数字是 0，一个 falsy 值，if 语句代码块不会被执行。count 仅仅在 nums 数组的其他 3 个数字 1，2，3 时加 1。因为 count 执行了 3 次加 1 运算，所以 count 的值为 3。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 145（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L4716"
+    ]
+  },
+  {
+    "id": "WEB-LH-146",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出是什么？\n\nfunction getFruit(fruits) {\n\tconsole.log(fruits?.[1]?.[1])\n}\n\ngetFruit([['🍊', '🍌'], ['🍍']])\ngetFruit()\ngetFruit([['🍍'], ['🍊', '🍌']])",
+    "options": [
+      {
+        "id": "A",
+        "text": "null, undefined, 🍌"
+      },
+      {
+        "id": "B",
+        "text": "[], null, 🍌"
+      },
+      {
+        "id": "C",
+        "text": "[], [], 🍌"
+      },
+      {
+        "id": "D",
+        "text": "undefined, undefined, 🍌"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "? 允许我们去选择性地访问对象内部更深层的嵌套属性。我们尝试打印 fruits 数组索引值为 1 的子数组内部的索引值为 1 的元素。如果在 fruits 数组索引值 为 1 的位置不存在元素，会直接返回 undefined。如果 fruits 数组在索引值为 1 的位置存在元素，但是子数组在索引值为 1 的位置不存在元素，也会返回 undefined。\n\n首先，我们尝试打印 [['🍊', '🍌'], ['🍍']] 的子数组 ['🍍'] 的第 2 个元素。这个子数组只包含一个元素，也就意味着在索引值为 1 的位置不存在元素，所以返回的是 undefined。\n\n其次，我们在没有传入任何参数调用了 getFruits 函数，也就意味着形参 fruits 的默认值为undefined。因为我们选择性地链接了 fruits 在索引值为 1 的元素，因为在索引值为 1 的位置不存在元素，因此返回的是 undefined。\n\n最后，我们尝试打印 ['🍍'], ['🍊', '🍌'] 的子数组 ['🍊', '🍌'] 的第 2 个元素。子数组索引值为 1的位置为 🍌，因此它被打印出了。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 146（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L4744"
+    ]
+  },
+  {
+    "id": "WEB-LH-147",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nclass Calc {\n\tconstructor() {\n\t\tthis.count = 0 \n\t}\n\n\tincrease() {\n\t\tthis.count++\n\t}\n}\n\nconst calc = new Calc()\nnew Calc().increase()\n\nconsole.log(calc.count)",
+    "options": [
+      {
+        "id": "A",
+        "text": "0"
+      },
+      {
+        "id": "B",
+        "text": "1"
+      },
+      {
+        "id": "C",
+        "text": "undefined"
+      },
+      {
+        "id": "D",
+        "text": "ReferenceError"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "我们设置 calc 变量为 Calc 类的一个新实例。然后，我们初始化一个 Calc 的新实例，而且调用了这个实例的 increase 方法。因为 count 属性是在 Calc class 的 constructor 内部的，所以 count 属性不会在 Calc 的原型链上共享出去。这就意味着 calc 实例的 count 值不会被更新，count 仍然是 0。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 147（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L4779"
+    ]
+  },
+  {
+    "id": "WEB-LH-148",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst user = {\n\temail: \"e@mail.com\",\n\tpassword: \"12345\"\n}\n\nconst updateUser = ({ email, password }) => {\n\tif (email) {\n\t\tObject.assign(user, { email })\n\t}\n\n\tif (password) {\n\t\tuser.password = password\n\t}\n\n\treturn user\n}\n\nconst updatedUser = updateUser({ email: \"new@email.com\" })\n\nconsole.log(updatedUser === user)",
+    "options": [
+      {
+        "id": "A",
+        "text": "false"
+      },
+      {
+        "id": "B",
+        "text": "true"
+      },
+      {
+        "id": "C",
+        "text": "TypeError"
+      },
+      {
+        "id": "D",
+        "text": "ReferenceError"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "updateUser 函数更新 user 的 email 和 password 属性的值，如果它们的值传入函数，函数返回的就是 user 对象。updateUser 函数的返回值是 user 对象，意味着 updatedUser 的值与 user 指向的是同一个 user 对象。updatedUser === user 为 true.",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 148（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L4815"
+    ]
+  },
+  {
+    "id": "WEB-LH-149",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst fruit = ['🍌', '🍊', '🍎']\n\nfruit.slice(0, 1)\nfruit.splice(0, 1)\nfruit.unshift('🍇')\n\nconsole.log(fruit)",
+    "options": [
+      {
+        "id": "A",
+        "text": "['🍌', '🍊', '🍎']"
+      },
+      {
+        "id": "B",
+        "text": "['🍊', '🍎']"
+      },
+      {
+        "id": "C",
+        "text": "['🍇', '🍊', '🍎']"
+      },
+      {
+        "id": "D",
+        "text": "['🍇', '🍌', '🍊', '🍎']"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "首先，我们在 fruit 数组上调用 slice 方法。slice 方法不会修改原始数组，但是会返回从数组切片下来的值：香蕉 emoji。\n其次，我们在 fruit 数组上调用 splice 方法。splice 方法会修改原始数组，也就意味着 fruit 数组此时为 ['🍊', '🍎']。\n最后，我们在 fruit 数组上调用 unshift 方法，通过添加一个值的方式改变了原始数组，添加的是'🍇'，它成为了数组的第一个元素。现在 fruit 数组的组成为 ['🍇', '🍊', '🍎']。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 149（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L4857"
+    ]
+  },
+  {
+    "id": "WEB-LH-151",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nconst user = {\n\temail: \"my@email.com\",\n\tupdateEmail: email => {\n\t\tthis.email = email\n\t}\n}\n\nuser.updateEmail(\"new@email.com\")\nconsole.log(user.email)",
+    "options": [
+      {
+        "id": "A",
+        "text": "my@email.com"
+      },
+      {
+        "id": "B",
+        "text": "new@email.com"
+      },
+      {
+        "id": "C",
+        "text": "undefined"
+      },
+      {
+        "id": "D",
+        "text": "ReferenceError"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "updateEmail 函数是一个箭头函数，它没有和 user 对象绑定。这就意味着 this 关键字不会引用到 user 对象，但是会引用到全局对象。user 对象内部的 email 的值不会更新。当打印 user.email 的时候，原始值 my@email.com 被返回。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 151（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L4924"
+    ]
+  },
+  {
+    "id": "WEB-LH-153",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n哪个作为method的值可以打印{ name: \"Lydia\", age: 22 }?\n\nconst keys = [\"name\", \"age\"]\nconst values = [\"Lydia\", 22]\n\nconst method = /* ?? */\nObject[method](keys.map((_, i) => {\n\treturn [keys[i], values[i]]\n})) // { name: \"Lydia\", age: 22 }",
+    "options": [
+      {
+        "id": "A",
+        "text": "entries"
+      },
+      {
+        "id": "B",
+        "text": "values"
+      },
+      {
+        "id": "C",
+        "text": "fromEntries"
+      },
+      {
+        "id": "D",
+        "text": "forEach"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "fromEntries 方法可以将二维数组转换为对象。在每个子数组的第一个元素是 key，在每个子数组的第二个元素是 value。在这个例子中，我们映射了 keys 数组，它返回了一个数组，数组的第一个元素为 keys 数组当前索引的值，第二个元素为 values 数组当前索引的值。\n\n这样就创建了一个包含正确 keys 和 values 的子数组的数组，因此结果为{ name: \"Lydia\", age: 22 }。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 153（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L4991"
+    ]
+  },
+  {
+    "id": "WEB-LH-155",
+    "category": "Web与应用安全",
+    "chapter": "成熟公开题 · JavaScript 运行机制",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "环境：按现代浏览器普通非严格脚本独立作答；题面另有模块／严格模式说明时从其说明。对象按日志调用当时的属性值理解。\n\n输出什么？\n\nlet randomValue = { name: \"Lydia\" }\nrandomValue = 23\n\nif (!typeof randomValue === \"string\") {\n\tconsole.log(\"It's not a string!\")\n} else {\n\tconsole.log(\"Yay it's a string!\")\n}",
+    "options": [
+      {
+        "id": "A",
+        "text": "It's not a string!"
+      },
+      {
+        "id": "B",
+        "text": "Yay it's a string!"
+      },
+      {
+        "id": "C",
+        "text": "TypeError"
+      },
+      {
+        "id": "D",
+        "text": "undefined"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "if 语句的条件判断 !typeof randomValue 的值是否等于 \"string\"。! 操作符将这个值转化为一个布尔值。如果值是 truthy 的话，返回值会是 false，如果值是 falsy，返回值会是 true。在这里，typeof randomValue 的返回值是一个 truthy 值 \"number\"，意味着 !typeof randomValue 的值是一个布尔值 false。\n\n !typeof randomValue === \"string\" 总是返回 false，因为我们实际上是在执行 false === \"string\"。因为条件返回的是 false，所以 else 语句中的代码块会被运行，因此打印 Yay it's a string!。",
+    "knowledgePoint": "JavaScript 语言语义与 Web 代码审计基础",
+    "source": "已有公开题｜JavaScript Questions · Lydia Hallie 与中文译者 · 原题 155（MIT；非考试真题；原题中译、排版并补运行环境说明）",
+    "referenceUrls": [
+      "https://github.com/lydiahallie/javascript-questions/blob/a8b427b9f7f94f1a2965144ba544b475c5f65829/zh-CN/README-zh_CN.md#L5056"
+    ]
+  },
+  {
+    "id": "NET-CNP3-001",
+    "category": "计算机网络",
+    "chapter": "成熟公开题 · DNS与应用层协议",
+    "type": "single",
+    "difficulty": "基础",
+    "stem": "若要获取一个名称所对应的 IPv6 地址，应查询下列哪一种 DNS 资源记录？",
+    "options": [
+      {
+        "id": "A",
+        "text": "AAAA 记录。"
+      },
+      {
+        "id": "B",
+        "text": "NS 记录。"
+      },
+      {
+        "id": "C",
+        "text": "A 记录。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "本题区分“所查询地址的类型”和“名称服务器的角色”。A（应选）：AAAA 资源记录保存名称对应的 IPv6 地址。B（不选）：NS 资源记录说明某个域的权威名称服务器，并不直接表示该名称的主机 IPv6 地址。C（不选）：A 资源记录用于名称到 IPv4 地址的映射。查询时是否通过 IPv4 或 IPv6 联系 DNS 服务器，与最终希望取得 A 还是 AAAA 记录，是两个不同的问题。",
+    "knowledgePoint": "DNS与应用层协议",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版原题 mcq-app:DNS1（固定抽样、中译、CC BY-SA 3.0，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-app.rst#L19"
+    ]
+  },
+  {
+    "id": "NET-CNP3-002",
+    "category": "计算机网络",
+    "chapter": "成熟公开题 · DNS与应用层协议",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "你使用 DNS 获取名称 cnp3book.info.ucl.ac.be 所对应的 IPv4 地址。假定查询必须从域名系统的根开始，为了取得该地址，下列哪类记录始终不需要查询？",
+    "options": [
+      {
+        "id": "A",
+        "text": "MX 记录。"
+      },
+      {
+        "id": "B",
+        "text": "A 记录。"
+      },
+      {
+        "id": "C",
+        "text": "AAAA 记录。"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "这是选择“不需要查询的记录”，判断须围绕名称解析的实际过程。A（应选）：MX 用于查找域的邮件交换服务器，与取得这个主机名的 IPv4 地址无关。B（不选）：目标就是 IPv4 地址，因此需要取得相应 A 记录。C（不选）：即使目标是 IPv4 地址，解析过程中仍可能需要取得以 IPv6 联系的名称服务器地址，因此 AAAA 不能被断言为整个过程中绝不会查询。",
+    "knowledgePoint": "DNS与应用层协议",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版原题 mcq-app:DNS2（固定抽样、中译、CC BY-SA 3.0，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-app.rst#L40"
+    ]
+  },
+  {
+    "id": "NET-CNP3-003",
+    "category": "计算机网络",
+    "chapter": "成熟公开题 · DNS与应用层协议",
+    "type": "multiple",
+    "difficulty": "基础",
+    "stem": "关于互联网电子邮件，下列说法哪些成立？请选择所有正确项。",
+    "options": [
+      {
+        "id": "A",
+        "text": "SMTP 用于邮件服务器之间传递邮件，也用于客户端向邮件服务器提交邮件。"
+      },
+      {
+        "id": "B",
+        "text": "收件人使用 SMTP 取回自己的邮件。"
+      },
+      {
+        "id": "C",
+        "text": "收件人使用 POP 和 IMAP 取回自己的邮件。"
+      },
+      {
+        "id": "D",
+        "text": "SMTP 运行在用户数据报协议 UDP 之上。"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "explanation": "应把“发送、提交和中继”与“收件箱访问”分开理解。A（应选）：SMTP 承担客户端提交邮件及服务器间中继。B（不选）：SMTP 不提供收件人读取收件箱的功能。C（应选）：POP 与 IMAP 是收件人访问服务器上邮件的协议。D（不选）：通常的互联网 SMTP 使用 TCP 提供的可靠字节流，而不是建立在 UDP 数据报之上；是否另外启用 TLS 不会改变这里的职责划分。",
+    "knowledgePoint": "DNS与应用层协议",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版原题 mcq-app:email1（固定抽样、中译、CC BY-SA 3.0，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-app.rst#L66"
+    ]
+  },
+  {
+    "id": "NET-CNP3-004",
+    "category": "计算机网络",
+    "chapter": "成熟公开题 · DNS与应用层协议",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "互联网邮件格式由 RFC 2822 定义。下面列出了若干封邮件，其中仅一封在语法上有效。是哪一封？",
+    "options": [
+      {
+        "id": "A",
+        "text": "From: Alice <alice@example.net>\nTo: Bob <mary@example.com>\nSubject: Saying Hello\nDate: Fri, 21 Nov 1997 09:55:06 -0600\n\nThis is a message just to say hello.\nSo, \"Hello\"."
+      },
+      {
+        "id": "B",
+        "text": "From: Alice \"alice@example.net\"\nSubject: Saying Hello\nDate: Fri, 21 Nov 1997 09:55:06 -0600\nTo: Bob \"mary@example.com\"\n\nThis is a message just to say hello.\nSo, \"Hello\"."
+      },
+      {
+        "id": "C",
+        "text": "From: Alice <alice@example.net>\nSubject: Saying Hello\nDate: Fri, 21 Nov 1997 09:55:06 -0600\nTo: Bob <mary@example.com>\nThis is a message just to say hello.\nSo, \"Hello\"."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "本题按原题指定的 RFC 2822 邮件头与正文语法判断。A（应选）：带显示名的邮箱使用尖括号包住 addr-spec，并以空行分隔邮件头和正文。B（不选）：Alice、Bob 后的邮箱地址被双引号包住，却没有构成所需的合法显示名加邮箱地址结构。C（不选）：To 行之后直接接正文，缺少终止邮件头的空行。显示名 Bob 与地址 mary@example.com 不一致本身并不构成语法错误，不能据此排除 A。",
+    "knowledgePoint": "DNS与应用层协议",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版原题 mcq-app:email2（固定抽样、中译、CC BY-SA 3.0，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-app.rst#L86"
+    ]
+  },
+  {
+    "id": "NET-CNP3-005",
+    "category": "计算机网络",
+    "chapter": "成熟公开题 · HTTP协议",
+    "type": "single",
+    "difficulty": "基础",
+    "stem": "关于 HTTP 协议，下列说法哪些成立？请选择所有正确项。",
+    "options": [
+      {
+        "id": "A",
+        "text": "HTTP 仅支持一种方法：GET。"
+      },
+      {
+        "id": "B",
+        "text": "HTTP 是无状态协议。"
+      },
+      {
+        "id": "C",
+        "text": "HTTP 是有状态协议。"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "无状态指协议不会自动把一连串请求解释为同一个应用会话，不代表网站无法建立登录状态。A（不选）：HTTP 还有 HEAD、POST、PUT、DELETE 等方法，因此绝不只有 GET；也不能沿用旧评语中“总共只有三种方法”的说法。B（应选）：HTTP 本身按无状态请求、响应语义工作。C（不选）：应用用 Cookie 或令牌关联会话，并不会让 HTTP 协议自身变成有状态协议。",
+    "knowledgePoint": "HTTP协议",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版原题 mcq-app:http3（固定抽样、中译、CC BY-SA 3.0，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-app.rst#L275"
+    ]
+  },
+  {
+    "id": "NET-CNP3-006",
+    "category": "计算机网络",
+    "chapter": "成熟公开题 · HTTP协议",
+    "type": "multiple",
+    "difficulty": "基础",
+    "stem": "HTTP 的可扩展性来自它支持的多种首部。有些首部用于请求，有些用于响应。关于下列首部的说法，哪些成立？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Server 首部可用于 HTTP 请求，用来说明应从哪台服务器取得文档。"
+      },
+      {
+        "id": "B",
+        "text": "Host 首部可用于 HTTP 请求，用来说明应从哪台服务器取得文档。"
+      },
+      {
+        "id": "C",
+        "text": "Last-Modified 首部用于 HTTP 响应，其参数是所返回文档的最后修改日期。"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "explanation": "本题判断标准首部的语义和适用方向，而不是问能否手工发送一个同名自定义字段。A（不选）：标准 Server 是响应首部，用于描述处理请求的服务器软件，不负责指定请求目标。B（应选）：Host 在请求中说明目标主机，从而支持一个地址上提供多个虚拟主机。C（应选）：Last-Modified 在响应中描述所选表示的最后修改时间；它是可选字段，不能由本题推成每个响应都必须携带。",
+    "knowledgePoint": "HTTP协议",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版原题 mcq-app:http4（固定抽样、中译、CC BY-SA 3.0，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-app.rst#L300"
+    ]
+  },
+  {
+    "id": "NET-CNP3-007",
+    "category": "计算机网络",
+    "chapter": "成熟公开题 · IPv6地址表示",
+    "type": "multiple",
+    "difficulty": "进阶",
+    "stem": "从下列文本表示中，选出所有合法的 IPv6 地址。",
+    "options": [
+      {
+        "id": "A",
+        "text": "2001:db8:a:bb:cc:ddddd::1"
+      },
+      {
+        "id": "B",
+        "text": "2001:db8:1234:1234:1234:5678::1"
+      },
+      {
+        "id": "C",
+        "text": "2001:db8:a:bb:cc:ddd::1"
+      },
+      {
+        "id": "D",
+        "text": "2001:db8:a:bb:cc:ddd:eeee::1"
+      },
+      {
+        "id": "E",
+        "text": "2001:db8:0:0:1::1"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "E"
+    ],
+    "explanation": "IPv6 的完整形式包含八个 16 位组，每组最多四个十六进制数字，双冒号必须压缩至少一个全零组。A（不选）：ddddd 有五位，超出单组的范围。B（应选）：七个显式组加上双冒号压缩的一组，合计八组。C（应选）：同样可把双冒号展开为一组全零值。D（不选）：已有八个显式组，再出现双冒号就无法满足它必须压缩至少一组的要求。E（应选）：六个显式组，双冒号可补足两个全零组。",
+    "knowledgePoint": "IPv6地址表示",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版原题 mcq-ipv6:ip6addre（固定抽样、中译、CC BY-SA 3.0，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-ipv6.rst#L52"
+    ]
+  },
+  {
+    "id": "NET-CNP3-008",
+    "category": "计算机网络",
+    "chapter": "成熟公开题 · IPv6地址表示",
+    "type": "multiple",
+    "difficulty": "进阶",
+    "stem": "从下列 IPv6 文本表示中，选出所有与地址 2001:db8:0:0:a::cafe 相同的表示。",
+    "options": [
+      {
+        "id": "A",
+        "text": "2001:db8:0:0:a::cafe"
+      },
+      {
+        "id": "B",
+        "text": "2001:0db8::a::cafe"
+      },
+      {
+        "id": "C",
+        "text": "2001:db8:0:0:a000::cafe"
+      },
+      {
+        "id": "D",
+        "text": "2001:db8:0:0:a:0:0:cafe"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "explanation": "先把目标展开为 2001:db8:0:0:a:0:0:cafe，再逐组比较。A（应选）：它就是目标的原表示。B（不选）：同一地址中两次出现双冒号，无法唯一确定每处需要补多少个零组，不是合法文本形式。C（不选）：单组 a000 与 a 不同；补前导零才保持数值，不能把尾随零当作可省略内容。D（应选）：它是目标补全全部八组后的表示，数值逐组相等。",
+    "knowledgePoint": "IPv6地址表示",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版原题 mcq-ipv6:ipv6addrb（固定抽样、中译、CC BY-SA 3.0，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-ipv6.rst#L89"
+    ]
+  },
+  {
+    "id": "NET-CNP3-009",
+    "category": "计算机网络",
+    "chapter": "成熟公开题 · IPv6地址表示",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "下列二进制表示中，哪一个对应 IPv6 地址 2001:DB8:1341:FC81::1？每个选项的第一行为高 64 位，从最高位开始排列；第二行为低 64 位。",
+    "options": [
+      {
+        "id": "A",
+        "text": "00000001 00100000 10111000 00001101 010000000010011 1 10000001 11111100\n00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001"
+      },
+      {
+        "id": "B",
+        "text": "00100000 00000001 00001101 10111000 00010011 01000001 11111100 10000001\n00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001"
+      },
+      {
+        "id": "C",
+        "text": "00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001\n00100000 00000001 00001101 10111000 00010011 01000001 11111100 10000001"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "将前四组十六进制数逐组换成 16 位二进制：2001 对应 00100000 00000001，0DB8 对应 00001101 10111000，1341 对应 00010011 01000001，FC81 对应 11111100 10000001。低 64 位由双冒号补零，最后一位为 1。因此 B（应选）完整匹配。A（不选）的最高 16 位已不是 2001；C（不选）把本应在高 64 位的四组放到了低 64 位。",
+    "knowledgePoint": "IPv6地址表示",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版原题 mcq-ipv6:ipv6addr（固定抽样、中译、CC BY-SA 3.0，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-ipv6.rst#L714"
+    ]
+  },
+  {
+    "id": "NET-CNP3-011",
+    "category": "计算机网络",
+    "chapter": "成熟公开题 · 成帧与可靠传输",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "考虑一个使用 16 比特原始帧的简单协议。比特填充使接收方能够从比特流中识别帧。下面每个选项给出填充前与发送时的帧，边界标记为 01111110。只有一个选项正确使用了比特填充。是哪一个？",
+    "options": [
+      {
+        "id": "A",
+        "text": "填充前：0111111001111110\n填充后：0111111001111110"
+      },
+      {
+        "id": "B",
+        "text": "填充前：0111111000101010\n填充后：01111110011111100010101001111110"
+      },
+      {
+        "id": "C",
+        "text": "填充前：0001001010000110\n填充后：01111110000100101000011001111110"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "本题的标记 01111110 用于界定边界，数据中的长串连续 1 必须经填充，避免伪装成标记。A（不选）：发送串直接含两个未经区分的标记，无法按所给数据帧来恢复。B（不选）：虽然外面加了边界，数据中的 01111110 却原样保留，仍会被识别为边界。C（应选）：中间的 16 比特数据没有五个连续的 1，不需插入数据位，两侧加边界即可得到所列发送串。",
+    "knowledgePoint": "成帧与可靠传输",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版原题 mcq-reliability:bitstuffing（固定抽样、中译、CC BY-SA 3.0，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-reliability.rst#L21"
+    ]
+  },
+  {
+    "id": "NET-CNP3-012",
+    "category": "计算机网络",
+    "chapter": "成熟公开题 · 成帧与可靠传输",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "字符填充是另一种成帧技术，使用 DLE、STX 和 ETX 字符。下面各项给出原始帧与发送时的帧，只有一个选项有效。是哪一个？",
+    "options": [
+      {
+        "id": "A",
+        "text": "填充前：DLE STX 1 2 3 DLE DLE ETX\n填充后：DLE STX DLE DLE STX 1 2 3 DLE DLE DLE DLE ETX DLE ETX"
+      },
+      {
+        "id": "B",
+        "text": "填充前：1 2 3 4 DLE DLE 7 8\n填充后：STX 1 2 3 4 DLE DLE DLE DLE 7 8 ETX"
+      },
+      {
+        "id": "C",
+        "text": "填充前：DLE STX DLE ETX\n填充后：DLE STX DLE DLE ETX"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "该成帧规则用 DLE STX 开始、DLE ETX 结束，并把数据中每个 DLE 加倍，避免它被误当控制前缀。A（应选）：原数据里的三个 DLE 分别加倍，外侧另加起止定界符，所列次序相符。B（不选）：它仅以 STX 和 ETX 包围数据，缺少控制定界符中的 DLE。C（不选）：它既没有按原数据逐个转义，也没有形成完整的结束边界，不能恢复成所列原始数据。",
+    "knowledgePoint": "成帧与可靠传输",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版原题 mcq-reliability:charstuffing（固定抽样、中译、CC BY-SA 3.0，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-reliability.rst#L74"
+    ]
+  },
+  {
+    "id": "NET-CNP3-014",
+    "category": "计算机网络",
+    "chapter": "成熟公开题 · 成帧与可靠传输",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用本节前题的逐位偶校验约定：校验块等于四个16位数据块逐位异或。\n\n奇偶校验块也可用于恢复传输错误。对四个数据块计算一个校验块，其中一个数据块因传输错误被丢弃。给定数据如下：\n\n1001011010100101\n0001000111001000\n0101001011101001\n................  ← 缺失的数据块\n1001100110011010  ← 校验块\n\n下列哪一个是恢复出的数据块？",
+    "options": [
+      {
+        "id": "A",
+        "text": "1011001100011110"
+      },
+      {
+        "id": "B",
+        "text": "0100110001100001"
+      },
+      {
+        "id": "C",
+        "text": "0100110000011110"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "作者在本组题中按逐位偶校验形成校验块，即四个数据块逐位异或的结果。异或同一比特两次会抵消，因此将现有三个数据块与校验块再次异或，就得到缺失块。按高、低各八位计算，结果分别为 01001100 和 00011110，合在一起是 0100110000011110，所以 C（应选）。A（不选）的高八位已不同；B（不选）的低八位为 01100001，与计算所得不符。",
+    "knowledgePoint": "成帧与可靠传输",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版原题 mcq-reliability:errorcorrection（固定抽样、中译、补充前题偶校验约定、CC BY-SA 3.0，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-reliability.rst#L195"
+    ]
+  },
+  {
+    "id": "NET-CNP3-015",
+    "category": "计算机网络",
+    "chapter": "成熟公开题 · 共享介质访问控制",
+    "type": "multiple",
+    "difficulty": "基础",
+    "stem": "关于 ALOHA 介质访问控制方案，下列说法哪些成立？请选择所有正确项。",
+    "options": [
+      {
+        "id": "A",
+        "text": "使用 ALOHA 的主机在发送帧之前总会先侦听。"
+      },
+      {
+        "id": "B",
+        "text": "ALOHA 用确认来表明帧已被正确接收。"
+      },
+      {
+        "id": "C",
+        "text": "重传定时器中包含随机部分，避免通信主机彼此同步。"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "explanation": "ALOHA 的关键是主机有数据时可尝试发送，发生传输失败后再以随机退避降低反复碰撞的机会。A（不选）：发送前侦听属于载波侦听方案，不是 ALOHA 的前提。B（应选）：原教材的 ALOHA 用接收端确认告知发送端是否成功收帧。C（应选）：重传等待中加入随机部分，使发生冲突的主机不至于总在同一时刻再次发送；这只能降低再碰撞概率，不能保证一次重传就成功。",
+    "knowledgePoint": "共享介质访问控制",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版原题 mcq-sharing:ALOHA1（固定抽样、中译、CC BY-SA 3.0，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-sharing.rst#L13"
+    ]
+  },
+  {
+    "id": "NET-CNP3-016",
+    "category": "计算机网络",
+    "chapter": "成熟公开题 · 共享介质访问控制",
+    "type": "multiple",
+    "difficulty": "进阶",
+    "stem": "关于 CSMA 介质访问控制方案，下列说法哪些成立？请选择所有正确项。",
+    "options": [
+      {
+        "id": "A",
+        "text": "在持续式 CSMA 中，通信信道一空闲，主机就发送自己的帧。"
+      },
+      {
+        "id": "B",
+        "text": "使用 CSMA 时，主机在发送过程中总会持续侦听信道，以检测碰撞。"
+      },
+      {
+        "id": "C",
+        "text": "在非持续式 CSMA 中，有发送需求的主机在随机时刻检查信道。"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "explanation": "本题按原教材对持续式与非持续式 CSMA 的区分作答。A（应选）：持续式方案在忙时继续等待，侦听到空闲便发送。B（不选）：CSMA 的载波侦听并不自动包含发送期间的碰撞检测；后者是 CSMA/CD 增加的机制。C（应选）：非持续式在遇忙后随机等待，再检查信道，从而减少多个等待站点在刚空闲时一齐发送的概率；传播时延仍可能造成碰撞。",
+    "knowledgePoint": "共享介质访问控制",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版原题 mcq-sharing:CSMA（固定抽样、中译、CC BY-SA 3.0，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-sharing.rst#L32"
+    ]
+  },
+  {
+    "id": "NET-CNP3-017",
+    "category": "计算机网络",
+    "chapter": "成熟公开题 · 共享介质访问控制",
+    "type": "multiple",
+    "difficulty": "基础",
+    "stem": "关于 CSMA/CD，下列说法哪些成立？请选择所有正确项。",
+    "options": [
+      {
+        "id": "A",
+        "text": "使用 CSMA/CD 时，主机必须先检查信道空闲，再开始发送数据。"
+      },
+      {
+        "id": "B",
+        "text": "CSMA/CD 依靠显式确认来检测碰撞。"
+      },
+      {
+        "id": "C",
+        "text": "使用 CSMA/CD 时，不需要通过确认来检测碰撞。"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "explanation": "名称中的 CS 表示载波侦听，CD 表示碰撞检测，它们解决的是不同阶段的问题。A（应选）：发送前先检查是否空闲，是载波侦听部分。B（不选）：碰撞由发送站在发送期间检测，并不是等一份显式确认后才判断。C（应选）：因此检测碰撞本身不依赖 ACK。这里不能进一步推成“没有碰撞就证明对方一定正确接收”，因为帧仍可能因噪声等其他原因受损。",
+    "knowledgePoint": "共享介质访问控制",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版原题 mcq-sharing:CSMACD（固定抽样、中译、CC BY-SA 3.0，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-sharing.rst#L49"
+    ]
+  },
+  {
+    "id": "NET-CNP3-019",
+    "category": "计算机网络",
+    "chapter": "成熟公开题 · 共享介质访问控制",
+    "type": "multiple",
+    "difficulty": "基础",
+    "stem": "CSMA/CA 是无线网络中使用的一种介质访问控制方案。关于 CSMA/CA，下列哪些说法正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "CSMA/CA（带碰撞避免的载波侦听多路访问）使主机能够避免全部碰撞。"
+      },
+      {
+        "id": "B",
+        "text": "CSMA/CA 主机在发送之前必须先侦听通信信道。"
+      },
+      {
+        "id": "C",
+        "text": "CSMA/CA 使用显式确认，以确认帧已被目标端正确接收。"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "explanation": "“碰撞避免”描述的是降低发生概率的机制，不能把名称理解成消灭一切碰撞。A（不选）：隐藏终端、传播时延以及同时结束退避等情况仍可能导致碰撞。B（应选）：发送前检查信道是载波侦听部分。C（应选）：在本题讨论的需确认的数据传输中，接收端的显式确认帮助发送端判断帧是否成功送达；没有确认可能触发重传，也不能据此唯一认定失败原因。",
+    "knowledgePoint": "共享介质访问控制",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版原题 mcq-sharing:CSMACA（固定抽样、中译、CC BY-SA 3.0，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/mcq-sharing.rst#L109"
+    ]
+  },
+  {
+    "id": "NET-CNP3-020",
+    "category": "计算机网络",
+    "chapter": "成熟公开题 · 以太网生成树",
+    "type": "multiple",
+    "difficulty": "进阶",
+    "stem": "在 IEEE 802.1D 生成树协议的 BPDU 比较中，从下列项目选出所有优于 [R=123,C=17,T=15.4] 的 BPDU。",
+    "options": [
+      {
+        "id": "A",
+        "text": "[R=126,C=11,T=6.9]"
+      },
+      {
+        "id": "B",
+        "text": "[R=122,C=21,T=19]"
+      },
+      {
+        "id": "C",
+        "text": "[R=123,C=21,T=19]"
+      },
+      {
+        "id": "D",
+        "text": "[R=123,C=11,T=16.9]"
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "explanation": "BPDU 优劣按根标识符 R、到根的代价 C，再到发送方标识符 T 的顺序比较，较小值优先，不能先比较某一低优先级字段。A（不选）：R=126 比参考的 123 大，即使代价较低也不能胜出。B（应选）：R=122 更小，优先于其余字段。C（不选）：根相同，代价 21 大于 17。D（应选）：根相同，代价 11 小于 17，此时无需再靠 T 的大小决定胜负。",
+    "knowledgePoint": "以太网生成树",
+    "source": "已有公开题｜Olivier Bonaventure CNP3 第2版原题 network-stp:stp1（固定抽样、中译、CC BY-SA 3.0，非考试真题）",
+    "referenceUrls": [
+      "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book-2nd/mcq-ex/network-stp.rst#L26"
+    ]
+  },
+  {
+    "id": "MIT-2012-Q2-01A",
+    "category": "密码学基础",
+    "chapter": "成熟试题 · RSA 计时侧信道",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "根据 David Brumley 与 Dan Boneh 的论文《Remote Timing Attacks are Practical》，仅判断论文所述 RSA 远程计时攻击。取消运行 Apache 的服务器对高精度时钟的访问，就能阻止该攻击。此说法是否正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确（True）"
+      },
+      {
+        "id": "B",
+        "text": "错误（False）"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "官方答案：错误。官方解答指出，论文依靠客户端时钟进行精确的响应耗时测量，服务器能否读取高精度时钟并不决定这些测量是否可行。译者说明：这里讨论的是远程观察处理时间的侧信道，不能把限制服务端取时权限当成消除密码运算时间差的措施。",
+    "knowledgePoint": "服务端时钟与客户端计时",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2012 Quiz II 01A · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 中文翻译",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q12-2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/1228a9016c6a2043ceeb4865949e9fc6_MIT6_858F14_q12-2_sol.pdf#page=2",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2012-Q2-01B",
+    "category": "密码学基础",
+    "chapter": "成熟试题 · RSA 计时侧信道",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "根据 David Brumley 与 Dan Boneh 的论文《Remote Timing Attacks are Practical》，仅判断论文所述 RSA 远程计时攻击。如果 OpenSSL 不使用中国剩余定理及相关优化，不再把解密拆成分别模 p、模 q 的计算，就能阻止论文描述的这一特定攻击。此说法是否正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确（True）"
+      },
+      {
+        "id": "B",
+        "text": "错误（False）"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "官方答案：正确。官方理由是，这个攻击利用分别模 p、模 q 的解密计算来推断因子；不进行这种分解计算，就不再暴露论文利用的那一种结构。译者说明：结论限于题面指明的论文攻击，并不等于“取消 CRT 后，RSA 已不存在任何计时侧信道”。",
+    "knowledgePoint": "CRT 优化与特定 RSA 计时攻击",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2012 Quiz II 01B · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 中文翻译",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q12-2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/1228a9016c6a2043ceeb4865949e9fc6_MIT6_858F14_q12-2_sol.pdf#page=2",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2012-Q2-01C",
+    "category": "密码学基础",
+    "chapter": "成熟试题 · RSA 计时侧信道",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "根据 David Brumley 与 Dan Boneh 的论文《Remote Timing Attacks are Practical》，仅判断论文所述 RSA 远程计时攻击。把论文中的考察邻域 g, g+1, g+2, …, g+n 改成 g, g−1, g−2, …, g−n，攻击仍能获得近似效果。此说法是否正确？",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确（True）"
+      },
+      {
+        "id": "B",
+        "text": "错误（False）"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "官方答案：正确。官方解答认为，待猜测因子 q 恰好处于 g−n 到 g 这一小段范围的概率很小，因此改用向下邻域，对论文所述方法通常只有可忽略的影响。译者说明：这是特定攻击参数和采样方式下的判断，题目并未宣称所有统计采样都与方向无关。",
+    "knowledgePoint": "计时攻击候选邻域方向",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2012 Quiz II 01C · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 中文翻译",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q12-2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/1228a9016c6a2043ceeb4865949e9fc6_MIT6_858F14_q12-2_sol.pdf#page=2",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-07A",
+    "category": "密码学基础",
+    "chapter": "成熟试题 · SRP 口令认证",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2013 Quiz II 第 7 题及《The Quest to Replace Passwords》的评价模型。原题给定 SRP 的五个性质：①用户和服务器无需第三方参与即可相互认证；②口令从不在线路上传送；③服务器不保存口令或其等价物；④窃取服务器数据的攻击者不能冒充客户端；⑤同一口令在不同服务器上产生不同的服务器端数据。只有完全满足指标才算 True，“几乎满足”仍算 False。\nSRP 是否完全满足 S1 Resilient-to-Physical-Observation（抵抗旁观观察）？",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确（True）"
+      },
+      {
+        "id": "B",
+        "text": "错误（False）"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "官方答案：错误（False）。原卷第 7A 项明确给出这一结论。译者说明：物理观察仍可能让旁观者获知用户输入的口令。协议不在网络中直接传送口令，并不能阻止有人观察输入过程；评价对象与威胁位置不同。",
+    "knowledgePoint": "S1 Resilient-to-Physical-Observation（抵抗旁观观察）",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2013 Quiz II 07A · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 中文翻译",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=6",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-07B",
+    "category": "密码学基础",
+    "chapter": "成熟试题 · SRP 口令认证",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2013 Quiz II 第 7 题及《The Quest to Replace Passwords》的评价模型。原题给定 SRP 的五个性质：①用户和服务器无需第三方参与即可相互认证；②口令从不在线路上传送；③服务器不保存口令或其等价物；④窃取服务器数据的攻击者不能冒充客户端；⑤同一口令在不同服务器上产生不同的服务器端数据。只有完全满足指标才算 True，“几乎满足”仍算 False。\nSRP 是否完全满足 S4 Resilient-to-Unthrottled-Guessing（抵抗不受限猜测）？",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确（True）"
+      },
+      {
+        "id": "B",
+        "text": "错误（False）"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "官方答案：错误（False）。原卷第 7B 项未把 SRP 评为完全满足 S4。译者说明：该指标关心攻击者能否在不受认证服务器在线节流约束的情况下验证大量口令猜测，离线猜测属于关键威胁。口令不直接在线路上传送，不能自动排除利用已获验证材料进行离线字典验证的风险；不能把原答案简单解释成“缺少在线限流”。",
+    "knowledgePoint": "S4 Resilient-to-Unthrottled-Guessing（抵抗不受限猜测）",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2013 Quiz II 07B · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 中文翻译",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=6",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-07C",
+    "category": "密码学基础",
+    "chapter": "成熟试题 · SRP 口令认证",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2013 Quiz II 第 7 题及《The Quest to Replace Passwords》的评价模型。原题给定 SRP 的五个性质：①用户和服务器无需第三方参与即可相互认证；②口令从不在线路上传送；③服务器不保存口令或其等价物；④窃取服务器数据的攻击者不能冒充客户端；⑤同一口令在不同服务器上产生不同的服务器端数据。只有完全满足指标才算 True，“几乎满足”仍算 False。\nSRP 是否完全满足 S5 Resilient-to-Internal-Observation（抵抗内部观察）？",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确（True）"
+      },
+      {
+        "id": "B",
+        "text": "错误（False）"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "官方答案：错误（False）。原卷第 7C 项明确给出这一结论。译者说明：攻击者若能在客户端内部观察用户输入或认证过程，仍可能获得口令等敏感信息。协议对于网络攻击者的保护，不自动等于对已能观察客户端内部的攻击者提供保护。",
+    "knowledgePoint": "S5 Resilient-to-Internal-Observation（抵抗内部观察）",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2013 Quiz II 07C · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 中文翻译",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=6",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-07D",
+    "category": "密码学基础",
+    "chapter": "成熟试题 · SRP 口令认证",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2013 Quiz II 第 7 题及《The Quest to Replace Passwords》的评价模型。原题给定 SRP 的五个性质：①用户和服务器无需第三方参与即可相互认证；②口令从不在线路上传送；③服务器不保存口令或其等价物；④窃取服务器数据的攻击者不能冒充客户端；⑤同一口令在不同服务器上产生不同的服务器端数据。只有完全满足指标才算 True，“几乎满足”仍算 False。\nSRP 是否完全满足 S6 Resilient-to-Leaks-from-Other-Verifiers（抵抗其他验证方泄露）？",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确（True）"
+      },
+      {
+        "id": "B",
+        "text": "错误（False）"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "官方答案：正确（True）。原卷第 7D 项明确给出这一结论。译者说明：题设强调，同一口令用于不同服务器时会形成不同的服务器端材料。因此，一个验证方泄露的材料不能被直接当作另一个验证方的认证材料使用；结论应按给定指标的评价语境理解。",
+    "knowledgePoint": "S6 Resilient-to-Leaks-from-Other-Verifiers（抵抗其他验证方泄露）",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2013 Quiz II 07D · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 中文翻译",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=6",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-07E",
+    "category": "密码学基础",
+    "chapter": "成熟试题 · SRP 口令认证",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2013 Quiz II 第 7 题及《The Quest to Replace Passwords》的评价模型。原题给定 SRP 的五个性质：①用户和服务器无需第三方参与即可相互认证；②口令从不在线路上传送；③服务器不保存口令或其等价物；④窃取服务器数据的攻击者不能冒充客户端；⑤同一口令在不同服务器上产生不同的服务器端数据。只有完全满足指标才算 True，“几乎满足”仍算 False。\nSRP 是否完全满足 S9 No-Trusted-Third-Party（无需可信第三方）？",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确（True）"
+      },
+      {
+        "id": "B",
+        "text": "错误（False）"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "官方答案：正确（True）。原卷第 7E 项明确给出这一结论。译者说明：题设明确，用户和服务器之间可以完成相互认证，不依靠另一个可信机构在线参与。这里评价的是 SRP 认证协议的信任依赖，而不是声称整个应用系统无需任何外部服务。",
+    "knowledgePoint": "S9 No-Trusted-Third-Party（无需可信第三方）",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2013 Quiz II 07E · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 中文翻译",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=6",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-07F",
+    "category": "密码学基础",
+    "chapter": "成熟试题 · SRP 口令认证",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2013 Quiz II 第 7 题及《The Quest to Replace Passwords》的评价模型。原题给定 SRP 的五个性质：①用户和服务器无需第三方参与即可相互认证；②口令从不在线路上传送；③服务器不保存口令或其等价物；④窃取服务器数据的攻击者不能冒充客户端；⑤同一口令在不同服务器上产生不同的服务器端数据。只有完全满足指标才算 True，“几乎满足”仍算 False。\nSRP 是否完全满足 S10 Requiring-Explicit-Consent（要求明确同意）？",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确（True）"
+      },
+      {
+        "id": "B",
+        "text": "错误（False）"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "官方答案：正确（True）。原卷第 7F 项明确给出这一结论。译者说明：按该题所采用的指标，用户需要主动参与口令认证，认证不只是浏览某个页面时悄然附带的被动动作。这是认证交互的属性，不代表协议能识别用户是否理解某项业务操作的全部后果。",
+    "knowledgePoint": "S10 Requiring-Explicit-Consent（要求明确同意）",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2013 Quiz II 07F · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 中文翻译",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=6",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-07G",
+    "category": "密码学基础",
+    "chapter": "成熟试题 · SRP 口令认证",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2013 Quiz II 第 7 题及《The Quest to Replace Passwords》的评价模型。原题给定 SRP 的五个性质：①用户和服务器无需第三方参与即可相互认证；②口令从不在线路上传送；③服务器不保存口令或其等价物；④窃取服务器数据的攻击者不能冒充客户端；⑤同一口令在不同服务器上产生不同的服务器端数据。只有完全满足指标才算 True，“几乎满足”仍算 False。\nSRP 是否完全满足 S11 Unlinkable（不可关联）？",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确（True）"
+      },
+      {
+        "id": "B",
+        "text": "错误（False）"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "官方答案：正确（True）。原卷第 7G 项明确给出这一结论。译者说明：该题把 SRP 在不同验证方使用不同认证材料的性质评为满足 S11。不要将这一口令认证材料层面的评价扩大成匿名保证；相同账号名、IP 地址或业务数据仍可能让不同网站关联同一用户。",
+    "knowledgePoint": "S11 Unlinkable（不可关联）",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2013 Quiz II 07G · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 中文翻译",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=6",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-04",
+    "category": "计算机网络",
+    "chapter": "成熟试题 · 防火墙的保护边界",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "根据 MIT 2013 Quiz II 所引用的 Mark Silis 讲授的部署情境：如果 MIT 部署防火墙，对于校园楼宇控制系统面临的远程缓冲区溢出攻击，其易受攻击程度会如何变化？",
+    "options": [
+      {
+        "id": "A",
+        "text": "更容易受到攻击（More vulnerable）"
+      },
+      {
+        "id": "B",
+        "text": "更不容易受到攻击（Less vulnerable）"
+      },
+      {
+        "id": "C",
+        "text": "易受攻击程度相同（Just as vulnerable）"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "官方答案：B，更不容易受到攻击。原解答指出，防火墙会让外部攻击者更难连接存在漏洞的楼宇控制系统。译者说明：它降低的是到达这些服务的机会，并没有修复缓冲区溢出本身；本题判断依赖原卷所引用的校园网络部署情境，不能推出任意防火墙规则都有效。",
+    "knowledgePoint": "网络可达性与远程漏洞",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2013 Quiz II 04 · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 中文翻译",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=5",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-05",
+    "category": "计算机网络",
+    "chapter": "成熟试题 · 防火墙的保护边界",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "根据 MIT 2013 Quiz II 所引用的 Mark Silis 讲授的部署情境：如果 MIT 部署防火墙，对于校园 Web 服务器面临的 DDoS 攻击，其易受攻击程度会如何变化？\n为使题目可独立理解，补充原官方解答中的容量模型：Web 服务器能够处理某股攻击流量，但新增防火墙自身无法处理同样规模的流量。",
+    "options": [
+      {
+        "id": "A",
+        "text": "更容易受到攻击（More vulnerable）"
+      },
+      {
+        "id": "B",
+        "text": "更不容易受到攻击（Less vulnerable）"
+      },
+      {
+        "id": "C",
+        "text": "易受攻击程度相同（Just as vulnerable）"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "官方答案：A，更容易受到攻击。原解答考虑的情况是：Web 服务器本可处理某一流量，而新增防火墙自身无法承受 DDoS 的大流量，反而先成为瓶颈。译者说明：这是历史试卷中的特定部署权衡，不是“防火墙必然削弱所有系统的抗 DDoS 能力”这一普遍结论。",
+    "knowledgePoint": "DDoS 与中间设备瓶颈",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2013 Quiz II 05 · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 中文翻译；题干补充原解答容量模型",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=5",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-06",
+    "category": "计算机网络",
+    "chapter": "成熟试题 · 防火墙的保护边界",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "根据 MIT 2013 Quiz II 所引用的事件情境：如果 MIT 在校园网部署防火墙，对于类似 2013 年 1 月 MIT 域名在注册机构处被劫持的攻击，其易受攻击程度会如何变化？",
+    "options": [
+      {
+        "id": "A",
+        "text": "更容易受到攻击（More vulnerable）"
+      },
+      {
+        "id": "B",
+        "text": "更不容易受到攻击（Less vulnerable）"
+      },
+      {
+        "id": "C",
+        "text": "易受攻击程度相同（Just as vulnerable）"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "官方答案：C，程度相同。官方解答指出，此次劫持发生在 EDUCAUSE 域名注册机构，而不是 MIT 的校园网络内部。译者说明：校园网防火墙控制经过其边界的流量，无法直接保护另一个组织的域名注册账号或管理流程，因此需要区分被保护网络与域名管理控制面的边界。",
+    "knowledgePoint": "域名注册机构与校园防火墙边界",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2013 Quiz II 06 · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 中文翻译",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=5",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-16A",
+    "category": "Web与应用安全",
+    "chapter": "成熟试题 · JavaScript 去混淆",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "按照 MIT 2013 Quiz II 第 16 题：已经拿到了在用户浏览器中运行的 Web 应用 JavaScript 源码，判断《Looking inside Dropbox》论文中的下列分析技术，是否对该 JavaScript 应用去混淆有用。\n逆向分析操作码重映射（opcode remapping）。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确（True）"
+      },
+      {
+        "id": "B",
+        "text": "错误（False）"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "官方答案：错误（False）。原卷第 16A 项明确给出这一结论。译者说明：题面已经提供浏览器执行的 JavaScript 源码，而操作码重映射是针对论文中另一类执行表示的分析手段。原题按该输入条件判定它不适用；不能把论文对字节码的操作不加区分地套在已拿到的脚本源码上。",
+    "knowledgePoint": "源代码分析与传输加密边界",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2013 Quiz II 16A · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 中文翻译",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=13",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-16B",
+    "category": "Web与应用安全",
+    "chapter": "成熟试题 · JavaScript 去混淆",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "按照 MIT 2013 Quiz II 第 16 题：已经拿到了在用户浏览器中运行的 Web 应用 JavaScript 源码，判断《Looking inside Dropbox》论文中的下列分析技术，是否对该 JavaScript 应用去混淆有用。\n使用 monkey-patching，在运行时替换或包装相关函数。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确（True）"
+      },
+      {
+        "id": "B",
+        "text": "错误（False）"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "官方答案：正确（True）。原卷第 16B 项明确给出这一结论。译者说明：JavaScript 运行环境中可替换或包装相关函数，观察参数、返回值和调用行为，有助于理解混淆代码的实际执行。这里讨论的是题设下的分析方法是否有用，不是在声称任意函数或内建属性都能被无条件修改。",
+    "knowledgePoint": "源代码分析与传输加密边界",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2013 Quiz II 16B · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 中文翻译",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=13",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2013-Q2-16C",
+    "category": "Web与应用安全",
+    "chapter": "成熟试题 · JavaScript 去混淆",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "按照 MIT 2013 Quiz II 第 16 题：已经拿到了在用户浏览器中运行的 Web 应用 JavaScript 源码，判断《Looking inside Dropbox》论文中的下列分析技术，是否对该 JavaScript 应用去混淆有用。\n在网络请求交给 SSL 加密之前拦截并观察这些请求。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确（True）"
+      },
+      {
+        "id": "B",
+        "text": "错误（False）"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "官方答案：正确（True）。原卷第 16C 项明确给出这一结论。译者说明：浏览器端脚本发出请求时，传输层加密之前仍存在应用层的请求内容。观察这个位置有助于理解脚本与服务器交换的数据，而无需破解 SSL。题目讨论的是已获源码的应用分析情境，不表示网络旁观者能直接看到加密流量的明文。",
+    "knowledgePoint": "源代码分析与传输加密边界",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2013 Quiz II 16C · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 中文翻译",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q13_2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/98dbe42dfbf8d6057a63cfb62411c384_MIT6_858F14_q13_2_sol.pdf#page=13",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2011-Q2-06",
+    "category": "密码学基础",
+    "chapter": "成熟试题译编 · RSA 计时侧信道",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2011 Quiz II 的 RSA 计时攻击情境：Ben 不想采用 RSA 盲化，改为把来自不同连接的多次 RSA 解密合成一批，等全部解密完成后才响应。按原题要求判断，这能提供完全的计时攻击防护吗？",
+    "options": [
+      {
+        "id": "A",
+        "text": "能提供完全防护"
+      },
+      {
+        "id": "B",
+        "text": "不能保证完全防护"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "官方结论：不能提供完全防护，虽然可能增加攻击耗时。原解答指出，攻击者可让同一批中包含大量相同请求，再测整批处理时间；其他请求带来的扰动也可能被估计或平均。译者说明：本题不是否认批处理有成本影响，而是区分“增加观察噪声”与“消除密钥相关时间泄漏”。",
+    "knowledgePoint": "RSA 计时攻击的信号、噪声与查询复杂度",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2011 Quiz II 06 · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 原题是非判断部分中文译编",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q11-2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/339ef1f79bd24248a123a38795567efc_MIT6_858F14_q11-2_sol.pdf#page=5",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2011-Q2-07",
+    "category": "密码学基础",
+    "chapter": "成熟试题译编 · RSA 计时侧信道",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "沿用 MIT 2011 Quiz II 的 RSA 计时攻击情境：Ben 不使用 RSA 盲化，而让处理线程在每次解密后、发送响应前，随机休眠一段有上界的时间；其他线程可以照常运行。按原题要求判断，这能提供完全的计时攻击防护吗？",
+    "options": [
+      {
+        "id": "A",
+        "text": "能提供完全防护"
+      },
+      {
+        "id": "B",
+        "text": "不能保证完全防护"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "官方结论：不能提供完全防护，虽然可能增加攻击耗时。官方理由是，大量测量可以平均掉随机等待，也可以利用观察到的最小处理时间。译者说明：独立增加一段随机延迟，并没有让密码运算本身变成与秘密无关的固定耗时，因此不能把随机等待直接当作恒时实现。",
+    "knowledgePoint": "RSA 计时攻击的信号、噪声与查询复杂度",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2011 Quiz II 07 · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 原题是非判断部分中文译编",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q11-2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/339ef1f79bd24248a123a38795567efc_MIT6_858F14_q11-2_sol.pdf#page=5",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2014-Q2-07",
+    "category": "密码学基础",
+    "chapter": "成熟试题译编 · RSA 计时侧信道",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "根据 Brumley 与 Boneh 论文中的 OpenSSL RSA 计时攻击：若从不使用 Karatsuba 乘法，始终使用普通乘法，但仍保留论文中的 Montgomery 乘法，你是否预期该攻击仍能在几百万次查询内奏效？",
+    "options": [
+      {
+        "id": "A",
+        "text": "仍应预期在这一查询预算内奏效"
+      },
+      {
+        "id": "B",
+        "text": "原解答认为难以在这一查询预算内奏效"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "官方结论：仍应预期奏效。原解答给出的理由是，对所有相关位，区分零与一的计时时间差仍然为正。译者说明：题目只移除了 Karatsuba 与普通乘法切换这一因素，并保留 Montgomery 乘法；不能把删掉一种可变耗时优化误认为已经消除了论文利用的全部信号。",
+    "knowledgePoint": "RSA 计时攻击的信号、噪声与查询复杂度",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2014 Quiz II 07 · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 原题是非判断部分中文译编",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q14_2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/2efbc3b1567745589cf4ba55cd6dc819_MIT6_858F14_q14_2_sol.pdf#page=8",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  },
+  {
+    "id": "MIT-2014-Q2-08",
+    "category": "密码学基础",
+    "chapter": "成熟试题译编 · RSA 计时侧信道",
+    "type": "single",
+    "difficulty": "进阶",
+    "stem": "根据 Brumley 与 Boneh 论文中的 OpenSSL RSA 计时攻击：若从不使用 Montgomery 乘法，但仍像论文中那样同时使用 Karatsuba 与普通乘法，你是否预期该攻击仍能在几百万次查询内奏效？",
+    "options": [
+      {
+        "id": "A",
+        "text": "仍应预期在这一查询预算内奏效"
+      },
+      {
+        "id": "B",
+        "text": "原解答认为难以在这一查询预算内奏效"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "官方结论：应认为很难在这一查询预算内奏效。原解答指出，高 32 位没有可用的零一计时差，需要一起猜测，查询量约为 2^32。译者说明：答案是在比较几百万次与该数量级的差距，并不宣称任何计时攻击都绝对不可能；这一估算也限于原论文的方法与实现条件。",
+    "knowledgePoint": "RSA 计时攻击的信号、噪声与查询复杂度",
+    "source": "已有公开题｜MIT OpenCourseWare · 6.858 Computer Systems Security · 2014 Quiz II 08 · Nickolai Zeldovich · CC BY-NC-SA 4.0 · 原题是非判断部分中文译编",
+    "referenceUrls": [
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_q14_2_sol/",
+      "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/2efbc3b1567745589cf4ba55cd6dc819_MIT6_858F14_q14_2_sol.pdf#page=8",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
   }
 ]

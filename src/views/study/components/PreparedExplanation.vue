@@ -15,7 +15,7 @@ const stateText = computed(() => {
   if (ready.value) return '已保存 · 可立即阅读';
   if (prepared.value?.state === 'review') return 'AI 回复待核验，先看题库讲解';
   if (prepared.value?.state === 'stale') return '标准已更新，通用讲解等待重新生成';
-  return '通用 AI 讲解尚未备好，先看题库讲解';
+  return '通用讲解尚未备好，先看题库讲解';
 });
 const generatedTime = computed(() => {
   const time = prepared.value?.generatedAt;
@@ -89,8 +89,8 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="prepared-explanation" :aria-label="ready ? '通用 AI 讲解' : '题库讲解'">
-    <div class="prepared-heading"><h3>{{ ready ? '通用 AI 讲解' : '题库讲解' }}</h3><span>{{ stateText }}</span></div>
+  <section class="prepared-explanation" :aria-label="ready ? '通用讲解' : '题库讲解'">
+    <div class="prepared-heading"><h3>{{ ready ? '通用讲解' : '题库讲解' }}</h3><span>{{ stateText }}</span></div>
     <p class="explanation-body">{{ displayedExplanation }}</p>
     <p v-if="ready" class="prepared-source">{{ prepared?.source || '来源未记录' }}<span v-if="generatedTime"> · {{ generatedTime }}</span><span v-if="prepared?.validation?.answer === 'not-recorded'"> · 历史记录未保存答案快照</span></p>
     <details v-if="ready && question.explanation" class="original"><summary>查看题库原解析</summary><p class="explanation-body">{{ question.explanation }}</p></details>

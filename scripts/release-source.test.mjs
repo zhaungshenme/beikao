@@ -40,12 +40,16 @@ function zipEntries(zip) {
 
 test('only explicitly published bank and teaching content are exported; private state, other banks and assets stay local', t => {
   const root = fixture(t);
-  for (const relative of ['study/data/private-questions.json', 'study/data/archive/old.json', 'study/storage/ai-settings.json', 'study/storage/learning-state.json', '.env', '.git/config', 'public/questions.json', 'browser-extension/local.json', 'study/screenshot.png', 'study/server/unreviewed.mjs']) {
+  for (const relative of ['study/data/private-questions.json', 'study/data/archive/old.json', 'study/data/licenses/unreviewed.txt', 'study/data/extra-sources.md', 'study/storage/ai-settings.json', 'study/storage/learning-state.json', '.env', '.git/config', 'public/questions.json', 'browser-extension/local.json', 'study/screenshot.png', 'study/server/unreviewed.mjs']) {
     fs.mkdirSync(path.dirname(path.join(root, relative)), { recursive: true });
     fs.writeFileSync(path.join(root, relative), 'private sentinel');
   }
   const files = collectReleaseFiles(root);
   assert.deepEqual([...files.keys()].sort(), [...SOURCE_FILES, 'RELEASE-MANIFEST.json'].sort());
+  for (const relative of ['study/data/SOURCES.md', 'study/data/licenses/javascript-questions-MIT.txt', 'study/data/licenses/cnp3-CC-BY-SA-3.0.txt', 'study/data/licenses/mit-ocw-CC-BY-NC-SA-4.0.txt']) {
+    assert.ok(files.has(relative), `required third-party attribution exported: ${relative}`);
+    assert.deepEqual(files.get(relative), fs.readFileSync(path.join(root, relative)), 'license and attribution bytes are preserved');
+  }
   assert.ok(!Buffer.concat([...files.values()]).includes('private sentinel'));
   const pkg = JSON.parse(files.get('package.json'));
   const manifest = JSON.parse(files.get('RELEASE-MANIFEST.json'));

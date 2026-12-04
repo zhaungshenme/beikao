@@ -98,7 +98,7 @@ describe('预先讲解与即时阅读', () => {
     expect(visibleText(host)).toContain(baseQuestion.explanation);
     expect(visibleText(host)).toContain('题库讲解');
     wait.resolve(ready()); await settle();
-    expect(visibleText(host)).toContain('通用 AI 讲解');
+    expect(visibleText(host)).toContain('通用讲解');
     expect(visibleText(host)).toContain('已经核验并保存');
     expect(visibleText(host)).toContain('DeepSeek 网页');
     expect(visibleText(host)).toContain('查看题库原解析');
